@@ -50,6 +50,7 @@
   { "path": "/network/assessments/", "tokens": ["network", "assessments"] },
   { "path": "/network/create/", "tokens": ["network", "create"] },
   { "path": "/network/profiles/", "tokens": ["network", "profiles"] },
+  { "path": "/network/wizard/create/", "tokens": ["network", "wizard", "create"] },
   { "path": "/organization/", "tokens": ["organization"] },
   { "path": "/organization/audit-logs/", "tokens": ["organization", "audit", "logs"] },
   { "path": "/organization/billing/", "tokens": ["organization", "billing"] },
