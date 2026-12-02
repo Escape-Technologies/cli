@@ -364,9 +364,10 @@ func (h *oauthHandlers) ValidateAPIKey(ctx context.Context, apiKey string) bool 
 	return false
 }
 
-// decryptCode decrypts the JWE-encoded authorization code.
+// decryptCode decrypts the JWE-encoded authorization code, which the API mints
+// in compact serialization.
 func (h *oauthHandlers) decryptCode(code string) (*oauthCodePayload, error) {
-	jwe, err := jose.ParseEncrypted(
+	jwe, err := jose.ParseEncryptedCompact(
 		code,
 		[]jose.KeyAlgorithm{jose.RSA_OAEP_256},
 		[]jose.ContentEncryption{jose.A256GCM},
