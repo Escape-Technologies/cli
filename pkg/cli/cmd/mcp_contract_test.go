@@ -720,7 +720,7 @@ func stdinBodyFor(path string) string {
 		return `{"configuration":{"mode":"read_only"},"stdinProbe":"body"}`
 	case "escape-cli profiles continuous-pentest create",
 		"escape-cli profiles continuous-pentest enable":
-		return `{"repositories":[{"url":"https://github.com/org/repo","branch":"main"}],"cron":"0 0 * * *","stdinProbe":"body"}`
+		return `{"repositories":[{"url":"https://github.com/org/repo","branch":"main","integrationId":"44444444-4444-4444-8444-444444444444"}],"cron":"0 0 * * *","stdinProbe":"body"}`
 	case "escape-cli profiles continuous-pentest update":
 		return `{"cron":"0 0 * * *","stdinProbe":"body"}`
 	case "escape-cli regression-tests create":

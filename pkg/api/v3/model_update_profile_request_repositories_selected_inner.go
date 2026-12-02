@@ -20,8 +20,8 @@ var _ MappedNullable = &UpdateProfileRequestRepositoriesSelectedInner{}
 
 // UpdateProfileRequestRepositoriesSelectedInner struct for UpdateProfileRequestRepositoriesSelectedInner
 type UpdateProfileRequestRepositoriesSelectedInner struct {
-	// The app installations that reach this repository
-	IntegrationIds []string `json:"integrationIds"`
+	// Forge integration that reaches this repository
+	IntegrationId string `json:"integrationId"`
 	// Branch to watch
 	SelectedBranch string `json:"selectedBranch"`
 	// Repository URL
@@ -35,9 +35,9 @@ type _UpdateProfileRequestRepositoriesSelectedInner UpdateProfileRequestReposito
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewUpdateProfileRequestRepositoriesSelectedInner(integrationIds []string, selectedBranch string, url string) *UpdateProfileRequestRepositoriesSelectedInner {
+func NewUpdateProfileRequestRepositoriesSelectedInner(integrationId string, selectedBranch string, url string) *UpdateProfileRequestRepositoriesSelectedInner {
 	this := UpdateProfileRequestRepositoriesSelectedInner{}
-	this.IntegrationIds = integrationIds
+	this.IntegrationId = integrationId
 	this.SelectedBranch = selectedBranch
 	this.Url = url
 	return &this
@@ -51,28 +51,28 @@ func NewUpdateProfileRequestRepositoriesSelectedInnerWithDefaults() *UpdateProfi
 	return &this
 }
 
-// GetIntegrationIds returns the IntegrationIds field value
-func (o *UpdateProfileRequestRepositoriesSelectedInner) GetIntegrationIds() []string {
+// GetIntegrationId returns the IntegrationId field value
+func (o *UpdateProfileRequestRepositoriesSelectedInner) GetIntegrationId() string {
 	if o == nil {
-		var ret []string
+		var ret string
 		return ret
 	}
 
-	return o.IntegrationIds
+	return o.IntegrationId
 }
 
-// GetIntegrationIdsOk returns a tuple with the IntegrationIds field value
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value
 // and a boolean to check if the value has been set.
-func (o *UpdateProfileRequestRepositoriesSelectedInner) GetIntegrationIdsOk() ([]string, bool) {
+func (o *UpdateProfileRequestRepositoriesSelectedInner) GetIntegrationIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.IntegrationIds, true
+	return &o.IntegrationId, true
 }
 
-// SetIntegrationIds sets field value
-func (o *UpdateProfileRequestRepositoriesSelectedInner) SetIntegrationIds(v []string) {
-	o.IntegrationIds = v
+// SetIntegrationId sets field value
+func (o *UpdateProfileRequestRepositoriesSelectedInner) SetIntegrationId(v string) {
+	o.IntegrationId = v
 }
 
 // GetSelectedBranch returns the SelectedBranch field value
@@ -133,7 +133,7 @@ func (o UpdateProfileRequestRepositoriesSelectedInner) MarshalJSON() ([]byte, er
 
 func (o UpdateProfileRequestRepositoriesSelectedInner) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["integrationIds"] = o.IntegrationIds
+	toSerialize["integrationId"] = o.IntegrationId
 	toSerialize["selectedBranch"] = o.SelectedBranch
 	toSerialize["url"] = o.Url
 
@@ -149,7 +149,7 @@ func (o *UpdateProfileRequestRepositoriesSelectedInner) UnmarshalJSON(data []byt
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"integrationIds",
+		"integrationId",
 		"selectedBranch",
 		"url",
 	}
@@ -181,7 +181,7 @@ func (o *UpdateProfileRequestRepositoriesSelectedInner) UnmarshalJSON(data []byt
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "integrationIds")
+		delete(additionalProperties, "integrationId")
 		delete(additionalProperties, "selectedBranch")
 		delete(additionalProperties, "url")
 		o.AdditionalProperties = additionalProperties

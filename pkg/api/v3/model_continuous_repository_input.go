@@ -23,7 +23,9 @@ type ContinuousRepositoryInput struct {
 	// The repository URL
 	Url string `json:"url"`
 	// The branch to watch
-	Branch               string `json:"branch"`
+	Branch string `json:"branch"`
+	// Integration that reads the tip and supplies the clone credential
+	IntegrationId        string `json:"integrationId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,10 +35,11 @@ type _ContinuousRepositoryInput ContinuousRepositoryInput
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContinuousRepositoryInput(url string, branch string) *ContinuousRepositoryInput {
+func NewContinuousRepositoryInput(url string, branch string, integrationId string) *ContinuousRepositoryInput {
 	this := ContinuousRepositoryInput{}
 	this.Url = url
 	this.Branch = branch
+	this.IntegrationId = integrationId
 	return &this
 }
 
@@ -96,6 +99,30 @@ func (o *ContinuousRepositoryInput) SetBranch(v string) {
 	o.Branch = v
 }
 
+// GetIntegrationId returns the IntegrationId field value
+func (o *ContinuousRepositoryInput) GetIntegrationId() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+
+	return o.IntegrationId
+}
+
+// GetIntegrationIdOk returns a tuple with the IntegrationId field value
+// and a boolean to check if the value has been set.
+func (o *ContinuousRepositoryInput) GetIntegrationIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.IntegrationId, true
+}
+
+// SetIntegrationId sets field value
+func (o *ContinuousRepositoryInput) SetIntegrationId(v string) {
+	o.IntegrationId = v
+}
+
 func (o ContinuousRepositoryInput) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -108,6 +135,7 @@ func (o ContinuousRepositoryInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["url"] = o.Url
 	toSerialize["branch"] = o.Branch
+	toSerialize["integrationId"] = o.IntegrationId
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -123,6 +151,7 @@ func (o *ContinuousRepositoryInput) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"url",
 		"branch",
+		"integrationId",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -154,6 +183,7 @@ func (o *ContinuousRepositoryInput) UnmarshalJSON(data []byte) (err error) {
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "url")
 		delete(additionalProperties, "branch")
+		delete(additionalProperties, "integrationId")
 		o.AdditionalProperties = additionalProperties
 	}
 
