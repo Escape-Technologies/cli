@@ -46,6 +46,7 @@
   { "path": "/learning/processing/", "tokens": ["learning", "processing"] },
   { "path": "/learning/scenarios/", "tokens": ["learning", "scenarios"] },
   { "path": "/learning/studio/", "tokens": ["learning", "studio"] },
+  { "path": "/mcp/", "tokens": ["mcp"] },
   { "path": "/network/", "tokens": ["network"] },
   { "path": "/network/assessments/", "tokens": ["network", "assessments"] },
   { "path": "/network/create/", "tokens": ["network", "create"] },
