@@ -387,7 +387,7 @@ func (r ApiStartRetestRequest) Execute() (*StartRetest200Response, *http.Respons
 /*
 StartRetest Start a retest
 
-Start an issue retest on a DAST or AI pentest profile. Provide either issueIds or filter, not both. The returned id is the scan id.
+Start an issue retest on a DAST, AI pentest, network pentest or mobile pentest profile. Provide either issueIds or filter, not both. The returned id is the scan id.
 
 Beta: subject to change.
 

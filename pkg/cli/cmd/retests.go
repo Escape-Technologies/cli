@@ -68,9 +68,10 @@ var retestsCmd = &cobra.Command{
 	Short:   "List, start, and inspect issue retests (Beta)",
 	Long: `Manage Issue Retests - Verify a Fix
 
-Retests rerun selected issues on a DAST or AI pentest profile. The retest id
-is the scan id returned by start. Poll get to read each issue outcome
-(VERIFIED_FIXED, VULNERABLE, NOT_TESTED, or FAILED).
+Retests rerun selected issues on a DAST, AI pentest, network pentest or
+mobile pentest profile. The retest id is the scan id returned by start. Poll
+get to read each issue outcome (VERIFIED_FIXED, VULNERABLE, NOT_TESTED, or
+FAILED).
 
 COMMON WORKFLOWS:
   • Retest specific issues:
@@ -223,7 +224,8 @@ var retestsStartCmd = &cobra.Command{
 	Short: "Start an issue retest (Beta)",
 	Long: `Start Retest - Verify Issues After a Fix
 
-Start a retest on a DAST or AI pentest profile. Provide exactly one of:
+Start a retest on a DAST, AI pentest, network pentest or mobile pentest
+profile. Provide exactly one of:
   • --issue-id (repeatable): explicit issue IDs
   • filter flags, or a "filter" object in the JSON body
 
