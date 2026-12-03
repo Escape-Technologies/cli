@@ -90,6 +90,8 @@ type APIClient struct {
 
 	ScansAPI *ScansAPIService
 
+	ScenarioTemplatesAPI *ScenarioTemplatesAPIService
+
 	SecurityTestsAPI *SecurityTestsAPIService
 
 	StatisticsAPI *StatisticsAPIService
@@ -146,6 +148,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.RetestsAPI = (*RetestsAPIService)(&c.common)
 	c.RolesAPI = (*RolesAPIService)(&c.common)
 	c.ScansAPI = (*ScansAPIService)(&c.common)
+	c.ScenarioTemplatesAPI = (*ScenarioTemplatesAPIService)(&c.common)
 	c.SecurityTestsAPI = (*SecurityTestsAPIService)(&c.common)
 	c.StatisticsAPI = (*StatisticsAPIService)(&c.common)
 	c.TagsAPI = (*TagsAPIService)(&c.common)

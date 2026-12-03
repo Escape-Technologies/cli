@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// ENUMTRUE Filter by issues whose assets have no tags. Only `true` is supported: the API cannot express \"assets that have tags\", so `false` is rejected instead of silently matching every issue.
+// ENUMTRUE the model 'ENUMTRUE'
 type ENUMTRUE bool
 
 // List of ENUM_TRUE

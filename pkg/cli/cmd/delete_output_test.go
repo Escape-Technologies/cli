@@ -47,6 +47,7 @@ func TestDestructiveDeletesPrintTheirDeclaredDocument(t *testing.T) {
 		"kind":"JIRA",
 		"valid":true,
 		"validationErrors":[],
+		"checks":[],
 		"organizationId":"00000000-0000-0000-0000-000000000002",
 		"projects":[],
 		"tags":[]

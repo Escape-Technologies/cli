@@ -41,9 +41,11 @@ type CreateakamaiIntegration200Response struct {
 	// Whether the integration is valid
 	Valid bool `json:"valid"`
 	// The validation errors of the integration
-	ValidationErrors []string    `json:"validationErrors"`
-	Parameters       interface{} `json:"parameters,omitempty"`
-	Meta             interface{} `json:"meta,omitempty"`
+	ValidationErrors []string `json:"validationErrors"`
+	// Named setup / health checks for this integration
+	Checks     []CreateakamaiIntegration200ResponseChecksInner `json:"checks"`
+	Parameters interface{}                                     `json:"parameters,omitempty"`
+	Meta       interface{}                                     `json:"meta,omitempty"`
 	// The id of the organization the integration belongs to
 	OrganizationId string `json:"organizationId"`
 	// The projects of the integration
@@ -68,7 +70,7 @@ type _CreateakamaiIntegration200Response CreateakamaiIntegration200Response
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateakamaiIntegration200Response(id string, name string, createdAt time.Time, updatedAt time.Time, kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND, valid bool, validationErrors []string, organizationId string, projects []ListProjects200ResponseDataInner, tags []TagDetail) *CreateakamaiIntegration200Response {
+func NewCreateakamaiIntegration200Response(id string, name string, createdAt time.Time, updatedAt time.Time, kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND, valid bool, validationErrors []string, checks []CreateakamaiIntegration200ResponseChecksInner, organizationId string, projects []ListProjects200ResponseDataInner, tags []TagDetail) *CreateakamaiIntegration200Response {
 	this := CreateakamaiIntegration200Response{}
 	this.Id = id
 	this.Name = name
@@ -77,6 +79,7 @@ func NewCreateakamaiIntegration200Response(id string, name string, createdAt tim
 	this.Kind = kind
 	this.Valid = valid
 	this.ValidationErrors = validationErrors
+	this.Checks = checks
 	this.OrganizationId = organizationId
 	this.Projects = projects
 	this.Tags = tags
@@ -385,6 +388,30 @@ func (o *CreateakamaiIntegration200Response) GetValidationErrorsOk() ([]string, 
 // SetValidationErrors sets field value
 func (o *CreateakamaiIntegration200Response) SetValidationErrors(v []string) {
 	o.ValidationErrors = v
+}
+
+// GetChecks returns the Checks field value
+func (o *CreateakamaiIntegration200Response) GetChecks() []CreateakamaiIntegration200ResponseChecksInner {
+	if o == nil {
+		var ret []CreateakamaiIntegration200ResponseChecksInner
+		return ret
+	}
+
+	return o.Checks
+}
+
+// GetChecksOk returns a tuple with the Checks field value
+// and a boolean to check if the value has been set.
+func (o *CreateakamaiIntegration200Response) GetChecksOk() ([]CreateakamaiIntegration200ResponseChecksInner, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Checks, true
+}
+
+// SetChecks sets field value
+func (o *CreateakamaiIntegration200Response) SetChecks(v []CreateakamaiIntegration200ResponseChecksInner) {
+	o.Checks = v
 }
 
 // GetParameters returns the Parameters field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -723,6 +750,7 @@ func (o CreateakamaiIntegration200Response) ToMap() (map[string]interface{}, err
 	toSerialize["kind"] = o.Kind
 	toSerialize["valid"] = o.Valid
 	toSerialize["validationErrors"] = o.ValidationErrors
+	toSerialize["checks"] = o.Checks
 	if o.Parameters != nil {
 		toSerialize["parameters"] = o.Parameters
 	}
@@ -767,6 +795,7 @@ func (o *CreateakamaiIntegration200Response) UnmarshalJSON(data []byte) (err err
 		"kind",
 		"valid",
 		"validationErrors",
+		"checks",
 		"organizationId",
 		"projects",
 		"tags",
@@ -810,6 +839,7 @@ func (o *CreateakamaiIntegration200Response) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "kind")
 		delete(additionalProperties, "valid")
 		delete(additionalProperties, "validationErrors")
+		delete(additionalProperties, "checks")
 		delete(additionalProperties, "parameters")
 		delete(additionalProperties, "meta")
 		delete(additionalProperties, "organizationId")
