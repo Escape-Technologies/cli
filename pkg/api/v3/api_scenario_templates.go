@@ -36,7 +36,7 @@ func (r ApiDeleteScenarioTemplateRequest) Execute() (*DeleteScenarioTemplate200R
 /*
 DeleteScenarioTemplate Delete a scenario template
 
-Deletes one Studio Intelligence scenario template. Requires TRAIN_YOUR_AI_REAL and permission to edit profiles. An organization without the flag, or an unknown id, receives 404.
+Deletes one Security Intelligence scenario template. Requires TRAIN_YOUR_AI_REAL and permission to edit profiles. An organization without the flag, or an unknown id, receives 404.
 
 Beta: subject to change.
 
@@ -188,7 +188,7 @@ func (r ApiGetScenarioTemplateRequest) Execute() (*GetScenarioTemplate200Respons
 /*
 GetScenarioTemplate Get a scenario template
 
-Returns one Studio Intelligence scenario template, including its steps and the profiles it is enabled on. Requires TRAIN_YOUR_AI_REAL. An organization without it, or an unknown id, receives 404.
+Returns one Security Intelligence scenario template, including its steps and the profiles it is enabled on. Requires TRAIN_YOUR_AI_REAL. An organization without it, or an unknown id, receives 404.
 
 Beta: subject to change.
 
@@ -319,7 +319,7 @@ func (r ApiLinkScenarioTemplateProfileRequest) Execute() (*LinkScenarioTemplateP
 /*
 LinkScenarioTemplateProfile Enable a scenario template on a profile
 
-Enables a Studio Intelligence scenario template on an AI pentest profile. The profile id is the id returned by GET /profiles. Linking a pair that is already linked succeeds. Requires TRAIN_YOUR_AI_REAL and permission to edit the profile.
+Enables a Security Intelligence scenario template on an AI pentest profile. The profile id is the id returned by GET /profiles. Linking a pair that is already linked succeeds. Requires TRAIN_YOUR_AI_REAL and permission to edit the profile.
 
 Beta: subject to change.
 
@@ -501,7 +501,7 @@ func (r ApiListScenarioTemplatesRequest) Execute() (*ListScenarioTemplates200Res
 /*
 ListScenarioTemplates List scenario templates
 
-List the Studio Intelligence scenario templates of the organization. The response is a page with nextCursor, totalCount, and data. The list has a fixed order, so there is no sort parameter. Requires the organization feature flag TRAIN_YOUR_AI_REAL. An organization without it receives 404.
+List the Security Intelligence scenario templates of the organization. The response is a page with nextCursor, totalCount, and data. The list has a fixed order, so there is no sort parameter. Requires the organization feature flag TRAIN_YOUR_AI_REAL. An organization without it receives 404.
 
 Beta: subject to change.
 
@@ -663,7 +663,7 @@ func (r ApiUnlinkScenarioTemplateProfileRequest) Execute() (*UnlinkScenarioTempl
 /*
 UnlinkScenarioTemplateProfile Disable a scenario template on a profile
 
-Disables a Studio Intelligence scenario template on an AI pentest profile. Unlinking a pair that is not linked succeeds. Requires TRAIN_YOUR_AI_REAL and permission to edit the profile.
+Disables a Security Intelligence scenario template on an AI pentest profile. Unlinking a pair that is not linked succeeds. Requires TRAIN_YOUR_AI_REAL and permission to edit the profile.
 
 Beta: subject to change.
 

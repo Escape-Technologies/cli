@@ -19,7 +19,7 @@ import (
 // checks if the ScenarioTemplateSummary type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ScenarioTemplateSummary{}
 
-// ScenarioTemplateSummary A Studio Intelligence scenario template of the organization.
+// ScenarioTemplateSummary A Security Intelligence scenario template of the organization.
 type ScenarioTemplateSummary struct {
 	// The id of the scenario template
 	Id string `json:"id"`
