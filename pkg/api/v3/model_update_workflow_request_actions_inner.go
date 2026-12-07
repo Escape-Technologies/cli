@@ -19,6 +19,7 @@ import (
 type UpdateWorkflowRequestActionsInner struct {
 	CreateActWorkflowActionUsingUpdateAsset    *CreateActWorkflowActionUsingUpdateAsset
 	CreateExportWorkflowActionUsingJira1       *CreateExportWorkflowActionUsingJira1
+	CreateExportWorkflowActionUsingLinear      *CreateExportWorkflowActionUsingLinear
 	CreateExportWorkflowActionUsingServiceNow1 *CreateExportWorkflowActionUsingServiceNow1
 	CreateExportWorkflowActionUsingWebhook     *CreateExportWorkflowActionUsingWebhook
 	CreateExportWorkflowActionUsingWiz         *CreateExportWorkflowActionUsingWiz
@@ -55,6 +56,19 @@ func (dst *UpdateWorkflowRequestActionsInner) UnmarshalJSON(data []byte) error {
 		}
 	} else {
 		dst.CreateExportWorkflowActionUsingJira1 = nil
+	}
+
+	// try to unmarshal JSON data into CreateExportWorkflowActionUsingLinear
+	err = json.Unmarshal(data, &dst.CreateExportWorkflowActionUsingLinear)
+	if err == nil {
+		jsonCreateExportWorkflowActionUsingLinear, _ := json.Marshal(dst.CreateExportWorkflowActionUsingLinear)
+		if string(jsonCreateExportWorkflowActionUsingLinear) == "{}" { // empty struct
+			dst.CreateExportWorkflowActionUsingLinear = nil
+		} else {
+			return nil // data stored in dst.CreateExportWorkflowActionUsingLinear, return on the first match
+		}
+	} else {
+		dst.CreateExportWorkflowActionUsingLinear = nil
 	}
 
 	// try to unmarshal JSON data into CreateExportWorkflowActionUsingServiceNow1
@@ -159,6 +173,10 @@ func (src UpdateWorkflowRequestActionsInner) MarshalJSON() ([]byte, error) {
 
 	if src.CreateExportWorkflowActionUsingJira1 != nil {
 		return json.Marshal(&src.CreateExportWorkflowActionUsingJira1)
+	}
+
+	if src.CreateExportWorkflowActionUsingLinear != nil {
+		return json.Marshal(&src.CreateExportWorkflowActionUsingLinear)
 	}
 
 	if src.CreateExportWorkflowActionUsingServiceNow1 != nil {
