@@ -29,6 +29,11 @@ const (
 	// while covering most docs pages end to end.
 	maxDocsPageChars = 12000
 
+	// maxDocsMarkdownBytes bounds the download of one Markdown export. It is
+	// far above maxDocsPageChars on purpose: GetPage locates an anchored
+	// section in the whole page before it cuts the returned window.
+	maxDocsMarkdownBytes = 2 << 20
+
 	// docsPageSectionCap is the initial capacity for sections of one docs page.
 	docsPageSectionCap = 4
 
@@ -72,12 +77,21 @@ type KnowledgeSearchResult struct {
 // KnowledgeDocPage is the full page text returned by GetPage. Text is the
 // page's Markdown export when the docs build publishes one, plain text rebuilt
 // from the search index otherwise. It is capped at maxDocsPageChars;
-// Truncated reports whether the cap was applied.
+// Truncated reports whether the cap was applied. A capped page starts at the
+// section named by the URL fragment when there is one, and Unread lists the
+// sections left out, each with the anchor URL that reads it.
 type KnowledgeDocPage struct {
-	Title     string `json:"title"`
-	URL       string `json:"url"`
-	Text      string `json:"text"`
-	Truncated bool   `json:"truncated"`
+	Title     string        `json:"title"`
+	URL       string        `json:"url"`
+	Text      string        `json:"text"`
+	Truncated bool          `json:"truncated"`
+	Unread    []DocsSection `json:"unread_sections,omitempty"`
+}
+
+// DocsSection is one heading of a docs page and the URL of its anchor.
+type DocsSection struct {
+	Title string `json:"title"`
+	URL   string `json:"url"`
 }
 
 type rawSearchIndexDoc struct {
@@ -177,11 +191,17 @@ func (d *DocsSearchIndex) Search(ctx context.Context, queryInput string, limit i
 // is preferred because it keeps code blocks, tables, and links. Pages the docs
 // build does not export (vulnerability details, release notes) are rebuilt by
 // concatenating every indexed section (page/#anchor) of the page, in index
-// order. The text is capped at maxDocsPageChars.
+// order. The text is capped at maxDocsPageChars: a URL with a #fragment reads
+// from that section, so the end of a long page stays reachable.
 func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*KnowledgeDocPage, error) {
 	key := docsPageKey(urlOrPath)
 	if key == "" {
 		return nil, ErrDocsPageNotFound
+	}
+
+	fragment := ""
+	if parsed, err := url.Parse(strings.TrimSpace(urlOrPath)); err == nil {
+		fragment = parsed.Fragment
 	}
 
 	docs, err := d.loadDocs(ctx)
@@ -191,9 +211,14 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 
 	page := &KnowledgeDocPage{}
 	sections := make([]string, 0, docsPageSectionCap)
+	anchors := make([]indexedDoc, 0, docsPageSectionCap)
 	for _, doc := range docs {
 		if docsPageKey(doc.location) != key {
 			continue
+		}
+
+		if strings.Contains(doc.location, "#") {
+			anchors = append(anchors, doc)
 		}
 
 		if page.Title == "" {
@@ -210,7 +235,7 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 		return nil, ErrDocsPageNotFound
 	}
 
-	text, err := d.fetchMarkdown(ctx, page.URL)
+	text, cut, err := d.fetchMarkdown(ctx, page.URL)
 	if err != nil {
 		log.Printf("WARN knowledge_get_page: markdown export unavailable for %s: %v", page.URL, err)
 
@@ -222,8 +247,32 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 	}
 
 	if runes := []rune(text); len(runes) > maxDocsPageChars {
-		text = string(runes[:maxDocsPageChars])
+		headings := pageHeadings(text, anchors)
+
+		start, found := 0, false
+		for _, h := range headings {
+			if fragment != "" && strings.HasSuffix(h.URL, "#"+fragment) {
+				start, found = h.offset, true
+
+				break
+			}
+		}
+
+		// The section may be past the download limit: say so rather than
+		// return the page start as if it were that section.
+		if fragment != "" && !found && cut {
+			return nil, fmt.Errorf("%w: #%s of %s", ErrDocsSectionTooFar, fragment, page.URL)
+		}
+
+		end := min(start+maxDocsPageChars, len(runes))
+		text = string(runes[start:end])
 		page.Truncated = true
+
+		for _, h := range headings {
+			if h.URL != "" && (h.offset < start || h.offset >= end) {
+				page.Unread = append(page.Unread, h.DocsSection)
+			}
+		}
 	}
 
 	page.Text = text
@@ -231,13 +280,79 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 	return page, nil
 }
 
+// docsHeading is a ## or ### heading of a page's Markdown and its offset in
+// runes.
+type docsHeading struct {
+	DocsSection
+
+	offset int
+}
+
+// pageHeadings finds the headings of a page's Markdown and gives each the URL
+// of the indexed section with the same title. Sections are matched in page
+// order, so a repeated title ("Configuration") gets its own anchor. A heading
+// the index does not list keeps an empty URL.
+func pageHeadings(text string, anchors []indexedDoc) []docsHeading {
+	var headings []docsHeading
+
+	next, offset := 0, 0
+	for _, line := range strings.SplitAfter(text, "\n") {
+		if strings.HasPrefix(line, "## ") || strings.HasPrefix(line, "### ") {
+			title := collapseWhitespace(html.UnescapeString(strings.TrimLeft(line, "# ")))
+			heading := docsHeading{DocsSection: DocsSection{Title: title}, offset: offset}
+
+			for i := next; i < len(anchors); i++ {
+				if strings.EqualFold(collapseWhitespace(html.UnescapeString(anchors[i].title)), title) {
+					heading.URL = anchors[i].url
+					next = i + 1
+
+					break
+				}
+			}
+
+			headings = append(headings, heading)
+		}
+
+		offset += utf8.RuneCountInString(line)
+	}
+
+	return headings
+}
+
+// Pages lists every docs page once (no section anchors), in index order,
+// with its title and URL: a table of contents of the site.
+func (d *DocsSearchIndex) Pages(ctx context.Context) ([]KnowledgeSearchResult, error) {
+	docs, err := d.loadDocs(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	seen := map[string]bool{}
+	pages := make([]KnowledgeSearchResult, 0, len(docs))
+
+	for _, doc := range docs {
+		key := docsPageKey(doc.location)
+		if key == "" || strings.Contains(doc.location, "#") || seen[key] {
+			continue
+		}
+
+		seen[key] = true
+		pages = append(pages, KnowledgeSearchResult{Title: doc.title, URL: doc.url})
+	}
+
+	return pages, nil
+}
+
 // fetchMarkdown downloads the Markdown export Zensical publishes next to each
 // selected HTML page. Any non-2xx answer (unexported page) is an error so the
 // caller falls back to the search index text.
-func (d *DocsSearchIndex) fetchMarkdown(ctx context.Context, pageURL string) (string, error) {
+//
+// cut is true when the export is over maxDocsMarkdownBytes and only its start
+// was read.
+func (d *DocsSearchIndex) fetchMarkdown(ctx context.Context, pageURL string) (text string, cut bool, err error) {
 	parsed, err := url.Parse(pageURL)
 	if err != nil {
-		return "", fmt.Errorf("parse docs page url: %w", err)
+		return "", false, fmt.Errorf("parse docs page url: %w", err)
 	}
 
 	parsed.Fragment = ""
@@ -245,35 +360,42 @@ func (d *DocsSearchIndex) fetchMarkdown(ctx context.Context, pageURL string) (st
 
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, parsed.String(), nil)
 	if err != nil {
-		return "", fmt.Errorf("new docs markdown request: %w", err)
+		return "", false, fmt.Errorf("new docs markdown request: %w", err)
 	}
 
 	req.Header.Set("Accept", "text/markdown")
 
 	resp, err := d.httpClient.Do(req)
 	if err != nil {
-		return "", fmt.Errorf("docs markdown fetch: %w", err)
+		return "", false, fmt.Errorf("docs markdown fetch: %w", err)
 	}
 
 	defer func() { _ = resp.Body.Close() }()
 
 	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
-		return "", fmt.Errorf("docs markdown http %d", resp.StatusCode)
+		return "", false, fmt.Errorf("docs markdown http %d", resp.StatusCode)
 	}
 
 	// The site answers unknown paths with its HTML 404 page; only trust a
 	// Markdown body.
 	if !strings.HasPrefix(resp.Header.Get("Content-Type"), "text/markdown") {
-		return "", fmt.Errorf("docs markdown content type %q", resp.Header.Get("Content-Type"))
+		return "", false, fmt.Errorf("docs markdown content type %q", resp.Header.Get("Content-Type"))
 	}
 
-	// Read one byte past the cap's worst case so truncation is still detected.
-	body, err := io.ReadAll(io.LimitReader(resp.Body, int64(maxDocsPageChars*utf8.UTFMax+1)))
+	// One byte past the cap tells a page cut by the download limit, whose late
+	// sections cannot be located, from a page that fits.
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxDocsMarkdownBytes+1))
 	if err != nil {
-		return "", fmt.Errorf("read docs markdown: %w", err)
+		return "", false, fmt.Errorf("read docs markdown: %w", err)
 	}
 
-	return strings.TrimSpace(string(body)), nil
+	if len(body) > maxDocsMarkdownBytes {
+		log.Printf("WARN knowledge_get_page: markdown export of %s is over %d bytes, its end is not readable", pageURL, maxDocsMarkdownBytes)
+
+		return strings.TrimSpace(string(body[:maxDocsMarkdownBytes])), true, nil
+	}
+
+	return strings.TrimSpace(string(body)), false, nil
 }
 
 // docsPageKey normalises a docs location, path, or absolute URL to the
@@ -292,6 +414,9 @@ func docsPageKey(value string) string {
 			path = parsed.Opaque
 		}
 	}
+
+	// The Markdown exports link to each other as <page>/index.md: same page.
+	path = strings.TrimSuffix(strings.Trim(path, "/"), "index.md")
 
 	return strings.ToLower(strings.Trim(path, "/"))
 }
@@ -650,3 +775,7 @@ var ErrDocsIndexUnavailable = errors.New("docs index unavailable")
 // ErrDocsPageNotFound is returned by GetPage when the docs index has no entry
 // for the requested URL or path.
 var ErrDocsPageNotFound = errors.New("docs page not found")
+
+// ErrDocsSectionTooFar is an anchored read of a section past the download
+// limit of its page.
+var ErrDocsSectionTooFar = errors.New("docs section is past the page download limit")

@@ -158,11 +158,19 @@ func buildKnowledgeGetPageHandler(index *DocsSearchIndex) mcpserver.ToolHandlerF
 			lines = append(lines, "", fmt.Sprintf("[page truncated at %d characters]", maxDocsPageChars))
 		}
 
+		if len(page.Unread) > 0 {
+			lines = append(lines, "", "Sections not shown, read one with its URL:")
+			for _, section := range page.Unread {
+				lines = append(lines, fmt.Sprintf("- %s: %s", section.Title, section.URL))
+			}
+		}
+
 		payload := map[string]any{
 			"title":     page.Title,
 			"url":       page.URL,
 			"text":      page.Text,
 			"truncated": page.Truncated,
+			"unread":    page.Unread,
 		}
 
 		return mcpgo.NewToolResultStructured(payload, strings.Join(lines, "\n")), nil

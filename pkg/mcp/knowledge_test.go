@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -228,6 +229,48 @@ func TestDocsSearchIndex_GetPagePrefersMarkdown(t *testing.T) {
 	}
 }
 
+func TestDocsSearchIndex_GetPageAcceptsMarkdownExportURL(t *testing.T) {
+	t.Parallel()
+
+	index := newDocsIndexFixture(t, privateLocationDocs(), map[string]string{
+		"/documentation/private-location/index.md": "# Private Location",
+	})
+
+	// Markdown exports link to other pages with their index.md URL.
+	page, err := index.GetPage(context.Background(), "https://docs.escape.tech/documentation/private-location/index.md")
+	if err != nil {
+		t.Fatalf("GetPage: %v", err)
+	}
+
+	if page.URL != "https://docs.escape.tech/documentation/private-location/" {
+		t.Errorf("url = %q", page.URL)
+	}
+}
+
+func TestDocsSearchIndex_PagesListsEachPageOnce(t *testing.T) {
+	t.Parallel()
+
+	index := newDocsIndexFixture(t, privateLocationDocs(), nil)
+
+	pages, err := index.Pages(context.Background())
+	if err != nil {
+		t.Fatalf("Pages: %v", err)
+	}
+
+	seen := map[string]bool{}
+	for _, p := range pages {
+		if strings.Contains(p.URL, "#") || seen[p.URL] {
+			t.Errorf("page %q listed twice or with an anchor", p.URL)
+		}
+
+		seen[p.URL] = true
+	}
+
+	if !seen["https://docs.escape.tech/documentation/private-location/"] {
+		t.Errorf("pages = %+v, want the private location page", pages)
+	}
+}
+
 func TestDocsSearchIndex_GetPageAggregatesSections(t *testing.T) {
 	t.Parallel()
 
@@ -399,4 +442,65 @@ func TestFormatGeneralResult_ReferencesRealTools(t *testing.T) {
 	requireContains(t, text, "list_capabilities")
 	requireContains(t, text, "knowledge_get_page")
 	requireMissing(t, text, "insights/actions")
+}
+
+func TestDocsSearchIndex_GetPageReadsTheAnchoredSectionOfALongPage(t *testing.T) {
+	t.Parallel()
+
+	docs := []rawSearchIndexDoc{
+		{Location: "documentation/issues/", Title: "Issues", Text: "<p>Intro.</p>"},
+		{Location: "documentation/issues/#triage", Title: "Triage &amp; Review", Text: "<p>Triage.</p>"},
+		{Location: "documentation/issues/#rescans", Title: "How Scans Change Issue Status", Text: "<p>Rescans.</p>"},
+	}
+	// Longer than the 12k-rune window and than its 4-bytes-per-rune worst case,
+	// so the anchored section is past any cut tied to the window.
+	filler := strings.Repeat("word ", maxDocsPageChars)
+	markdown := "# Issues\n\n## Triage &amp; Review\n\n" + filler + "\n\n## How Scans Change Issue Status\n\nReopen and resolve rules."
+	index := newDocsIndexFixture(t, docs, map[string]string{"/documentation/issues/index.md": markdown})
+
+	whole, err := index.GetPage(context.Background(), "/documentation/issues/")
+	if err != nil {
+		t.Fatalf("GetPage: %v", err)
+	}
+
+	if !whole.Truncated || strings.Contains(whole.Text, "Reopen and resolve") {
+		t.Fatalf("a page over the cap is cut before its last section")
+	}
+
+	want := []DocsSection{{Title: "How Scans Change Issue Status", URL: "https://docs.escape.tech/documentation/issues/#rescans"}}
+	if !reflect.DeepEqual(whole.Unread, want) {
+		t.Errorf("unread = %+v, want %+v", whole.Unread, want)
+	}
+
+	section, err := index.GetPage(context.Background(), "https://docs.escape.tech/documentation/issues/#rescans")
+	if err != nil {
+		t.Fatalf("GetPage: %v", err)
+	}
+
+	if !strings.HasPrefix(section.Text, "## How Scans Change Issue Status") {
+		t.Errorf("anchored read starts with %q", section.Text[:40])
+	}
+
+	if len(section.Unread) != 1 || section.Unread[0].URL != "https://docs.escape.tech/documentation/issues/#triage" {
+		t.Errorf("unread = %+v, want the triage section before the anchor", section.Unread)
+	}
+}
+
+func TestDocsSearchIndex_GetPageFailsOnASectionPastTheDownloadLimit(t *testing.T) {
+	t.Parallel()
+
+	docs := []rawSearchIndexDoc{
+		{Location: "documentation/huge/", Title: "Huge", Text: "<p>Intro.</p>"},
+		{Location: "documentation/huge/#tail", Title: "Tail", Text: "<p>Tail.</p>"},
+	}
+	markdown := "# Huge\n\n" + strings.Repeat("word ", maxDocsMarkdownBytes/5) + "\n\n## Tail\n\nLast words."
+	index := newDocsIndexFixture(t, docs, map[string]string{"/documentation/huge/index.md": markdown})
+
+	if _, err := index.GetPage(context.Background(), "/documentation/huge/#tail"); !errors.Is(err, ErrDocsSectionTooFar) {
+		t.Fatalf("err = %v, want ErrDocsSectionTooFar", err)
+	}
+
+	if page, err := index.GetPage(context.Background(), "/documentation/huge/"); err != nil || !page.Truncated {
+		t.Fatalf("a read without anchor still returns the page start: %v", err)
+	}
 }
