@@ -71,6 +71,7 @@ func (s *Server) Serve(ctx context.Context) error {
 		rootServer,
 		mcpserver.WithStateLess(true),
 		mcpserver.WithDisableStreaming(true),
+		mcpserver.WithMaxRequestBodyBytes(maxRequestBodyBytes),
 		mcpserver.WithHTTPContextFunc(func(ctx context.Context, req *http.Request) context.Context {
 			return InjectAuthContext(ctx, req)
 		}),

@@ -107,7 +107,13 @@ func BuildStubTool(spec ToolSpec) (mcpgo.Tool, error) {
 		stubDescription += " (compact stub — call escape_get_tool_spec for the full input schema)"
 	}
 
-	return mcpgo.NewToolWithRawSchema(spec.Name, stubDescription, rawSchema), nil
+	stub := mcpgo.NewToolWithRawSchema(spec.Name, stubDescription, rawSchema)
+	// Stubs are the default tools/list shape, so clients read the
+	// readOnly/destructive hints from here, not from the full spec.
+	stub.Title = spec.Tool.Title
+	stub.Annotations = spec.Tool.Annotations
+
+	return stub, nil
 }
 
 // originalRequired pulls the `required` array out of the spec's full

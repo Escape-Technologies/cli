@@ -358,6 +358,7 @@ func buildMCPTool(
 	// is not set alongside RawInputSchema — the library refuses to marshal a tool
 	// that has both set (errToolSchemaConflict).
 	tool := mcpgo.NewToolWithRawSchema(buildMCPToolName(capability.Path), description, inputSchema)
+	applyMCPToolAnnotations(&tool, capability.Path)
 	// MCP clients require a top-level object outputSchema. Array commands are
 	// returned as {"items":[...]} by wrapStructuredPayload, so advertise that
 	// wrapped object. A bounded command can withhold its declared schema when
