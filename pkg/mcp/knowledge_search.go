@@ -242,7 +242,16 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 		text = strings.Join(sections, "\n\n")
 	}
 
-	if text == "" {
+	// Pages with no Markdown export and no indexed text (release notes
+	// archives, whose posts are kept out of search on purpose) only exist as
+	// HTML: read their content area rather than return the title alone.
+	if strings.TrimSpace(text) == "" {
+		if text, err = d.fetchHTMLText(ctx, page.URL); err != nil {
+			log.Printf("WARN knowledge_get_page: html content unavailable for %s: %v", page.URL, err)
+		}
+	}
+
+	if strings.TrimSpace(text) == "" {
 		text = page.Title
 	}
 
@@ -396,6 +405,134 @@ func (d *DocsSearchIndex) fetchMarkdown(ctx context.Context, pageURL string) (te
 	}
 
 	return strings.TrimSpace(string(body)), false, nil
+}
+
+// fetchHTMLText downloads a docs page and returns the text of its content
+// area (div.md-content), one line per block, headings as Markdown. It is the
+// last resort for pages the docs build neither exports nor indexes; the
+// download is capped like a Markdown export.
+func (d *DocsSearchIndex) fetchHTMLText(ctx context.Context, pageURL string) (string, error) {
+	parsed, err := url.Parse(pageURL)
+	if err != nil {
+		return "", fmt.Errorf("parse docs page url: %w", err)
+	}
+
+	parsed.Fragment = ""
+
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, parsed.String(), nil)
+	if err != nil {
+		return "", fmt.Errorf("new docs page request: %w", err)
+	}
+
+	resp, err := d.httpClient.Do(req)
+	if err != nil {
+		return "", fmt.Errorf("docs page fetch: %w", err)
+	}
+
+	defer func() { _ = resp.Body.Close() }()
+
+	if resp.StatusCode < http.StatusOK || resp.StatusCode >= http.StatusMultipleChoices {
+		return "", fmt.Errorf("docs page http %d", resp.StatusCode)
+	}
+
+	if !strings.HasPrefix(resp.Header.Get("Content-Type"), "text/html") {
+		return "", fmt.Errorf("docs page content type %q", resp.Header.Get("Content-Type"))
+	}
+
+	return contentText(io.LimitReader(resp.Body, maxDocsMarkdownBytes)), nil
+}
+
+// contentText keeps the text inside the page's div.md-content, skipping
+// scripts, styles and navigation. Block tags end a line so posts, list items
+// and paragraphs stay apart.
+func contentText(r io.Reader) string {
+	tokens := html.NewTokenizer(r)
+
+	var (
+		out   strings.Builder
+		line  strings.Builder
+		depth int // open divs inside the content area, 0 = outside
+		skip  int // open script, style or nav tags
+	)
+
+	flush := func(prefix string) {
+		// "¶" is the permalink next to every heading.
+		if text := strings.TrimSuffix(collapseWhitespace(line.String()), " ¶"); text != "" {
+			out.WriteString(prefix + text + "\n")
+		}
+
+		line.Reset()
+	}
+
+	for {
+		tt := tokens.Next()
+		if tt == html.ErrorToken {
+			flush("")
+
+			return strings.TrimSpace(out.String())
+		}
+
+		name, hasAttr := tokens.TagName()
+		tag := string(name)
+
+		switch tt {
+		case html.StartTagToken:
+			if depth == 0 {
+				if tag == "div" && hasAttr && hasClass(tokens, "md-content") {
+					depth = 1
+				}
+
+				continue
+			}
+
+			switch tag {
+			case "div":
+				depth++
+			case "script", "style", "nav":
+				skip++
+			case "h1", "h2", "h3", "h4", "p", "li", "article", "tr", "pre", "br":
+				flush("")
+			}
+		case html.EndTagToken:
+			if depth == 0 {
+				continue
+			}
+
+			switch tag {
+			case "div":
+				depth--
+			case "script", "style", "nav":
+				skip = max(skip-1, 0)
+			case "h1", "h2":
+				flush("## ")
+			case "h3", "h4":
+				flush("### ")
+			case "p", "li", "article", "tr", "pre":
+				flush("")
+			}
+		case html.TextToken:
+			if depth > 0 && skip == 0 {
+				line.Write(tokens.Text())
+				line.WriteByte(' ')
+			}
+		case html.SelfClosingTagToken, html.CommentToken, html.DoctypeToken, html.ErrorToken:
+		}
+	}
+}
+
+// hasClass reports whether the current start tag has class name among its
+// classes. It consumes the tag's attributes.
+func hasClass(tokens *html.Tokenizer, name string) bool {
+	for {
+		key, val, more := tokens.TagAttr()
+		if string(key) == "class" && strings.Contains(" "+string(val)+" ", " "+name+" ") {
+			return true
+		}
+
+		if !more {
+			return false
+		}
+	}
 }
 
 // docsPageKey normalises a docs location, path, or absolute URL to the

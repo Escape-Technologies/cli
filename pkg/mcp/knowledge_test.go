@@ -168,7 +168,12 @@ func newDocsIndexFixture(t *testing.T, docs []rawSearchIndexDoc, markdown map[st
 			return
 		}
 
-		w.Header().Set("Content-Type", "text/markdown; charset=utf-8")
+		contentType := "text/markdown; charset=utf-8"
+		if !strings.HasSuffix(r.URL.Path, ".md") {
+			contentType = "text/html; charset=utf-8"
+		}
+
+		w.Header().Set("Content-Type", contentType)
 		_, _ = w.Write([]byte(content))
 	})
 
@@ -502,5 +507,29 @@ func TestDocsSearchIndex_GetPageFailsOnASectionPastTheDownloadLimit(t *testing.T
 
 	if page, err := index.GetPage(context.Background(), "/documentation/huge/"); err != nil || !page.Truncated {
 		t.Fatalf("a read without anchor still returns the page start: %v", err)
+	}
+}
+
+func TestDocsSearchIndex_GetPageReadsTheHTMLOfAnUnexportedEmptyPage(t *testing.T) {
+	t.Parallel()
+
+	// A release notes archive: indexed with no text, no Markdown export.
+	docs := []rawSearchIndexDoc{{Location: "release-notes/all/2026/", Title: "2026", Text: ""}}
+	index := newDocsIndexFixture(t, docs, map[string]string{
+		"/release-notes/all/2026/": `<html><body><nav>Menu</nav><div class="md-content" data-md-component="content">
+<article class="md-post"><h2 id="x">#120 · Faster scans<a class="headerlink" href="#x">¶</a></h2><p>Scans now <b>start</b> faster.</p>
+<script>var x = 1;</script><div class="md-post__meta"><p>Read more</p></div></article>
+<article class="md-post"><h2>#119 · SSO</h2><ul><li>Okta</li><li>Entra ID</li></ul></article>
+</div><footer>Footer</footer></body></html>`,
+	})
+
+	page, err := index.GetPage(context.Background(), "https://docs.escape.tech/release-notes/all/2026/")
+	if err != nil {
+		t.Fatalf("GetPage: %v", err)
+	}
+
+	want := "## #120 · Faster scans\nScans now start faster.\nRead more\n## #119 · SSO\nOkta\nEntra ID"
+	if page.Text != want {
+		t.Errorf("text = %q, want %q", page.Text, want)
 	}
 }
