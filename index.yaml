@@ -21,4 +21,1204 @@ entries:
     urls:
     - https://escape-technologies.github.io/cli/private-location-1.15.4.tgz
     version: 1.15.4
-generated: "2026-12-10T15:26:04.910878756Z"
+  - apiVersion: v2
+    appVersion: 1.15.3
+    created: "2026-12-02T12:01:58Z"
+    description: Escape Private Location
+    digest: a17b8e08aadeb7357ee659d9625c933257298ab04a151892c6283225a46b1855
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.15.3.tgz
+    version: 1.15.3
+  - apiVersion: v2
+    appVersion: 1.15.2
+    created: "2026-11-30T18:23:38Z"
+    description: Escape Private Location
+    digest: b4f8e9abadadbe799e5412b35b79fa973f85b4899785798fd27ee1647852a390
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.15.2.tgz
+    version: 1.15.2
+  - apiVersion: v2
+    appVersion: 1.15.0
+    created: "2026-10-28T14:08:19Z"
+    description: Escape Private Location
+    digest: 115b8b6f7f8dcc922f87a3d9563d9809dbefe5ab453064895a2ee2cc9d08e2e0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.15.0.tgz
+    version: 1.15.0
+  - apiVersion: v2
+    appVersion: 1.14.0
+    created: "2026-10-26T13:22:31Z"
+    description: Escape Private Location
+    digest: 9dcc9587f38cd94efe9ed63f475f93fff3391d0c614d79a1be7aaf2e4ebfadad
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.14.0.tgz
+    version: 1.14.0
+  - apiVersion: v2
+    appVersion: 1.13.0
+    created: "2026-10-23T20:33:04Z"
+    description: Escape Private Location
+    digest: d840686b7bad429479c2d3fd93a6f282a903ae37e64da9c8f7dd62d1761a69f7
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.13.0.tgz
+    version: 1.13.0
+  - apiVersion: v2
+    appVersion: 1.12.0
+    created: "2026-10-12T12:36:37Z"
+    description: Escape Private Location
+    digest: 8548ee330db0f022c20e2661d601950a88bf476e13903b94601f7cfdb990c98d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.12.0.tgz
+    version: 1.12.0
+  - apiVersion: v2
+    appVersion: 1.11.0
+    created: "2026-10-07T17:46:12Z"
+    description: Escape Private Location
+    digest: 7313fb85b79b41e1d5a1f8a1338ad440108ae9e89a22d1476431d6eccc39c43c
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.11.0.tgz
+    version: 1.11.0
+  - apiVersion: v2
+    appVersion: 1.10.0
+    created: "2026-10-06T08:11:34Z"
+    description: Escape Private Location
+    digest: 48e81025ac404a08cc5c8cf390125c39621f1bd96ed7b46ed2c160be45e0257c
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.10.0.tgz
+    version: 1.10.0
+  - apiVersion: v2
+    appVersion: 1.9.1
+    created: "2026-09-16T15:22:24Z"
+    description: Escape Private Location
+    digest: a9349177afae800ae558abe652b991bc7146d2783dc3af66aa5abdc0ed621daf
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.9.1.tgz
+    version: 1.9.1
+  - apiVersion: v2
+    appVersion: 1.9.0
+    created: "2026-09-07T16:38:27Z"
+    description: Escape Private Location
+    digest: cc704de53817352921b00d4729e079c3680342fcc0d1b0d496037568777e2f7c
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.9.0.tgz
+    version: 1.9.0
+  - apiVersion: v2
+    appVersion: 1.8.12
+    created: "2026-09-03T13:55:07Z"
+    description: Escape Private Location
+    digest: edd4a83feedfc370d5c5c5596981bef8bbebaf333604a2b00507e19877466a67
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.12.tgz
+    version: 1.8.12
+  - apiVersion: v2
+    appVersion: 1.8.11
+    created: "2026-08-31T14:11:26Z"
+    description: Escape Private Location
+    digest: 77b652428ef754c1fd788c113461f623b2836dd94b7aa847672736425864d98f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.11.tgz
+    version: 1.8.11
+  - apiVersion: v2
+    appVersion: 1.8.10
+    created: "2026-08-20T15:21:54Z"
+    description: Escape Private Location
+    digest: b68949999439152a79749dc942ea9cc0244f640d1970fc760adc30758f6d28db
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.10.tgz
+    version: 1.8.10
+  - apiVersion: v2
+    appVersion: 1.8.9
+    created: "2026-08-20T12:08:36Z"
+    description: Escape Private Location
+    digest: e782578776cc1a3cdf027d24b955b7c0c8931b1fd5c78bc7a94961a11f061712
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.9.tgz
+    version: 1.8.9
+  - apiVersion: v2
+    appVersion: 1.8.8
+    created: "2026-08-18T09:39:29Z"
+    description: Escape Private Location
+    digest: 3b33e579f9c8012116af2b00ec61e68433c7e2f994ece37cbbe85bd4ccf53a27
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.8.tgz
+    version: 1.8.8
+  - apiVersion: v2
+    appVersion: 1.8.7
+    created: "2026-08-14T14:06:59Z"
+    description: Escape Private Location
+    digest: 5eea8c8b8a911b7cac7a803831693675f6adad7d5e1e3daaaae7b94a88f1059d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.7.tgz
+    version: 1.8.7
+  - apiVersion: v2
+    appVersion: 1.8.6
+    created: "2026-08-13T16:42:27Z"
+    description: Escape Private Location
+    digest: f90bf27e84c2eed96855fb410f374d33c45493aadb2f4b7b8933cc76f56624b1
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.6.tgz
+    version: 1.8.6
+  - apiVersion: v2
+    appVersion: 1.8.5
+    created: "2026-08-13T15:24:50Z"
+    description: Escape Private Location
+    digest: e5cebb7303f4063283432c1a5fbe53b9deb4fcb03791691a21379599b9c3dded
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.5.tgz
+    version: 1.8.5
+  - apiVersion: v2
+    appVersion: 1.8.4
+    created: "2026-08-12T15:36:21Z"
+    description: Escape Private Location
+    digest: eccc9c8af992dafb7f69d7db073b78d83fa055aeda2950931e3dea358084b1bb
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.4.tgz
+    version: 1.8.4
+  - apiVersion: v2
+    appVersion: 1.8.3
+    created: "2026-08-12T12:15:18Z"
+    description: Escape Private Location
+    digest: 69e61685ae5792a1f27175ebced787ef5105a7d2ca13b8740c1f828d2431d303
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.3.tgz
+    version: 1.8.3
+  - apiVersion: v2
+    appVersion: 1.8.2
+    created: "2026-08-05T13:17:14Z"
+    description: Escape Private Location
+    digest: 155d376d3525536f32762a020d3078879879cf38528f5ddf8e8b48ed6260ff61
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.2.tgz
+    version: 1.8.2
+  - apiVersion: v2
+    appVersion: 1.8.1
+    created: "2026-08-05T09:52:28Z"
+    description: Escape Private Location
+    digest: dbdd1f721591320606e4e24f429c8838ee8341ca6b54af922e1813093b031489
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.1.tgz
+    version: 1.8.1
+  - apiVersion: v2
+    appVersion: 1.8.0
+    created: "2026-08-03T20:07:01Z"
+    description: Escape Private Location
+    digest: b4fe84a50bd9187e2c964dcfb84d8f5af8de73dd1bb3003a74577b7ee8a468f1
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.8.0.tgz
+    version: 1.8.0
+  - apiVersion: v2
+    appVersion: 1.7.0
+    created: "2026-06-18T08:19:35Z"
+    description: Escape Private Location
+    digest: 38670ae7b9c379f064c96d81d7559c7597fd10e2121fd3476cb0967b94c14561
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.7.0.tgz
+    version: 1.7.0
+  - apiVersion: v2
+    appVersion: 1.6.0
+    created: "2026-06-09T17:56:38Z"
+    description: Escape Private Location
+    digest: a646ac139205bfdeb65ef0e41b203680a2895286a9d7f3bdb81283065fccfff5
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.6.0.tgz
+    version: 1.6.0
+  - apiVersion: v2
+    appVersion: 1.5.0
+    created: "2026-06-09T16:50:31Z"
+    description: Escape Private Location
+    digest: 57b912b52360d4a3ec302fd3e21b06dd9321072af109d992fa4fb783f15b3e1c
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.5.0.tgz
+    version: 1.5.0
+  - apiVersion: v2
+    appVersion: 1.4.0
+    created: "2026-06-09T14:09:33Z"
+    description: Escape Private Location
+    digest: 924bd331b3e47f67aef9fafec72c8cc59276dde44cf36d4064eb35fd68f2345e
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
+    appVersion: 1.3.9
+    created: "2026-06-02T12:37:16Z"
+    description: Escape Private Location
+    digest: 347484881648f339385fd423d88e5a63e6bfea6614a9e45d30d9685f9765b9a0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.9.tgz
+    version: 1.3.9
+  - apiVersion: v2
+    appVersion: 1.3.8
+    created: "2026-05-27T12:31:30Z"
+    description: Escape Private Location
+    digest: 1f85e7431c1d3da323ed2c5c59ab45010cc4f4a7b5aba4a075b91b417db569ae
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.8.tgz
+    version: 1.3.8
+  - apiVersion: v2
+    appVersion: 1.3.7
+    created: "2026-05-27T12:14:40Z"
+    description: Escape Private Location
+    digest: 7f1072f228f4a14453773888117b1149115b1366417d0544431bd77c71f8e7b6
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.7.tgz
+    version: 1.3.7
+  - apiVersion: v2
+    appVersion: 1.3.6
+    created: "2026-05-22T20:20:14Z"
+    description: Escape Private Location
+    digest: 98eda6d3f0cb6a545b10f9af7e2f6f33053c0756d7afb383fd8ce33015db7510
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.6.tgz
+    version: 1.3.6
+  - apiVersion: v2
+    appVersion: 1.3.5
+    created: "2026-04-28T11:36:40Z"
+    description: Escape Private Location
+    digest: 028dc0aa016e459d061dfd944b43912b8553b38a3051c61c445a35ba9f622d2d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.5.tgz
+    version: 1.3.5
+  - apiVersion: v2
+    appVersion: 1.3.4
+    created: "2026-04-22T11:55:21Z"
+    description: Escape Private Location
+    digest: d72867a2e69fc8bdfbd05ade956770352af11366e617faa101671a2986a1e89a
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.4.tgz
+    version: 1.3.4
+  - apiVersion: v2
+    appVersion: 1.3.3
+    created: "2026-04-22T09:21:53Z"
+    description: Escape Private Location
+    digest: 5bc16b03861b4e183283fca98d4a1283da564c158bba8e0d09bfc83493d950fd
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.3.tgz
+    version: 1.3.3
+  - apiVersion: v2
+    appVersion: 1.3.2
+    created: "2026-04-21T10:11:25Z"
+    description: Escape Private Location
+    digest: 165b5c3fd15f9730ed7ff54d1ea7632e96d29a650e96e83dd748716a60aae162
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.2.tgz
+    version: 1.3.2
+  - apiVersion: v2
+    appVersion: 1.3.1
+    created: "2026-04-21T09:18:38Z"
+    description: Escape Private Location
+    digest: 022cf2c862c35f4a218e30d3294dc3bd3fa2e8a0fe1d7b63a3e8908483082248
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.1.tgz
+    version: 1.3.1
+  - apiVersion: v2
+    appVersion: 1.3.0
+    created: "2026-04-17T12:32:37Z"
+    description: Escape Private Location
+    digest: abdf3be1feba6589a8caef715b917b726ebefadb51a7d915fccd3db673ff7a45
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.3.0.tgz
+    version: 1.3.0
+  - apiVersion: v2
+    appVersion: 1.2.1
+    created: "2026-04-17T12:12:43Z"
+    description: Escape Private Location
+    digest: dccee70f96415fde07df642977c746fac48b63ec9214b8f274a6598dbe603484
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.2.1.tgz
+    version: 1.2.1
+  - apiVersion: v2
+    appVersion: 1.2.0
+    created: "2026-04-16T14:27:37Z"
+    description: Escape Private Location
+    digest: 1e9c3e74c9748dd6a6489795b143eada64cab66bc9a68195f5d86e6b946fffcc
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.2.0.tgz
+    version: 1.2.0
+  - apiVersion: v2
+    appVersion: 1.1.1
+    created: "2026-04-16T12:20:05Z"
+    description: Escape Private Location
+    digest: ca4c6d2b013c699ad2b66e7023f5890bb35215db6583be5e05b30a480e09dbfa
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.1.1.tgz
+    version: 1.1.1
+  - apiVersion: v2
+    appVersion: 1.1.0
+    created: "2026-04-15T18:32:01Z"
+    description: Escape Private Location
+    digest: b8bfb3e1dce4545c7b55d9902942661c7cefe8f93c29e25b76e7cea9272c813b
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.1.0.tgz
+    version: 1.1.0
+  - apiVersion: v2
+    appVersion: 1.0.2
+    created: "2026-04-14T05:01:59Z"
+    description: Escape Private Location
+    digest: b99752fb08f2f9b64e962a759054ec055c14c52ac8b12b905a078a6e85740358
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.0.2.tgz
+    version: 1.0.2
+  - apiVersion: v2
+    appVersion: 1.0.1
+    created: "2026-04-01T09:05:40Z"
+    description: Escape Private Location
+    digest: c564d634944234a89f0be8d243b433bab283e8a013754a928ae1830c5bf1ccff
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.0.1.tgz
+    version: 1.0.1
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-04-01T08:20:49Z"
+    description: Escape Private Location
+    digest: 331b26e0cfb909cbb0697d98717a90eb71089f74bddab1e14985bc54b0ec40ac
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.0.0.tgz
+    version: 1.0.0
+  - apiVersion: v2
+    appVersion: 0.6.7
+    created: "2026-03-20T16:44:47Z"
+    description: Escape Private Location
+    digest: 642d9776c7d65f9c5d67eb6b3fefab64b79162c08220827b2b166c379cd384a1
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.7.tgz
+    version: 0.6.7
+  - apiVersion: v2
+    appVersion: 0.6.6
+    created: "2026-03-17T11:20:18Z"
+    description: Escape Private Location
+    digest: 538e370797546f13f739a7c21f99fffb23b8c2a8b66c86a94aaaeb0fad857180
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.6.tgz
+    version: 0.6.6
+  - apiVersion: v2
+    appVersion: 0.6.5
+    created: "2026-03-17T11:09:03Z"
+    description: Escape Private Location
+    digest: e59bff3bb76c664f1cce7c6937473f242c4f6a296c0a8db123c2aa24491df596
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.5.tgz
+    version: 0.6.5
+  - apiVersion: v2
+    appVersion: 0.6.4
+    created: "2026-02-16T12:47:32Z"
+    description: Escape Private Location
+    digest: fa7c1f4ef910f361bd618b01f8a23afe18b4a8bf0f0dcb59718f4664ecb51925
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.4.tgz
+    version: 0.6.4
+  - apiVersion: v2
+    appVersion: 0.6.2
+    created: "2025-12-16T19:16:13Z"
+    description: Escape Private Location
+    digest: da2683b31313aa18d16b8e8dc850e6110882b1b1a269f1c844bc5e2cec64ee47
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.2.tgz
+    version: 0.6.2
+  - apiVersion: v2
+    appVersion: 0.6.1
+    created: "2025-12-16T18:40:11Z"
+    description: Escape Private Location
+    digest: 3e96a72f9292dba8ccb3beb24dcd0c4158515c07dc4b4261aa0b1fda19df878d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.1.tgz
+    version: 0.6.1
+  - apiVersion: v2
+    appVersion: 0.6.0
+    created: "2025-12-12T16:06:00Z"
+    description: Escape Private Location
+    digest: c9908cf842997dc498806dfa6c353f043e553e5398c0322c9fa6399fb6f10e9f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.6.0.tgz
+    version: 0.6.0
+  - apiVersion: v2
+    appVersion: 0.5.8
+    created: "2025-12-09T16:57:02Z"
+    description: Escape Private Location
+    digest: 32d2e8fd79c91882245959b8e9c2a2e4c37445cffd69e27f25f63fa25492502f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.8.tgz
+    version: 0.5.8
+  - apiVersion: v2
+    appVersion: 0.5.7
+    created: "2025-12-02T16:15:28Z"
+    description: Escape Private Location
+    digest: afd81a889220f8227c70c7cfde1bb364802c9237e7a9b9d2a20e5fbded25681e
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.7.tgz
+    version: 0.5.7
+  - apiVersion: v2
+    appVersion: 0.5.6
+    created: "2025-11-28T17:30:56Z"
+    description: Escape Private Location
+    digest: cbfb69e09390277038f45bbfbe0449451001bd32ba944de30ca770e667f05626
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.6.tgz
+    version: 0.5.6
+  - apiVersion: v2
+    appVersion: 0.5.5
+    created: "2025-11-26T15:49:00Z"
+    description: Escape Private Location
+    digest: 1d0b070d582965e7ce0462f3a56dcaf7f28d1cfd6421a610300246a6e347abb9
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.5.tgz
+    version: 0.5.5
+  - apiVersion: v2
+    appVersion: 0.5.4
+    created: "2025-11-14T09:39:50Z"
+    description: Escape Private Location
+    digest: ccdcb9437bd70589e5e5df5d68a22b29957407118ad59b9830b8ad4d54f8d74f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.4.tgz
+    version: 0.5.4
+  - apiVersion: v2
+    appVersion: 0.5.3
+    created: "2025-10-31T12:11:24Z"
+    description: Escape Private Location
+    digest: 6441eca901952d77b03f1c1548b1db58630d372d27e6bafccb2a84693d487508
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.3.tgz
+    version: 0.5.3
+  - apiVersion: v2
+    appVersion: 0.5.2
+    created: "2025-10-21T12:01:12Z"
+    description: Escape Private Location
+    digest: e67e95507af44842b75a3f1a34ac3489c133b017430299106d1c96874ab3e261
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.2.tgz
+    version: 0.5.2
+  - apiVersion: v2
+    appVersion: 0.5.1
+    created: "2025-10-14T14:11:00Z"
+    description: Escape Private Location
+    digest: a8068a8150020a9d63353b93778c16905e8366b4e33198056053eea27e7179e0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.1.tgz
+    version: 0.5.1
+  - apiVersion: v2
+    appVersion: 0.5.0
+    created: "2025-10-10T11:48:14Z"
+    description: Escape Private Location
+    digest: 7c908f35c74640205c6fc4a072a5bf914a598ba8d1a34458d5685e4122bae0af
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
+    appVersion: 0.4.0
+    created: "2025-10-09T09:16:38Z"
+    description: Escape Private Location
+    digest: 0130fbb446f0f305785436b334aa169a6d8cd7496a4855821ccbffb83123c0fd
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.4.0.tgz
+    version: 0.4.0
+  - apiVersion: v2
+    appVersion: 0.3.13
+    created: "2025-10-08T15:01:42Z"
+    description: Escape Private Location
+    digest: 676713704383ee2a14f46dac4f86a9a2c6b5ec46dff43c6409f25cd36ab931ef
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.13.tgz
+    version: 0.3.13
+  - apiVersion: v2
+    appVersion: 0.3.12
+    created: "2025-10-07T08:44:38Z"
+    description: Escape Private Location
+    digest: 87566f916060828a100568b43fded5029d38708d184f1a3a1456f8bab134cf45
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.12.tgz
+    version: 0.3.12
+  - apiVersion: v2
+    appVersion: 0.3.11
+    created: "2025-10-06T13:44:39Z"
+    description: Escape Private Location
+    digest: 5bfead8cbee8628d36a4f61a0215f88afe894680119c4d9acc1a39faa9aca4af
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.11.tgz
+    version: 0.3.11
+  - apiVersion: v2
+    appVersion: 0.3.10
+    created: "2025-09-24T16:10:59Z"
+    description: Escape Private Location
+    digest: 7c334769365c5dec02fb7cabfcf734df74ff28faef53cc2324297bb66ba1f01b
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.10.tgz
+    version: 0.3.10
+  - apiVersion: v2
+    appVersion: 0.3.9
+    created: "2025-09-22T13:32:02Z"
+    description: Escape Private Location
+    digest: b8e77f772c3bebc23af17c2452e55297b9bdc2e178fed0cc6746d75e6a5da6c0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.9.tgz
+    version: 0.3.9
+  - apiVersion: v2
+    appVersion: 0.3.8
+    created: "2025-09-19T08:38:37Z"
+    description: Escape Private Location
+    digest: 2b62759f6c1b704ea2530c330ecd2fa8bd335b4d87ed7188b87261110807a963
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.8.tgz
+    version: 0.3.8
+  - apiVersion: v2
+    appVersion: 0.3.7
+    created: "2025-09-19T08:30:34Z"
+    description: Escape Private Location
+    digest: 74a20acd579c6105c3dfa22e6797c29640a414fad45c26e8040a30e9126ce46c
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.7.tgz
+    version: 0.3.7
+  - apiVersion: v2
+    appVersion: 0.3.6
+    created: "2025-09-12T09:39:28Z"
+    description: Escape Private Location
+    digest: dd374f9b4765731366417e78995ced3383e6fc93fa7086d4fc12d69fe18e4fc3
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.6.tgz
+    version: 0.3.6
+  - apiVersion: v2
+    appVersion: 0.3.5
+    created: "2025-09-11T12:03:24Z"
+    description: Escape Private Location
+    digest: af63d0b48c0d57a9d3b33397fe63d5983f892532c440f7a5a60c2699ae49b9cc
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.5.tgz
+    version: 0.3.5
+  - apiVersion: v2
+    appVersion: 0.3.4
+    created: "2025-09-09T07:48:40Z"
+    description: Escape Private Location
+    digest: 2a0f9c5e7999554f4608c1091579975419a51386c632a27fc78b8e2e19960324
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.4.tgz
+    version: 0.3.4
+  - apiVersion: v2
+    appVersion: 0.3.3
+    created: "2025-09-01T15:56:59Z"
+    description: Escape Private Location
+    digest: 1f6e12115283d3b102f66376fec9d5f947d4dc20e1acc662d996523da000b8f3
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.3.tgz
+    version: 0.3.3
+  - apiVersion: v2
+    appVersion: 0.3.2
+    created: "2025-08-26T15:13:48Z"
+    description: Escape Private Location
+    digest: 984b9e86120a02831e0418cf5d1dd31ff0110ceff412d4fbaf4095f93c63fa64
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.2.tgz
+    version: 0.3.2
+  - apiVersion: v2
+    appVersion: 0.3.1
+    created: "2025-08-25T15:38:50Z"
+    description: Escape Private Location
+    digest: 0b354fa8b2a7328d677a5f6a167ee122126f236d7067e1b795896abadf839eec
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
+    appVersion: 0.3.0
+    created: "2025-08-25T15:11:54Z"
+    description: Escape Private Location
+    digest: d1f9ce2b08b4be54004299d4aa5ea27ed892c770b159ae9639d0860fff66747e
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
+    appVersion: 0.2.9
+    created: "2025-07-09T12:58:27Z"
+    description: Escape Private Location
+    digest: 0f496e380ee2da4a059e2ab48a64c5955110549c68d2d81358d0dc6337009b71
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.9.tgz
+    version: 0.2.9
+  - apiVersion: v2
+    appVersion: 0.2.8
+    created: "2025-07-08T15:06:13Z"
+    description: Escape Private Location
+    digest: c4db56cdd7b4ebfb75d4fe15d7e56133b146a7389b6b07a39cbf4639b7467856
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.8.tgz
+    version: 0.2.8
+  - apiVersion: v2
+    appVersion: 0.2.7
+    created: "2025-06-27T16:39:43Z"
+    description: Escape Private Location
+    digest: b7ad26167314e590e00df4b1cfda4229da9a098677c62c0bf20f2b17fa43d616
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.7.tgz
+    version: 0.2.7
+  - apiVersion: v2
+    appVersion: 0.2.6
+    created: "2025-06-24T09:10:06Z"
+    description: Escape Private Location
+    digest: b7897e733a68fc7f3580dd4fff5139e5df86e8f4c2047673e54344262f203557
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.6.tgz
+    version: 0.2.6
+  - apiVersion: v2
+    appVersion: 0.2.5
+    created: "2025-06-19T11:36:16Z"
+    description: Escape Private Location
+    digest: 45d8c236993fce84f9a38f17b856b6eb1f0e16131d9df1d99ed648ff29df986f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.5.tgz
+    version: 0.2.5
+  - apiVersion: v2
+    appVersion: 0.2.4
+    created: "2025-06-19T10:29:47Z"
+    description: Escape Private Location
+    digest: f4b8583654b52b91471fec4243d9c3afccc04decfe65abe7c761ad53f1191fd0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.4.tgz
+    version: 0.2.4
+  - apiVersion: v2
+    appVersion: 0.2.3
+    created: "2025-06-17T14:53:13Z"
+    description: Escape Private Location
+    digest: 4ec96e9e6f5a91f993681522969f88fe8e6b68569eb49d5097816a8a81ec31b1
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.3.tgz
+    version: 0.2.3
+  - apiVersion: v2
+    appVersion: 0.2.2
+    created: "2025-06-16T20:58:19Z"
+    description: Escape Private Location
+    digest: 120644f2fcb12ed43f961fa98fd5caf9f1f48d1f0e5e6f242ef06ce6d034e61f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.2.tgz
+    version: 0.2.2
+  - apiVersion: v2
+    appVersion: 0.2.1
+    created: "2025-06-13T14:49:06Z"
+    description: Escape Private Location
+    digest: 04e5dd30ad1399f1c1e1f2f198a2c2a661a59cc59c67400a0e8bba8e82179cc7
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 0.2.0
+    created: "2025-06-13T13:20:25Z"
+    description: Escape Private Location
+    digest: c7ec0ddcec9c44faf16421811e3f165b68dd9af59f2adab813c95b8bd1a184ca
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.2.0.tgz
+    version: 0.2.0
+  - apiVersion: v2
+    appVersion: 0.1.23
+    created: "2025-06-07T15:18:13Z"
+    description: Escape Private Location
+    digest: b95a73a4e00c9e14e4afaa964135dd43d68ff29f11c154ec083acd0b74fc10e5
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.23.tgz
+    version: 0.1.23
+  - apiVersion: v2
+    appVersion: 0.1.22
+    created: "2025-06-06T08:10:44Z"
+    description: Escape Private Location
+    digest: f18fad56c3c3f05eb504c7606c8787853117728af3be2c05d1b1d4a625512ee2
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.22.tgz
+    version: 0.1.22
+  - apiVersion: v2
+    appVersion: 0.1.21
+    created: "2025-05-23T08:58:43Z"
+    description: Escape Private Location
+    digest: ddcaca38df32243c33866e5e5a44134143d817d43dacdfad56d4fea54b908ef6
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.21.tgz
+    version: 0.1.21
+  - apiVersion: v2
+    appVersion: 0.1.20
+    created: "2025-05-13T08:09:26Z"
+    description: Escape Private Location
+    digest: f8e8532f90cee693a6357dcc5ca386d3235c00e81868cf85f799fb4e2b573c03
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.20.tgz
+    version: 0.1.20
+  - apiVersion: v2
+    appVersion: 0.1.19
+    created: "2025-05-12T16:17:14Z"
+    description: Escape Private Location
+    digest: 994a2270240f1b4975e1accf1c64244cd487fa6bfea2bb5801b11c194562260d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.19.tgz
+    version: 0.1.19
+  - apiVersion: v2
+    appVersion: 0.1.18
+    created: "2025-05-12T15:35:06Z"
+    description: Escape Private Location
+    digest: f7ee8652f8c84f07eb6f0fe517e65634e92f1d5d2c8dfb0fe539839a253ddcda
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.18.tgz
+    version: 0.1.18
+  - apiVersion: v2
+    appVersion: 0.1.17
+    created: "2025-05-07T15:41:59Z"
+    description: Escape Private Location
+    digest: 5a8eb18a4fb9d533e735f62042622f129baceee7a6605bce3149660afd7334ae
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.17.tgz
+    version: 0.1.17
+  - apiVersion: v2
+    appVersion: 0.1.16
+    created: "2025-05-06T22:03:49Z"
+    description: Escape Private Location
+    digest: 7556244166e79cb394467475927864be7348ba172e52dfaf890cbd2609c7fa3f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.16.tgz
+    version: 0.1.16
+  - apiVersion: v2
+    appVersion: 0.1.15
+    created: "2025-05-06T21:57:39Z"
+    description: Escape Private Location
+    digest: 6bb569713820cfccfef51ef5a3870ecd40ac261537753998a63b1638b6ec40bd
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.15.tgz
+    version: 0.1.15
+  - apiVersion: v2
+    appVersion: 0.1.14
+    created: "2025-04-25T15:31:04Z"
+    description: Escape Private Location
+    digest: 995685b523c94f7fb0940812aa1ea4dd34697b19e812dad5493f165f59c600d0
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.14.tgz
+    version: 0.1.14
+  - apiVersion: v2
+    appVersion: 0.1.13
+    created: "2025-04-24T23:32:13Z"
+    description: Escape Private Location
+    digest: 89281d85f0e21f1babc0405fdd574667994d62872cd9eda0c87bc0fc808a2a9e
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.13.tgz
+    version: 0.1.13
+  - apiVersion: v2
+    appVersion: 0.1.12
+    created: "2025-04-23T09:32:03Z"
+    description: Escape Private Location
+    digest: a19cb245c1d9b96fd95ec27d7953f2cc6772ce06d26f269c22b7ebdbf3f26091
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.12.tgz
+    version: 0.1.12
+  - apiVersion: v2
+    appVersion: 0.1.11
+    created: "2025-04-23T09:16:14Z"
+    description: Escape Private Location
+    digest: 5da19bb84ab9e0fd173508ed193901d6440d47e486b56b3da23be9ec6e8d80c3
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.11.tgz
+    version: 0.1.11
+  - apiVersion: v2
+    appVersion: 0.1.10
+    created: "2025-04-23T08:31:41Z"
+    description: Escape Private Location
+    digest: bcd4d645788d61d46833082c60e276935c2b98c0ac642e8644440b3141b8506e
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.10.tgz
+    version: 0.1.10
+  - apiVersion: v2
+    appVersion: 0.1.9
+    created: "2025-04-23T08:30:00Z"
+    description: Escape Private Location
+    digest: db7b6ca273717e7ab055592a50f213d662de340c7453aa2074869b09080ef755
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.9.tgz
+    version: 0.1.9
+  - apiVersion: v2
+    appVersion: 0.1.8
+    created: "2025-04-22T12:32:42Z"
+    description: Escape Private Location
+    digest: 13116e476704bffa7c502065b44f0c0ddb83483cd78a4335b3672c2522562e9a
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.8.tgz
+    version: 0.1.8
+  - apiVersion: v2
+    appVersion: 0.1.7
+    created: "2025-04-22T12:30:35Z"
+    description: Escape Private Location
+    digest: 92caff03fdf2c10567b3ffed8661e0329657ae4f316f6b29235f7d1094dc41cc
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.7.tgz
+    version: 0.1.7
+  - apiVersion: v2
+    appVersion: 0.1.6
+    created: "2025-04-22T12:29:17Z"
+    description: Escape Private Location
+    digest: 550ca3230e4be27096e266506481726d18caa6a868157ca3b14f6edc6f4b1b72
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.6.tgz
+    version: 0.1.6
+  - apiVersion: v2
+    appVersion: 0.1.5
+    created: "2025-04-22T12:09:12Z"
+    description: Escape Private Location
+    digest: 62d1fd29e6c37e9fad6f9c544012d65768ee932ca3723457b8e1a0a5b2acf993
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.5.tgz
+    version: 0.1.5
+  - apiVersion: v2
+    appVersion: 0.1.4
+    created: "2025-04-22T12:01:16Z"
+    description: Escape Private Location
+    digest: 952c7243cb838fbda5ff1cb0d7ae3c49af8838d55548968d7c96836b447b1c9f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.4.tgz
+    version: 0.1.4
+  - apiVersion: v2
+    appVersion: 0.1.3
+    created: "2025-04-22T11:59:50Z"
+    description: Escape Private Location
+    digest: ba28d777929073570c03250fa123e615998bf8e6983cd268738608970527674d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.3.tgz
+    version: 0.1.3
+  - apiVersion: v2
+    appVersion: 0.1.2
+    created: "2025-04-22T11:59:24Z"
+    description: Escape Private Location
+    digest: 2b8555782e8e765d772dfc783eebcacad033b6b2df7255ff8e7ea59e82153db8
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.2.tgz
+    version: 0.1.2
+  - apiVersion: v2
+    appVersion: 0.1.1
+    created: "2025-04-22T11:57:26Z"
+    description: Escape Private Location
+    digest: 9cf81abae2990d0b05843174e16e733dce1f107bd0434057a8c006bcd1ff1ce3
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.1.tgz
+    version: 0.1.1
+  - apiVersion: v2
+    appVersion: 0.1.0
+    created: "2025-04-22T11:54:24Z"
+    description: Escape Private Location
+    digest: a927c113d5cda4cb166655b02c059639cd3cd49128957d54d4877374fa86b2df
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.1.0.tgz
+    version: 0.1.0
+  - apiVersion: v2
+    appVersion: 0.0.29
+    created: "2025-03-22T22:54:37Z"
+    description: Escape Private Location
+    digest: ac23fa1c3a6618de8aa164975bcdf62a20e632034e09d1caf0096568c2baad1d
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.29.tgz
+    version: 0.0.29
+  - apiVersion: v2
+    appVersion: 0.0.28
+    created: "2025-03-19T17:29:31Z"
+    description: Escape Private Location
+    digest: a155bc16630b0ede3a9aec239e381093d0486fe9501e52240ca2245f7c1d606f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.28.tgz
+    version: 0.0.28
+  - apiVersion: v2
+    appVersion: 0.0.27
+    created: "2025-03-19T17:25:10Z"
+    description: Escape Private Location
+    digest: 68ef0601b8680731cbabfb6dd7eae9cd4aca16b5828daef7af91721a1797ea92
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.27.tgz
+    version: 0.0.27
+  - apiVersion: v2
+    appVersion: 0.0.26
+    created: "2025-02-28T11:43:31Z"
+    description: Escape Private Location
+    digest: 8a21f401a25e5dd8f2a49c8a48dc042ad866118a072d815087589ea022a2c6b6
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.26.tgz
+    version: 0.0.26
+  - apiVersion: v2
+    appVersion: 0.0.25
+    created: "2025-02-25T18:25:24Z"
+    description: Escape Private Location
+    digest: 5e2bde03dfd30914cfbcb0a5f67af65fcc40567af78094dde1dccf45588d8297
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.25.tgz
+    version: 0.0.25
+  - apiVersion: v2
+    appVersion: 0.0.24
+    created: "2025-02-25T17:58:20Z"
+    description: Escape Private Location
+    digest: e2c63f44bffae1e37afb5fc48d1a7d2ef038e664ebca4afb7c7018556e1b091b
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.24.tgz
+    version: 0.0.24
+  - apiVersion: v2
+    appVersion: 0.0.23
+    created: "2025-02-25T17:50:55Z"
+    description: Escape Private Location
+    digest: 67daec824f858fe489b93a827ca334bfb55f2ffdd0c4dca08416951de494d88f
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.23.tgz
+    version: 0.0.23
+  - apiVersion: v2
+    appVersion: 0.0.22
+    created: "2025-02-25T17:26:45Z"
+    description: Escape Private Location
+    digest: 0a25e0f7ae0e70a276af6e19c1ff890cd45f9326a65fe00162b0030b69dbc8ba
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.22.tgz
+    version: 0.0.22
+  - apiVersion: v2
+    appVersion: 0.0.21
+    created: "2025-02-25T17:18:51Z"
+    description: Escape Private Location
+    digest: 54c0f720a9fcbf9fafca79419c27945fed2ae4b45d575a1b4c2478c39f8cf1b2
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.21.tgz
+    version: 0.0.21
+  - apiVersion: v2
+    appVersion: 0.0.20
+    created: "2025-02-25T17:10:49Z"
+    description: Escape Private Location
+    digest: cb7f959c1f197d5627f4d67e8726f2c8f2b9be9a6639b85029584bbea7da6cca
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.20.tgz
+    version: 0.0.20
+  - apiVersion: v2
+    appVersion: 0.0.19
+    created: "2025-02-24T17:41:39Z"
+    description: Escape Private Location
+    digest: d94fd262315f7635008e7a1aab38ddcab487b21591f7e0abcce5cacf08dc9fd3
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-0.0.19.tgz
+    version: 0.0.19
+generated: "2026-12-10T16:28:46.268254+01:00"
