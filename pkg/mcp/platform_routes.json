@@ -53,6 +53,8 @@
   { "path": "/network/profiles/", "tokens": ["network", "profiles"] },
   { "path": "/network/wizard/create/", "tokens": ["network", "wizard", "create"] },
   { "path": "/organization/", "tokens": ["organization"] },
+  { "path": "/organization/access/", "tokens": ["organization", "access"] },
+  { "path": "/organization/access/projects/", "tokens": ["organization", "access", "projects"] },
   { "path": "/organization/audit-logs/", "tokens": ["organization", "audit", "logs"] },
   { "path": "/organization/billing/", "tokens": ["organization", "billing"] },
   { "path": "/organization/general/", "tokens": ["organization", "general"] },
