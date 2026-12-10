@@ -17,7 +17,7 @@ import (
 // checks if the CreateExportWorkflowActionUsingJiraParametersStatusMapping type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CreateExportWorkflowActionUsingJiraParametersStatusMapping{}
 
-// CreateExportWorkflowActionUsingJiraParametersStatusMapping Jira status to move the ticket to for each Escape issue status. A status with no entry uses the default: OPEN moves the ticket to the To Do category, RESOLVED to the Done category, and the other statuses leave it unchanged.
+// CreateExportWorkflowActionUsingJiraParametersStatusMapping Jira status to move the ticket to for each Escape issue status. When an issue changes status and that status has no entry: OPEN moves a Done ticket back to the To Do category, RESOLVED, FALSE_POSITIVE and IGNORED move the ticket to the Done category, and MANUAL_REVIEW leaves it unchanged. A new ticket moves only when its status has an entry, or to the Done category when the issue is RESOLVED.
 type CreateExportWorkflowActionUsingJiraParametersStatusMapping struct {
 	OPEN                 *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"OPEN,omitempty"`
 	RESOLVED             *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`

@@ -96,7 +96,7 @@ type GetProfile200ResponseConfigurationSecurityTests struct {
 	Cve2026114938                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_114938,omitempty"`
 	Cve2026123007                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_123007,omitempty"`
 	Cve2026123633                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_123633,omitempty"`
-	Cve2026142748                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_142748,omitempty"`
+	Cve2026142748                             *GetProfile200ResponseConfigurationSecurityTestsCve2026142748             `json:"cve_2026_142748,omitempty"`
 	Cve202663030                              *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_63030,omitempty"`
 	Cve202664638                              *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_64638,omitempty"`
 	CsrfPostBased                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"csrf_post_based,omitempty"`
@@ -2935,9 +2935,9 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026123633(v Get
 }
 
 // GetCve2026142748 returns the Cve2026142748 field value if set, zero value otherwise.
-func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026142748() GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin {
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026142748() GetProfile200ResponseConfigurationSecurityTestsCve2026142748 {
 	if o == nil || IsNil(o.Cve2026142748) {
-		var ret GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin
+		var ret GetProfile200ResponseConfigurationSecurityTestsCve2026142748
 		return ret
 	}
 	return *o.Cve2026142748
@@ -2945,7 +2945,7 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026142748() Get
 
 // GetCve2026142748Ok returns a tuple with the Cve2026142748 field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026142748Ok() (*GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin, bool) {
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026142748Ok() (*GetProfile200ResponseConfigurationSecurityTestsCve2026142748, bool) {
 	if o == nil || IsNil(o.Cve2026142748) {
 		return nil, false
 	}
@@ -2961,8 +2961,8 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) HasCve2026142748() boo
 	return false
 }
 
-// SetCve2026142748 gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin and assigns it to the Cve2026142748 field.
-func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026142748(v GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin) {
+// SetCve2026142748 gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsCve2026142748 and assigns it to the Cve2026142748 field.
+func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026142748(v GetProfile200ResponseConfigurationSecurityTestsCve2026142748) {
 	o.Cve2026142748 = &v
 }
 
