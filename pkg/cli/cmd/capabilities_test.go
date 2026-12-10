@@ -461,7 +461,7 @@ func TestBuildMCPToolSpecsIncludesNonDestructiveWriteTools(t *testing.T) {
 		{tool: "assets_comment", path: "escape-cli assets comment", required: []string{"asset_id"}, properties: []string{"asset_id", "message"}},
 		{tool: "issues_notify", path: "escape-cli issues notify", required: []string{"issue_id"}, properties: []string{"issue_id", "scan_id"}},
 		{tool: "asm_trigger", path: "escape-cli asm trigger", required: []string{"asset_id"}, properties: []string{"asset_id"}},
-		{tool: "roles_bind", path: "escape-cli roles bind", properties: []string{"role_id", "user_id"}},
+		{tool: "roles_bind", path: "escape-cli roles bind", required: []string{"confirm"}, properties: []string{"confirm", "role_id", "user_id"}},
 		{tool: "roles_unbind", path: "escape-cli roles unbind", required: []string{"binding_id", "confirm"}, properties: []string{"binding_id", "confirm"}},
 		{tool: "jobs_rename", path: "escape-cli jobs rename", required: []string{"job_id", "name"}, properties: []string{"job_id", "name"}},
 		{tool: "jobs_send_artefacts", path: "escape-cli jobs send-artefacts", required: []string{"job_id", "email"}, properties: []string{"job_id", "email", "subject"}},

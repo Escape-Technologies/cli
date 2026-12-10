@@ -150,8 +150,8 @@ func init() {
 	rootCmd.AddCommand(mcpCmd)
 }
 
-// destructiveMCPCommands are CLI commands whose MCP tools delete data or
-// bulk-mutate assets. Membership is explicit: appearing in
+// destructiveMCPCommands are CLI commands whose MCP tools delete data,
+// bulk-mutate assets, or change who has access to what. Membership is explicit: appearing in
 // CommandSchemaRegistry does not make a command destructive, and a command
 // in this set is not exposed without the confirm gate applied in buildMCPTool.
 var destructiveMCPCommands = map[string]struct{}{
@@ -166,12 +166,16 @@ var destructiveMCPCommands = map[string]struct{}{
 	"escape-cli custom-rules delete":                       {},
 	"escape-cli locations delete":                          {},
 	"escape-cli workflows delete":                          {},
+	"escape-cli roles bind":                                {},
+	"escape-cli roles create":                              {},
+	"escape-cli roles update":                              {},
 	"escape-cli roles unbind":                              {},
 	"escape-cli integrations delete":                       {},
 	"escape-cli regression-tests delete":                   {},
 	"escape-cli views delete":                              {},
 	"escape-cli vault variables delete":                    {},
 	"escape-cli knowledge-files delete":                    {},
+	"escape-cli users invite":                              {},
 	"escape-cli users deactivate":                          {},
 	"escape-cli locations tags":                            {},
 	"escape-cli security-tests update":                     {},
@@ -469,8 +473,11 @@ func pagedListCommand(command *cobra.Command) bool {
 func skipMCPCommand(path string) bool {
 	name := strings.TrimPrefix(path, "escape-cli ")
 
+	// "me" duplicates "users me": one tool is enough for the catalog. The
+	// CLI keeps both commands.
 	return name == "help" ||
 		name == "help-all" ||
+		name == "me" ||
 		name == "completion" ||
 		name == "capabilities" ||
 		name == "version" ||

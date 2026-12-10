@@ -95,11 +95,11 @@ func TestMCPToolAnnotations(t *testing.T) {
 		openWorld   string
 		confirm     bool
 	}{
-		// Granting access is destructive for clients, without the confirm gate.
-		{name: "roles_bind", readOnly: "false", destructive: "true", idempotent: "false"},
-		{name: "roles_create", readOnly: "false", destructive: "true", idempotent: "false"},
-		{name: "roles_update", readOnly: "false", destructive: "true", idempotent: "false"},
-		{name: "users_invite", readOnly: "false", destructive: "true", idempotent: "false", openWorld: "true"},
+		// Granting access is as risky as removing it: both are behind the confirm gate.
+		{name: "roles_bind", readOnly: "false", destructive: "true", idempotent: "false", confirm: true},
+		{name: "roles_create", readOnly: "false", destructive: "true", idempotent: "false", confirm: true},
+		{name: "roles_update", readOnly: "false", destructive: "true", idempotent: "false", confirm: true},
+		{name: "users_invite", readOnly: "false", destructive: "true", idempotent: "false", openWorld: "true", confirm: true},
 		{name: "roles_unbind", readOnly: "false", destructive: "true", idempotent: "false", confirm: true},
 		{name: "users_deactivate", readOnly: "false", destructive: "true", idempotent: "false", confirm: true},
 		{name: "scans_cancel", readOnly: "false", destructive: "true", idempotent: "false"},

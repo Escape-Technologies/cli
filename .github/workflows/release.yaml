@@ -65,6 +65,11 @@ jobs:
     name: Deploy Helm Charts to GitHub Pages
     runs-on: ubuntu-latest
     needs: binary
+    # One index writer at a time: each run reads gh-pages, merges and pushes it back.
+    concurrency:
+      group: helm-gh-pages
+      queue: max
+      cancel-in-progress: false
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3
@@ -78,10 +83,17 @@ jobs:
 
       - name: Package Helm Chart
         run: |
+          set -euo pipefail
+          url=https://escape-technologies.github.io/cli/
           mkdir -p packaged
           helm package helm --destination packaged
+          # Merge into the gh-pages index so pinned older versions stay installable.
+          # Read the branch, not the Pages URL: Pages can lag the last push. A missing
+          # branch or index fails the release instead of publishing a single-version index.
+          git fetch --depth 1 origin gh-pages
+          git show FETCH_HEAD:index.yaml > index.yaml
           cd packaged
-          helm repo index . --url https://escape-technologies.github.io/cli/
+          helm repo index . --url "$url" --merge ../index.yaml
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
@@ -89,3 +101,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: packaged
           publish_branch: gh-pages
+          # Keep older chart .tgz files that the merged index still lists.
+          keep_files: true

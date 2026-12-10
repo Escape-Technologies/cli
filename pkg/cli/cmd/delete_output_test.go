@@ -923,7 +923,6 @@ func outputSchemaNotExercised() map[string]string {
 		"escape-cli validations get",
 		"escape-cli ai-chats get",
 		"escape-cli ai-chats message",
-		"escape-cli me",
 		"escape-cli users me",
 		"escape-cli users get",
 		"escape-cli users invite",

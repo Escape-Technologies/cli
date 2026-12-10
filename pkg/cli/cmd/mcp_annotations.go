@@ -29,13 +29,10 @@ const (
 )
 
 // destructiveHintMCPCommands are destructive for clients but are not behind
-// the confirm gate. Role and user changes are here because granting access
-// is at least as risky for a security team as removing it.
+// the confirm gate. Role and user changes are behind the gate instead
+// (destructiveMCPCommands): granting access is at least as risky for a
+// security team as removing it.
 var destructiveHintMCPCommands = map[string]struct{}{
-	"escape-cli roles bind":            {},
-	"escape-cli roles create":          {},
-	"escape-cli roles update":          {},
-	"escape-cli users invite":          {},
 	"escape-cli scans cancel":          {},
 	"escape-cli regression-tests stop": {},
 }
