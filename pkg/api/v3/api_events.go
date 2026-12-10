@@ -211,19 +211,19 @@ func (r ApiListEventsRequest) Search(search string) ApiListEventsRequest {
 	return r
 }
 
-// Filter by after date
+// Lower time bound (ISO 8601). On org lists this is the HOT ownerDate pin (defaults to 7 days ago). On a single stream it filters createdAt.
 func (r ApiListEventsRequest) After(after string) ApiListEventsRequest {
 	r.after = &after
 	return r
 }
 
-// Filter by before date
+// Upper time bound (ISO 8601)
 func (r ApiListEventsRequest) Before(before string) ApiListEventsRequest {
 	r.before = &before
 	return r
 }
 
-// Filter by scan IDs
+// Exactly one scan id selects that scan stream; multiple ids are rejected
 func (r ApiListEventsRequest) ScanIds(scanIds string) ApiListEventsRequest {
 	r.scanIds = &scanIds
 	return r
@@ -259,7 +259,7 @@ func (r ApiListEventsRequest) TargetIds(targetIds ListEventsTargetIdsParameter) 
 	return r
 }
 
-// Filter by workflow IDs
+// Exactly one workflow (validation) id selects that stream; multiple ids are rejected
 func (r ApiListEventsRequest) WorkflowIds(workflowIds ListEventsWorkflowIdsParameter) ApiListEventsRequest {
 	r.workflowIds = &workflowIds
 	return r
@@ -319,7 +319,7 @@ func (r ApiListEventsRequest) Attachments(attachments []string) ApiListEventsReq
 	return r
 }
 
-// Filter by public events
+// Deprecated. Accepted for compatibility; ignored.
 func (r ApiListEventsRequest) Public(public string) ApiListEventsRequest {
 	r.public = &public
 	return r
@@ -338,7 +338,7 @@ func (r ApiListEventsRequest) Execute() (*ListEvents200Response, *http.Response,
 /*
 ListEvents List events
 
-List and search events of the organization.
+List and search events. Pass a single scanId or workflowId to read that stream; otherwise lists the organization HOT window (default last 7 days). Multiple stream ids are rejected.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiListEventsRequest
@@ -555,7 +555,18 @@ func (a *EventsAPIService) ListEventsExecute(r ApiListEventsRequest) (*ListEvent
 			error: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 {
-			var v PaginationError
+			var v BadRequest
+			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				newErr.error = err.Error()
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 404 {
+			var v NotFound
 			err = a.client.decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				newErr.error = err.Error()

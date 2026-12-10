@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-// ListEventsWorkflowIdsParameter Filter by workflow IDs
+// ListEventsWorkflowIdsParameter Exactly one workflow (validation) id selects that stream; multiple ids are rejected
 type ListEventsWorkflowIdsParameter struct {
 	ArrayOfString *[]string
 	String        *string
