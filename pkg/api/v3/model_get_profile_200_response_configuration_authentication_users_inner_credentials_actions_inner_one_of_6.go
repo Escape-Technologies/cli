@@ -23,7 +23,7 @@ type GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAction
 	Action               ENUMWAITELEMENT `json:"action"`
 	AllowFailure         *bool           `json:"allow_failure,omitempty"`
 	Locator              string          `json:"locator"`
-	Timeout              float32         `json:"timeout"`
+	Timeout              *float32        `json:"timeout,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,11 +33,12 @@ type _GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActio
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6(action ENUMWAITELEMENT, locator string, timeout float32) *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6 {
+func NewGetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6(action ENUMWAITELEMENT, locator string) *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6 {
 	this := GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6{}
 	this.Action = action
 	this.Locator = locator
-	this.Timeout = timeout
+	var timeout float32 = 10
+	this.Timeout = &timeout
 	return &this
 }
 
@@ -46,6 +47,8 @@ func NewGetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAct
 // but it doesn't guarantee that properties required by API are set
 func NewGetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6WithDefaults() *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6 {
 	this := GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6{}
+	var timeout float32 = 10
+	this.Timeout = &timeout
 	return &this
 }
 
@@ -129,28 +132,36 @@ func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAc
 	o.Locator = v
 }
 
-// GetTimeout returns the Timeout field value
+// GetTimeout returns the Timeout field value if set, zero value otherwise.
 func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6) GetTimeout() float32 {
-	if o == nil {
+	if o == nil || IsNil(o.Timeout) {
 		var ret float32
 		return ret
 	}
-
-	return o.Timeout
+	return *o.Timeout
 }
 
-// GetTimeoutOk returns a tuple with the Timeout field value
+// GetTimeoutOk returns a tuple with the Timeout field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6) GetTimeoutOk() (*float32, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Timeout) {
 		return nil, false
 	}
-	return &o.Timeout, true
+	return o.Timeout, true
 }
 
-// SetTimeout sets field value
+// HasTimeout returns a boolean if a field has been set.
+func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6) HasTimeout() bool {
+	if o != nil && !IsNil(o.Timeout) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeout gets a reference to the given float32 and assigns it to the Timeout field.
 func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6) SetTimeout(v float32) {
-	o.Timeout = v
+	o.Timeout = &v
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf6) MarshalJSON() ([]byte, error) {
@@ -168,7 +179,9 @@ func (o GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAct
 		toSerialize["allow_failure"] = o.AllowFailure
 	}
 	toSerialize["locator"] = o.Locator
-	toSerialize["timeout"] = o.Timeout
+	if !IsNil(o.Timeout) {
+		toSerialize["timeout"] = o.Timeout
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -184,7 +197,6 @@ func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAc
 	requiredProperties := []string{
 		"action",
 		"locator",
-		"timeout",
 	}
 
 	allProperties := make(map[string]interface{})
