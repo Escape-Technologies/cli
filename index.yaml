@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   private-location:
   - apiVersion: v2
+    appVersion: 1.15.6
+    created: "2026-12-11T10:38:37.094710168Z"
+    description: Escape Private Location
+    digest: 2a7f05062dfc57a6f863290c460976faffa527c489efd9ac836a7bc95bd165e4
+    name: private-location
+    type: application
+    urls:
+    - https://escape-technologies.github.io/cli/private-location-1.15.6.tgz
+    version: 1.15.6
+  - apiVersion: v2
     appVersion: 1.15.5
     created: "2026-12-10T15:26:04.911172097Z"
     description: Escape Private Location
@@ -1221,4 +1231,4 @@ entries:
     urls:
     - https://escape-technologies.github.io/cli/private-location-0.0.19.tgz
     version: 0.0.19
-generated: "2026-12-10T16:28:46.268254+01:00"
+generated: "2026-12-11T10:38:37.094268237Z"
