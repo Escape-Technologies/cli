@@ -55,6 +55,7 @@
   { "path": "/organization/", "tokens": ["organization"] },
   { "path": "/organization/access/", "tokens": ["organization", "access"] },
   { "path": "/organization/access/projects/", "tokens": ["organization", "access", "projects"] },
+  { "path": "/organization/access/roles/", "tokens": ["organization", "access", "roles"] },
   { "path": "/organization/audit-logs/", "tokens": ["organization", "audit", "logs"] },
   { "path": "/organization/billing/", "tokens": ["organization", "billing"] },
   { "path": "/organization/general/", "tokens": ["organization", "general"] },
