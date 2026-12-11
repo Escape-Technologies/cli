@@ -27,6 +27,13 @@ type ApiGetEventRequest struct {
 	ctx        context.Context
 	ApiService *EventsAPIService
 	eventId    string
+	owner      *string
+}
+
+// Scan or validation id. Prefer this when browsing a stream.
+func (r ApiGetEventRequest) Owner(owner string) ApiGetEventRequest {
+	r.owner = &owner
+	return r
 }
 
 func (r ApiGetEventRequest) Execute() (*GetEvent200Response, *http.Response, error) {
@@ -36,7 +43,7 @@ func (r ApiGetEventRequest) Execute() (*GetEvent200Response, *http.Response, err
 /*
 GetEvent Get an event
 
-Get an event by ID (including attachments)
+Get an event by ID (including attachments). Pass owner (scan or validation id) to prune HOT partitions; the API resolves ownerDate via Streams.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param eventId The event ID
@@ -73,6 +80,9 @@ func (a *EventsAPIService) GetEventExecute(r ApiGetEventRequest) (*GetEvent200Re
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
 
+	if r.owner != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "owner", r.owner, "form", "")
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
