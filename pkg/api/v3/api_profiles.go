@@ -2716,7 +2716,7 @@ func (r ApiUpdateProfileConfigurationRequest) Execute() (map[string]interface{},
 /*
 UpdateProfileConfiguration Update profile configuration
 
-Update the configuration of a profile
+Update the configuration of a profile. A deprecated `max_duration` in the configuration sets the profile's maximum scan duration when it is a whole number of minutes in the profile kind's range: 60 to 600 for DAST profiles, 360 to 1440 for AI pentest profiles. Any other value is ignored and leaves the duration unchanged.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param profileId The profile ID
