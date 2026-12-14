@@ -34,11 +34,8 @@ new_version="${_major}.${_minor}.${_patch}"
 echo "Bump done: $old_version -> $new_version"
 
 echo "${new_version}" > $PROJECT_ROOT/version.txt
-DOCS_GITHUB="$PROJECT_ROOT/../../docs/docs/01-documentation/05-automate/ci-cd/01-github.md"
-for f in "$PROJECT_ROOT/README.md" "$DOCS_GITHUB"; do
-  sed -i.bak "s|uses: Escape-Technologies/cli@v[0-9.]*|uses: Escape-Technologies/cli@v${new_version}|" "$f"
-  rm -f "${f}.bak"
-done
+sed -i.bak "s|uses: Escape-Technologies/cli@v[0-9.]*|uses: Escape-Technologies/cli@v${new_version}|" "$PROJECT_ROOT/README.md"
+rm -f "$PROJECT_ROOT/README.md.bak"
 cat <<EOF > helm/Chart.yaml
 ---
 apiVersion: v2
