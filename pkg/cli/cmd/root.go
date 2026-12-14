@@ -51,7 +51,7 @@ AGENT INTEGRATION:
 
 DOCUMENTATION:
 
-  https://docs.escape.tech/documentation/tooling/cli`,
+  https://escape.tech/docs/automate/cli/`,
 	PersistentPreRunE: func(cmd *cobra.Command, _ []string) error {
 		verbosityFrom := "command line argument"
 		if envVerbosity := env.GetVerbosity(); envVerbosity > rootCmdVerbose {

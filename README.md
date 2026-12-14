@@ -7,7 +7,7 @@ Two main use cases:
 - **Security scanning** — trigger scans, manage vulnerabilities, and integrate Escape into CI/CD pipelines
 - **Private Location** — run a self-hosted tunnel to reach APIs inside private networks
 
-Full documentation: [docs.escape.tech/documentation/tooling/cli](https://docs.escape.tech/documentation/tooling/cli)
+Full documentation: [escape.tech/docs/automate/cli](https://escape.tech/docs/automate/cli/)
 
 ## Installation
 
