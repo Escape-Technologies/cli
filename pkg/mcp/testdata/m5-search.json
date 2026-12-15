@@ -1,0 +1,82 @@
+{
+  "config": {
+    "lang": [
+      "escape"
+    ],
+    "separator": "[\\s\\u200b\\-_,:!=\\[\\]()\"`/]+|\\.(?!\\d)|&[lg]t;|(?!\\b)(?=[A-Z][a-z])"
+  },
+  "items": [
+    {
+      "location": "",
+      "level": 1,
+      "title": "Escape Documentation",
+      "text": "<p>Escape is an offensive-security platform for AppSec and ProdSec teams. It discovers your attack surface, tests it with business-logic aware agents, validates exploitability, and delivers AI-assisted remediations into engineering workflows.</p>",
+      "path": [
+        "Documentation"
+      ],
+      "tags": []
+    },
+    {
+      "location": "#start-here",
+      "level": 2,
+      "title": "Start Here",
+      "text": "<ul> <li>Introduction to Escape: the platform, the key concepts, and the security problems we solve.</li> <li>Choose Your Product: ASM, DAST, AI App Pentesting, and how they fit together.</li> </ul>",
+      "path": [
+        "Documentation"
+      ],
+      "tags": []
+    },
+    {
+      "location": "#explore-the-platform",
+      "level": 2,
+      "title": "Explore the Platform",
+      "text": "<ul> <li>ASM: discover internet-exposed assets and keep your inventory live.</li> <li>DAST: run business-logic aware scans against APIs, web apps, and LLM-backed endpoints.</li> <li>AI App Pentesting: agentic attackers that reason across your graph and prove exploitability.</li> <li>AI Network Pentesting: attack your IPs, ranges, and domains, from the internet or from inside your network, with every finding reproduced (beta).</li> <li>Platform: authentication, private locations, firewall, and scan quality controls.</li> <li>Integrations: hook Escape into your cloud providers, repositories, CI/CD, and ticketing.</li> <li>Governance: triage, reporting, and compliance against OWASP, PCI-DSS, SOC 2, and more.</li> <li>Tooling: the CLI, the Public API, and the MCP Server for programmatic control.</li> <li>Enterprise: SSO, RBAC, audit logs, and privacy controls.</li> </ul>",
+      "path": [
+        "Documentation"
+      ],
+      "tags": []
+    },
+    {
+      "location": "#get-help",
+      "level": 2,
+      "title": "Get Help",
+      "text": "<p>Reach out on your dedicated support channel, or email us at support@escape.tech. Support &amp; SLA lists every channel, including the Slack Community.</p>",
+      "path": [
+        "Documentation"
+      ],
+      "tags": []
+    },
+    {
+      "location": "platform/scan-quality/roadmap/",
+      "level": 1,
+      "title": "Automated Notifications",
+      "text": "",
+      "path": [
+        "Documentation",
+        "Platform",
+        "Scan Troubleshooting",
+        "Automated Notifications"
+      ],
+      "tags": [
+        "notifications",
+        "workflows"
+      ]
+    },
+    {
+      "location": "platform/scan-quality/roadmap/#automated-notifications_1",
+      "level": 2,
+      "title": "Automated Notifications",
+      "text": "<p>Use the Scan Failed workflow trigger to notify your team when a scan fails. Supported notification actions include Email, Slack, Discord, and Teams. You can also export the failure through a Webhook action.</p> <p>See Workflow Triggers for setup.</p> <p>For monitoring specific problem codes, retrieve diagnostics through the Public API and filter them in your monitoring system.</p>",
+      "path": [
+        "Documentation",
+        "Platform",
+        "Scan Troubleshooting",
+        "Automated Notifications"
+      ],
+      "tags": [
+        "notifications",
+        "workflows"
+      ]
+    }
+  ]
+}

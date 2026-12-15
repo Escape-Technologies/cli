@@ -37,7 +37,7 @@ func KnowledgeToolNames() []string {
 }
 
 // KnowledgeOptions configures the answer_question tool. Zero-value fields
-// fall back to the production defaults (docs.escape.tech, app.escape.tech).
+// fall back to the production defaults (escape.tech/docs, app.escape.tech).
 type KnowledgeOptions struct {
 	DocsSiteURL     string
 	DocsIndexURL    string
@@ -110,7 +110,7 @@ func buildKnowledgeGetPageTool() mcpgo.Tool {
 			mcpgo.Required(),
 			mcpgo.Description(
 				"Docs page URL or path returned by knowledge_answer_question, e.g. "+
-					"https://docs.escape.tech/documentation/platform/private-location/ or /documentation/platform/private-location/. "+
+					"https://escape.tech/docs/platform/private-location/ or /platform/private-location/. "+
 					"Anchors (#section) are ignored; the whole page is returned.",
 			),
 		),
@@ -130,7 +130,7 @@ func buildKnowledgeGetPageHandler(index *DocsSearchIndex) mcpserver.ToolHandlerF
 		target := strings.TrimSpace(request.GetString("url", ""))
 		if target == "" {
 			return mcpgo.NewToolResultError(
-				`Invalid input. Expected {"url":"https://docs.escape.tech/... or /documentation/..."}.`,
+				`Invalid input. Expected {"url":"https://escape.tech/docs/... or /platform/..."}.`,
 			), nil
 		}
 
@@ -433,23 +433,24 @@ func appendPlatformLinks(lines *[]string, platformLinks []PlatformLink, platform
 	*lines = append(*lines, fmt.Sprintf("1. [Escape platform](%s)", ensureTrailingSlash(platformBase)))
 }
 
+// docsHomeURL is the docs site URL as a directory: the home of a site served
+// under a path (https://escape.tech/docs/) is that path, not the host root.
 func docsHomeURL(docsSite string) string {
-	if base, err := url.Parse(docsSite); err == nil {
-		return base.ResolveReference(&url.URL{Path: "/documentation/"}).String()
-	}
-
-	return strings.TrimRight(docsSite, "/") + "/documentation/"
+	return docsSiteDirectory(docsSite)
 }
 
+// docsSearchURL is the docs home with the query in its q parameter.
 func docsSearchURL(docsSite, query string) string {
-	base, err := url.Parse(docsSite)
+	home := docsHomeURL(docsSite)
+
+	parsed, err := url.Parse(home)
 	if err != nil {
-		return strings.TrimRight(docsSite, "/") + "/documentation/?q=" + url.QueryEscape(query)
+		return home + "?q=" + url.QueryEscape(query)
 	}
 
-	ref := &url.URL{Path: "/documentation/", RawQuery: "q=" + url.QueryEscape(query)}
+	parsed.RawQuery = "q=" + url.QueryEscape(query)
 
-	return base.ResolveReference(ref).String()
+	return parsed.String()
 }
 
 func ensureTrailingSlash(value string) string {

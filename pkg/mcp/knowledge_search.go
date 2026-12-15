@@ -18,8 +18,8 @@ import (
 )
 
 const (
-	defaultDocsSiteURL        = "https://docs.escape.tech/"
-	defaultDocsSearchIndexURL = "https://docs.escape.tech/search.json"
+	defaultDocsSiteURL        = "https://escape.tech/docs/"
+	defaultDocsSearchIndexURL = "https://escape.tech/docs/search.json"
 	defaultDocsIndexTTL       = 5 * time.Minute
 	maxDocsSnippetChars       = 220
 	maxDocsResultsPerQuery    = 8
@@ -51,7 +51,7 @@ const (
 	termCoverageWeight = 3
 )
 
-// DocsSearchIndex caches and queries the docs.escape.tech search index built
+// DocsSearchIndex caches and queries the escape.tech/docs search index built
 // by Zensical, and reads full pages from their Markdown exports.
 type DocsSearchIndex struct {
 	docsSiteURL    string
@@ -114,10 +114,11 @@ type indexedDoc struct {
 // option can be overridden by passing DocsSearchIndexOptions.
 func NewDocsSearchIndex(options DocsSearchIndexOptions) *DocsSearchIndex {
 	index := &DocsSearchIndex{
-		// Trailing slashes in the docs site URL break url.ResolveReference
-		// because the joined location ends up at the docs site root rather
-		// than the relative path. Strip them defensively.
-		docsSiteURL:    strings.TrimRight(firstNonEmpty(options.DocsSiteURL, defaultDocsSiteURL), "/"),
+		// A site URL is a directory. Without a trailing slash,
+		// url.ResolveReference drops the last path segment, so
+		// https://escape.tech/docs plus platform/x/ would become
+		// https://escape.tech/platform/x/.
+		docsSiteURL:    docsSiteDirectory(firstNonEmpty(options.DocsSiteURL, defaultDocsSiteURL)),
 		searchIndexURL: firstNonEmpty(options.SearchIndexURL, defaultDocsSearchIndexURL),
 		ttl:            firstNonZero(options.TTL, defaultDocsIndexTTL),
 		httpClient:     options.HTTPClient,
@@ -194,10 +195,13 @@ func (d *DocsSearchIndex) Search(ctx context.Context, queryInput string, limit i
 // order. The text is capped at maxDocsPageChars: a URL with a #fragment reads
 // from that section, so the end of a long page stays reachable.
 func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*KnowledgeDocPage, error) {
-	key := docsPageKey(urlOrPath)
-	if key == "" {
+	// A blank input is not the home page. An empty index location and a
+	// fragment-only location are the home page; docsPageKey maps those.
+	if strings.TrimSpace(urlOrPath) == "" {
 		return nil, ErrDocsPageNotFound
 	}
+
+	key := d.docsPageKey(urlOrPath)
 
 	fragment := ""
 	if parsed, err := url.Parse(strings.TrimSpace(urlOrPath)); err == nil {
@@ -213,7 +217,7 @@ func (d *DocsSearchIndex) GetPage(ctx context.Context, urlOrPath string) (*Knowl
 	sections := make([]string, 0, docsPageSectionCap)
 	anchors := make([]indexedDoc, 0, docsPageSectionCap)
 	for _, doc := range docs {
-		if docsPageKey(doc.location) != key {
+		if d.docsPageKey(doc.location) != key {
 			continue
 		}
 
@@ -340,7 +344,7 @@ func (d *DocsSearchIndex) Pages(ctx context.Context) ([]KnowledgeSearchResult, e
 	pages := make([]KnowledgeSearchResult, 0, len(docs))
 
 	for _, doc := range docs {
-		key := docsPageKey(doc.location)
+		key := d.docsPageKey(doc.location)
 		if key == "" || strings.Contains(doc.location, "#") || seen[key] {
 			continue
 		}
@@ -535,27 +539,116 @@ func hasClass(tokens *html.Tokenizer, name string) bool {
 	}
 }
 
+// docsHomePageKey is the lookup key of the site root. The docs home is
+// indexed with an empty location, and its sections are fragment-only
+// ("#start-here"). Both share this key, so a search hit on a home section
+// reads the home page.
+const docsHomePageKey = "/"
+
+// legacyDocsPathPrefix is the path every page had on the former site,
+// https://docs.escape.tech/documentation/<path>, which now redirects to
+// https://escape.tech/docs/<path>. Page keys drop it, so URLs and paths
+// agents kept from the former site still name the same page.
+const legacyDocsPathPrefix = "documentation/"
+
+// docsSiteDirectory returns site as a directory URL. The path ends in a
+// slash, so a relative index location is joined under that path instead of
+// replacing it.
+func docsSiteDirectory(raw string) string {
+	parsed, err := url.Parse(strings.TrimSpace(raw))
+	if err != nil || parsed.Scheme == "" || parsed.Host == "" {
+		return strings.TrimSpace(raw)
+	}
+
+	if parsed.Path == "" {
+		parsed.Path = "/"
+	} else if !strings.HasSuffix(parsed.Path, "/") {
+		parsed.Path += "/"
+	}
+
+	parsed.RawQuery = ""
+	parsed.Fragment = ""
+
+	return parsed.String()
+}
+
+// resolveDocsURL joins a search-index location onto the site URL. An absolute
+// location is returned unchanged. A relative one stays under the site path:
+// https://escape.tech/docs/ plus platform/x/ is https://escape.tech/docs/platform/x/.
+func resolveDocsURL(siteURL, location string) string {
+	base, err := url.Parse(docsSiteDirectory(siteURL))
+	if err != nil {
+		return location
+	}
+
+	ref, err := url.Parse(location)
+	if err != nil {
+		return location
+	}
+
+	return base.ResolveReference(ref).String()
+}
+
 // docsPageKey normalises a docs location, path, or absolute URL to the
-// canonical key of the page it belongs to: scheme/host and fragment dropped,
-// slashes trimmed, lowercased. Inputs that do not identify a page yield "".
-func docsPageKey(value string) string {
+// canonical key of the page it belongs to. The key is relative to the
+// configured site URL, so a Search result under https://escape.tech/docs/
+// matches the index location it was built from. Scheme, host and fragment
+// are dropped, the former site's documentation/ prefix too, slashes trimmed,
+// and the rest lowercased. The site root, an empty location and a
+// fragment-only location share docsHomePageKey.
+func (d *DocsSearchIndex) docsPageKey(value string) string {
 	raw := strings.TrimSpace(value)
-	if raw == "" {
+	if raw == "" || strings.HasPrefix(raw, "#") {
+		return docsHomePageKey
+	}
+
+	parsed, err := url.Parse(raw)
+	if err != nil {
 		return ""
 	}
 
-	path := raw
-	if parsed, err := url.Parse(raw); err == nil {
-		path = parsed.Path
-		if path == "" {
-			path = parsed.Opaque
+	path := parsed.Path
+	if path == "" {
+		path = parsed.Opaque
+	}
+
+	if path == "" {
+		return docsHomePageKey
+	}
+
+	sitePath := "/"
+	if site, serr := url.Parse(d.docsSiteURL); serr == nil && site.Path != "" {
+		sitePath = site.Path
+		if !strings.HasSuffix(sitePath, "/") {
+			sitePath += "/"
+		}
+	}
+
+	if sitePath != "/" {
+		prefix := strings.TrimSuffix(sitePath, "/")
+
+		switch {
+		case path == prefix || path == sitePath:
+			return docsHomePageKey
+		case strings.HasPrefix(path, sitePath):
+			path = strings.TrimPrefix(path, sitePath)
 		}
 	}
 
 	// The Markdown exports link to each other as <page>/index.md: same page.
 	path = strings.TrimSuffix(strings.Trim(path, "/"), "index.md")
 
-	return strings.ToLower(strings.Trim(path, "/"))
+	path = strings.ToLower(strings.Trim(path, "/"))
+	if path+"/" == legacyDocsPathPrefix {
+		return docsHomePageKey
+	}
+
+	path = strings.TrimPrefix(path, legacyDocsPathPrefix)
+	if path == "" {
+		return docsHomePageKey
+	}
+
+	return path
 }
 
 type docsQuerySpec struct {
@@ -751,11 +844,9 @@ func (d *DocsSearchIndex) fetchDocs(ctx context.Context) ([]indexedDoc, error) {
 	}
 
 	docs := make([]indexedDoc, 0, len(payload.Items))
+	// An empty location is the site home. Its sections are fragment-only and
+	// share the home lookup key, so the row stays in the index.
 	for _, raw := range payload.Items {
-		if strings.TrimSpace(raw.Location) == "" {
-			continue
-		}
-
 		docs = append(docs, toIndexedDoc(raw, d.docsSiteURL))
 	}
 
@@ -769,12 +860,7 @@ func toIndexedDoc(raw rawSearchIndexDoc, docsSiteURL string) indexedDoc {
 		cleanTitle = raw.Location
 	}
 
-	absolute := raw.Location
-	if base, err := url.Parse(docsSiteURL); err == nil {
-		if ref, err := url.Parse(raw.Location); err == nil {
-			absolute = base.ResolveReference(ref).String()
-		}
-	}
+	absolute := resolveDocsURL(docsSiteURL, raw.Location)
 
 	return indexedDoc{
 		location:           raw.Location,

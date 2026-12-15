@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"reflect"
 	"strings"
 	"testing"
@@ -148,10 +149,27 @@ func TestDocsSearchIndex_SearchScoresMatches(t *testing.T) {
 func newDocsIndexFixture(t *testing.T, docs []rawSearchIndexDoc, markdown map[string]string) *DocsSearchIndex {
 	t.Helper()
 
+	return newDocsIndexAt(t, "https://docs.escape.tech/", docs, markdown)
+}
+
+// newDocsIndexAt is newDocsIndexFixture with the site URL the index locations
+// resolve against. The search index itself is always served at the same
+// search.json path, so a test can vary the site without moving the fixture.
+func newDocsIndexAt(t *testing.T, site string, docs []rawSearchIndexDoc, markdown map[string]string) *DocsSearchIndex {
+	t.Helper()
+
 	body, err := json.Marshal(map[string]any{"config": map[string]any{}, "items": docs})
 	if err != nil {
 		t.Fatalf("marshal docs index: %v", err)
 	}
+
+	return newDocsIndexFromBody(t, site, body, markdown)
+}
+
+// newDocsIndexFromBody serves a search.json body (a real index, or a slice of
+// one) at the fixture search.json URL and resolves its locations against site.
+func newDocsIndexFromBody(t *testing.T, site string, body []byte, markdown map[string]string) *DocsSearchIndex {
+	t.Helper()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/search.json", func(w http.ResponseWriter, _ *http.Request) {
@@ -178,7 +196,7 @@ func newDocsIndexFixture(t *testing.T, docs []rawSearchIndexDoc, markdown map[st
 	})
 
 	return NewDocsSearchIndex(DocsSearchIndexOptions{
-		DocsSiteURL:    "https://docs.escape.tech/",
+		DocsSiteURL:    site,
 		SearchIndexURL: "https://docs.escape.tech/search.json",
 		TTL:            time.Minute,
 		HTTPClient:     &http.Client{Transport: handlerTransport{mux}},
@@ -531,5 +549,313 @@ func TestDocsSearchIndex_GetPageReadsTheHTMLOfAnUnexportedEmptyPage(t *testing.T
 	want := "## #120 · Faster scans\nScans now start faster.\nRead more\n## #119 · SSO\nOkta\nEntra ID"
 	if page.Text != want {
 		t.Errorf("text = %q, want %q", page.Text, want)
+	}
+}
+
+func TestNewDocsSearchIndex_DefaultsToEscapeTechDocs(t *testing.T) {
+	t.Parallel()
+
+	index := NewDocsSearchIndex(DocsSearchIndexOptions{})
+	if index.docsSiteURL != "https://escape.tech/docs/" {
+		t.Errorf("docsSiteURL = %q, want https://escape.tech/docs/", index.docsSiteURL)
+	}
+
+	if index.searchIndexURL != "https://escape.tech/docs/search.json" {
+		t.Errorf("searchIndexURL = %q, want https://escape.tech/docs/search.json", index.searchIndexURL)
+	}
+}
+
+func TestDocsLocationResolvesAgainstTheSiteURL(t *testing.T) {
+	t.Parallel()
+
+	docs := []rawSearchIndexDoc{{
+		Location: "platform/x/",
+		Title:    "Relative Target",
+		Text:     "<p>A relative index location.</p>",
+	}}
+	cases := []struct {
+		site string
+		want string
+	}{
+		{"https://docs.escape.tech/", "https://docs.escape.tech/platform/x/"},
+		{"https://docs.escape.tech", "https://docs.escape.tech/platform/x/"},
+		{"https://escape.tech/docs/", "https://escape.tech/docs/platform/x/"},
+		{"https://escape.tech/docs", "https://escape.tech/docs/platform/x/"},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.site, func(t *testing.T) {
+			t.Parallel()
+
+			index := newDocsIndexAt(t, tc.site, docs, nil)
+
+			results, err := index.Search(context.Background(), "relative target", 5)
+			if err != nil {
+				t.Fatalf("Search: %v", err)
+			}
+
+			if len(results) == 0 || results[0].URL != tc.want {
+				t.Fatalf("Search URL = %+v, want %s", results, tc.want)
+			}
+
+			page, err := index.GetPage(context.Background(), results[0].URL)
+			if err != nil {
+				t.Fatalf("GetPage: %v", err)
+			}
+
+			if page.URL != tc.want {
+				t.Errorf("GetPage URL = %q, want %q", page.URL, tc.want)
+			}
+		})
+	}
+}
+
+func TestDocsLocationKeepsAnAbsoluteURL(t *testing.T) {
+	t.Parallel()
+
+	const absolute = "https://cdn.example/kept/"
+
+	index := newDocsIndexAt(t, "https://escape.tech/docs/", []rawSearchIndexDoc{{
+		Location: absolute,
+		Title:    "Absolute Target",
+		Text:     "<p>Kept.</p>",
+	}}, nil)
+
+	results, err := index.Search(context.Background(), "absolute target", 5)
+	if err != nil {
+		t.Fatalf("Search: %v", err)
+	}
+
+	if len(results) == 0 || results[0].URL != absolute {
+		t.Fatalf("Search URL = %+v, want %s", results, absolute)
+	}
+}
+
+// newSiteDocs is the shape of the escape.tech/docs index: relative locations
+// with no documentation/ prefix, the home page at the empty location and its
+// sections fragment-only.
+func newSiteDocs() []rawSearchIndexDoc {
+	return []rawSearchIndexDoc{
+		{Location: "", Title: "Escape Documentation", Text: "<p>Welcome to the docs home.</p>"},
+		{Location: "#start-here", Title: "Start here", Text: "<p>First steps on the home page.</p>"},
+		{Location: "platform/private-location/", Title: "Private Locations", Text: "<p>Intro about private locations.</p>"},
+		{Location: "platform/private-location/#setup", Title: "Setup", Text: "<p>Setup steps for a private location.</p>"},
+		{Location: "platform/other/", Title: "Other", Text: "<p>Unrelated page.</p>"},
+	}
+}
+
+func TestDocsSearchIndex_NewSiteResultsStayUnderDocsPath(t *testing.T) {
+	t.Parallel()
+
+	index := newDocsIndexAt(t, "https://escape.tech/docs/", newSiteDocs(), nil)
+
+	results, err := index.Search(context.Background(), "private location", 5)
+	if err != nil {
+		t.Fatalf("Search: %v", err)
+	}
+
+	if len(results) == 0 {
+		t.Fatalf("expected at least one result")
+	}
+
+	for _, r := range results {
+		if !strings.HasPrefix(r.URL, "https://escape.tech/docs/platform/private-location/") {
+			t.Errorf("result URL = %q, want it under https://escape.tech/docs/platform/private-location/", r.URL)
+		}
+	}
+}
+
+// TestDocsSearchIndex_GetPageAcceptsEveryPageForm covers what agents pass to
+// knowledge_get_page: the new URL, a path relative to the site, and the URL
+// or path of the former docs.escape.tech site, which redirects to the new one.
+func TestDocsSearchIndex_GetPageAcceptsEveryPageForm(t *testing.T) {
+	t.Parallel()
+
+	const want = "https://escape.tech/docs/platform/private-location/"
+
+	index := newDocsIndexAt(t, "https://escape.tech/docs/", newSiteDocs(), map[string]string{
+		"/docs/platform/private-location/index.md": "# Private Locations",
+	})
+
+	inputs := []string{
+		"https://escape.tech/docs/platform/private-location/",
+		"https://escape.tech/docs/platform/private-location/#setup",
+		"https://escape.tech/docs/platform/private-location/index.md",
+		"/platform/private-location/",
+		"platform/private-location",
+		"/docs/platform/private-location/",
+		"https://docs.escape.tech/documentation/platform/private-location/",
+		"https://docs.escape.tech/documentation/platform/private-location/#setup",
+		"/documentation/platform/private-location/",
+		"documentation/platform/private-location",
+	}
+
+	for _, input := range inputs {
+		page, err := index.GetPage(context.Background(), input)
+		if err != nil {
+			t.Errorf("GetPage(%q): %v", input, err)
+
+			continue
+		}
+
+		if page.URL != want || page.Text != "# Private Locations" {
+			t.Errorf("GetPage(%q) = %q (%q), want %s and its Markdown export", input, page.URL, page.Text, want)
+		}
+	}
+}
+
+func TestDocsSearchIndex_GetPageReadsTheHome(t *testing.T) {
+	t.Parallel()
+
+	index := newDocsIndexAt(t, "https://escape.tech/docs/", newSiteDocs(), nil)
+
+	inputs := []string{
+		"https://escape.tech/docs/",
+		"https://escape.tech/docs",
+		"https://escape.tech/docs/#start-here",
+		"#start-here",
+		"/",
+		"https://docs.escape.tech/documentation/",
+	}
+
+	for _, input := range inputs {
+		page, err := index.GetPage(context.Background(), input)
+		if err != nil {
+			t.Errorf("GetPage(%q): %v", input, err)
+
+			continue
+		}
+
+		if page.Title != "Escape Documentation" || page.URL != "https://escape.tech/docs/" {
+			t.Errorf("GetPage(%q) = %q at %q, want the docs home", input, page.Title, page.URL)
+		}
+
+		if !strings.Contains(page.Text, "Welcome to the docs home.") ||
+			!strings.Contains(page.Text, "First steps on the home page.") {
+			t.Errorf("GetPage(%q) text = %q, want the home and its sections", input, page.Text)
+		}
+	}
+}
+
+func TestDocsSearchIndex_GetPageBlankInputIsNotTheHome(t *testing.T) {
+	t.Parallel()
+
+	index := newDocsIndexAt(t, "https://escape.tech/docs/", newSiteDocs(), nil)
+
+	for _, input := range []string{"", "   ", "platform/nope/", "/documentation/nope/"} {
+		if _, err := index.GetPage(context.Background(), input); !errors.Is(err, ErrDocsPageNotFound) {
+			t.Errorf("GetPage(%q) err = %v, want ErrDocsPageNotFound", input, err)
+		}
+	}
+}
+
+// TestGetPageReadsTheSearchResultUnderBothBases uses a slice of a real
+// search.json of the new docs: the home (empty location, sections such as
+// #start-here) and one page whose section is a real Search hit. GetPage is
+// given the URL Search returned, fragment included.
+func TestGetPageReadsTheSearchResultUnderBothBases(t *testing.T) {
+	t.Parallel()
+
+	body, err := os.ReadFile("testdata/m5-search.json")
+	if err != nil {
+		t.Fatalf("read fixture: %v", err)
+	}
+
+	sites := []string{"https://docs.escape.tech/", "https://escape.tech/docs/"}
+	for _, site := range sites {
+		t.Run(site, func(t *testing.T) {
+			t.Parallel()
+
+			index := newDocsIndexFromBody(t, site, body, nil)
+			homeHit := searchFragment(t, index, "start here", "#start-here")
+
+			home, err := index.GetPage(context.Background(), homeHit.URL)
+			if err != nil {
+				t.Fatalf("GetPage(%q): %v", homeHit.URL, err)
+			}
+
+			if home.Title != "Escape Documentation" {
+				t.Errorf("home title = %q, want the home page", home.Title)
+			}
+
+			if !strings.Contains(home.Text, "offensive-security platform") ||
+				!strings.Contains(home.Text, "Introduction to Escape") {
+				t.Errorf("home text = %q, want the page and its #start-here section", home.Text)
+			}
+
+			if !strings.HasPrefix(home.URL, site) {
+				t.Errorf("home URL = %q, want it under %s", home.URL, site)
+			}
+
+			hit := searchFragment(t, index, "automated notifications", "#automated-notifications")
+
+			page, err := index.GetPage(context.Background(), hit.URL)
+			if err != nil {
+				t.Fatalf("GetPage(%q): %v", hit.URL, err)
+			}
+
+			if strings.Contains(page.URL, "#") {
+				t.Errorf("page URL = %q, want the page without the fragment", page.URL)
+			}
+
+			if !strings.HasPrefix(page.URL, site) || !strings.Contains(page.URL, "platform/scan-quality/roadmap/") {
+				t.Errorf("page URL = %q, want %s plus the roadmap page", page.URL, site)
+			}
+
+			if !strings.Contains(page.Text, "Scan Failed workflow trigger") {
+				t.Errorf("page text = %q, want the section the Search hit named", page.Text)
+			}
+
+			// The same page, asked for without the fragment Search returned.
+			plain, err := index.GetPage(context.Background(), page.URL)
+			if err != nil {
+				t.Fatalf("GetPage(%q): %v", page.URL, err)
+			}
+
+			if plain.Text != page.Text {
+				t.Errorf("fragment lookup text differs from the page lookup")
+			}
+		})
+	}
+}
+
+func searchFragment(t *testing.T, index *DocsSearchIndex, query, fragment string) KnowledgeSearchResult {
+	t.Helper()
+
+	results, err := index.Search(context.Background(), query, maxDocsResultsPerQuery)
+	if err != nil {
+		t.Fatalf("Search(%q): %v", query, err)
+	}
+
+	for _, result := range results {
+		if strings.Contains(result.URL, "#") && strings.Contains(result.URL, fragment) {
+			return result
+		}
+	}
+
+	t.Fatalf("Search(%q) returned no %s URL: %+v", query, fragment, results)
+
+	return KnowledgeSearchResult{}
+}
+
+func TestDocsHomeAndSearchURLsStayUnderTheSitePath(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		site, home, search string
+	}{
+		{defaultDocsSiteURL, "https://escape.tech/docs/", "https://escape.tech/docs/?q=private+location+%26+rbac%3F"},
+		{"https://escape.tech/docs", "https://escape.tech/docs/", "https://escape.tech/docs/?q=private+location+%26+rbac%3F"},
+		{"https://docs.escape.tech/", "https://docs.escape.tech/", "https://docs.escape.tech/?q=private+location+%26+rbac%3F"},
+	}
+
+	for _, tc := range cases {
+		if got := docsHomeURL(tc.site); got != tc.home {
+			t.Errorf("docsHomeURL(%q) = %q, want %q", tc.site, got, tc.home)
+		}
+
+		if got := docsSearchURL(tc.site, "private location & rbac?"); got != tc.search {
+			t.Errorf("docsSearchURL(%q) = %q, want %q", tc.site, got, tc.search)
+		}
 	}
 }
