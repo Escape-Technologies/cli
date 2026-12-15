@@ -69,7 +69,7 @@ homebrew_casks:
 
 kos:
   - repositories: [escapetech/cli]
-    base_image: cgr.dev/chainguard/glibc-dynamic@sha256:92f18a7d6956f570a5ebe603c65a7d44ed936f25bed1e392456fbeb74a5ab53a
+    base_image: cgr.dev/chainguard/glibc-dynamic@sha256:a6de5304f0918018c49bb04bc21f39e6ca8495b5dca2db3a4afe2ae85b466763
     tags:
       - '{{.Version}}'
       - latest
