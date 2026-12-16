@@ -1,7 +1,13 @@
 package cmd
 
 import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
 	"testing"
+
+	"github.com/Escape-Technologies/cli/pkg/cli/out"
 )
 
 // saveIssueListFlags snapshots the globals read by issueListFilters and restores them.
@@ -185,5 +191,122 @@ func TestIssueListFiltersTrimDnf(t *testing.T) {
 	filters := issueListFilters()
 	if filters.Dnf != `{"and":[{"severity":"HIGH"}]}` {
 		t.Errorf("Dnf = %q, want the trimmed expression", filters.Dnf)
+	}
+}
+
+// serveIssueList answers GET /v3/issues with an empty page and records the
+// query of each request, so a test sees what `issues list` sent.
+func serveIssueList(t *testing.T) *[]url.Values {
+	t.Helper()
+	queries := []url.Values{}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/v3/issues" {
+			t.Errorf("request path = %s, want /v3/issues", r.URL.Path)
+		}
+
+		queries = append(queries, r.URL.Query())
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"nextCursor":null,"totalCount":0,"data":[]}`))
+	}))
+	t.Cleanup(server.Close)
+	t.Setenv("ESCAPE_API_URL", server.URL)
+	t.Setenv("ESCAPE_API_KEY", "00000000-0000-0000-0000-000000000000")
+	t.Setenv("ESCAPE_AUTHORIZATION", "")
+	if err := out.SetOutput("json"); err != nil {
+		t.Fatalf("set output: %v", err)
+	}
+
+	t.Cleanup(func() { _ = out.SetOutput("pretty") })
+
+	return &queries
+}
+
+// saveIssueSortFlags restores --sort-by and --sort-direction, which RunE normalizes in place.
+func saveIssueSortFlags(t *testing.T, sortType, direction string) {
+	t.Helper()
+	prevType := issueSortType
+	prevDirection := issueSortDirection
+	t.Cleanup(func() {
+		issueSortType = prevType
+		issueSortDirection = prevDirection
+	})
+
+	issueSortType = sortType
+	issueSortDirection = direction
+}
+
+func TestIssueListSendsLastSeenDescending(t *testing.T) {
+	saveIssueListFlags(t)
+	saveIssueSortFlags(t, "last_seen", "DESC")
+	queries := serveIssueList(t)
+	issueListCmd.SetContext(context.Background())
+
+	if err := issueListCmd.RunE(issueListCmd, nil); err != nil {
+		t.Fatalf("RunE: %v", err)
+	}
+
+	if len(*queries) != 1 {
+		t.Fatalf("requests = %d, want 1", len(*queries))
+	}
+
+	query := (*queries)[0]
+	if query.Get("sortType") != "LAST_SEEN" || query.Get("sortDirection") != "desc" {
+		t.Fatalf("query = %v, want sortType=LAST_SEEN sortDirection=desc", query)
+	}
+}
+
+func TestIssueListSendsAssetSort(t *testing.T) {
+	saveIssueListFlags(t)
+	saveIssueSortFlags(t, "asset", "")
+	queries := serveIssueList(t)
+	issueListCmd.SetContext(context.Background())
+
+	if err := issueListCmd.RunE(issueListCmd, nil); err != nil {
+		t.Fatalf("RunE: %v", err)
+	}
+
+	if len(*queries) != 1 || (*queries)[0].Get("sortType") != "ASSET" {
+		t.Fatalf("queries = %v, want one request with sortType=ASSET", *queries)
+	}
+}
+
+func TestIssueListRejectsFirstSeenBeforeAPI(t *testing.T) {
+	saveIssueListFlags(t)
+	saveIssueSortFlags(t, "FIRST_SEEN", "")
+	queries := serveIssueList(t)
+	issueListCmd.SetContext(context.Background())
+
+	err := issueListCmd.RunE(issueListCmd, nil)
+
+	if err == nil || err.Error() != `invalid --sort-by "FIRST_SEEN"; valid values: ASSET, LAST_SEEN, SEVERITY` {
+		t.Fatalf("err = %v", err)
+	}
+
+	if len(*queries) != 0 {
+		t.Fatalf("requests = %d, want none", len(*queries))
+	}
+}
+
+func TestIssueListRejectsStatusBeforeAPI(t *testing.T) {
+	saveIssueListFlags(t)
+	saveIssueSortFlags(t, "STATUS", "")
+	queries := serveIssueList(t)
+	issueListCmd.SetContext(context.Background())
+
+	err := issueListCmd.RunE(issueListCmd, nil)
+
+	if err == nil || err.Error() != `invalid --sort-by "STATUS"; valid values: ASSET, LAST_SEEN, SEVERITY` {
+		t.Fatalf("err = %v", err)
+	}
+
+	if len(*queries) != 0 {
+		t.Fatalf("requests = %d, want none", len(*queries))
+	}
+}
+
+func TestIssueListHelpListsAcceptedSortValues(t *testing.T) {
+	usage := issueListCmd.Flags().Lookup("sort-by").Usage
+	if usage != "sort field: ASSET, LAST_SEEN, SEVERITY" {
+		t.Fatalf("usage = %q", usage)
 	}
 }

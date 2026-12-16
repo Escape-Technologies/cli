@@ -284,6 +284,30 @@ func TestGeneratedFlagEnumsAreClosedAndSamplesAreNot(t *testing.T) {
 	}
 }
 
+func TestMCPIssuesListSortByIsAnEnum(t *testing.T) {
+	t.Parallel()
+
+	specs, err := buildMCPToolSpecs(rootCmd, CommandSchemaRegistry())
+	if err != nil {
+		t.Fatalf("build specs: %v", err)
+	}
+
+	for _, spec := range specs {
+		if spec.Name != "issues_list" {
+			continue
+		}
+
+		sortBy := schemaProperty(t, spec.Tool.RawInputSchema, flagProperty(t, spec, "sort-by"))
+		if got := strings.Join(enumFromProperty(t, sortBy), ","); got != "ASSET,LAST_SEEN,SEVERITY" {
+			t.Fatalf("issues_list sort_by enum = %q, want ASSET,LAST_SEEN,SEVERITY", got)
+		}
+
+		return
+	}
+
+	t.Fatal("missing issues_list tool")
+}
+
 func TestHoistedEnumRefsResolveAtDocumentRoot(t *testing.T) {
 	specs, err := buildMCPToolSpecs(rootCmd, CommandSchemaRegistry())
 	if err != nil {

@@ -20,12 +20,14 @@ type ENUMPROPERTIESMESSAGE string
 
 // List of ENUM_PROPERTIES_MESSAGE
 const (
+	ENUMPROPERTIESMESSAGE_BAD_REQUEST                       ENUMPROPERTIESMESSAGE = "Bad Request"
 	ENUMPROPERTIESMESSAGE_BRANCH_FILTERS_PAGE_LIMIT_REACHED ENUMPROPERTIESMESSAGE = "Branch filters page limit reached"
 	ENUMPROPERTIESMESSAGE_INVALID_CURSOR                    ENUMPROPERTIESMESSAGE = "Invalid cursor"
 )
 
 // All allowed values of ENUMPROPERTIESMESSAGE enum
 var AllowedENUMPROPERTIESMESSAGEEnumValues = []ENUMPROPERTIESMESSAGE{
+	"Bad Request",
 	"Branch filters page limit reached",
 	"Invalid cursor",
 }

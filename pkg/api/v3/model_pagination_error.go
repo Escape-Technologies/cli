@@ -18,7 +18,7 @@ import (
 // checks if the PaginationError type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PaginationError{}
 
-// PaginationError Returned when an invalid pagination cursor is supplied or when the branch filters page limit is reached
+// PaginationError Returned when the query fails validation, when an invalid pagination cursor is supplied, or when the branch filters page limit is reached
 type PaginationError struct {
 	Message              ENUMPROPERTIESMESSAGE `json:"message"`
 	Details              string                `json:"details"`
