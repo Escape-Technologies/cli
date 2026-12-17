@@ -96,6 +96,7 @@ type GetProfile200ResponseConfigurationSecurityTests struct {
 	Cve2026114938                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_114938,omitempty"`
 	Cve2026123007                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_123007,omitempty"`
 	Cve2026123633                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_123633,omitempty"`
+	Cve2026127507Potential                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_127507_potential,omitempty"`
 	Cve2026137827                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_137827,omitempty"`
 	Cve2026137827Potential                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_137827_potential,omitempty"`
 	Cve2026142748                             *GetProfile200ResponseConfigurationSecurityTestsCve2026142748             `json:"cve_2026_142748,omitempty"`
@@ -2934,6 +2935,38 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) HasCve2026123633() boo
 // SetCve2026123633 gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin and assigns it to the Cve2026123633 field.
 func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026123633(v GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin) {
 	o.Cve2026123633 = &v
+}
+
+// GetCve2026127507Potential returns the Cve2026127507Potential field value if set, zero value otherwise.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026127507Potential() GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin {
+	if o == nil || IsNil(o.Cve2026127507Potential) {
+		var ret GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin
+		return ret
+	}
+	return *o.Cve2026127507Potential
+}
+
+// GetCve2026127507PotentialOk returns a tuple with the Cve2026127507Potential field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026127507PotentialOk() (*GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin, bool) {
+	if o == nil || IsNil(o.Cve2026127507Potential) {
+		return nil, false
+	}
+	return o.Cve2026127507Potential, true
+}
+
+// HasCve2026127507Potential returns a boolean if a field has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) HasCve2026127507Potential() bool {
+	if o != nil && !IsNil(o.Cve2026127507Potential) {
+		return true
+	}
+
+	return false
+}
+
+// SetCve2026127507Potential gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin and assigns it to the Cve2026127507Potential field.
+func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026127507Potential(v GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin) {
+	o.Cve2026127507Potential = &v
 }
 
 // GetCve2026137827 returns the Cve2026137827 field value if set, zero value otherwise.
@@ -14505,6 +14538,9 @@ func (o GetProfile200ResponseConfigurationSecurityTests) ToMap() (map[string]int
 	if !IsNil(o.Cve2026123633) {
 		toSerialize["cve_2026_123633"] = o.Cve2026123633
 	}
+	if !IsNil(o.Cve2026127507Potential) {
+		toSerialize["cve_2026_127507_potential"] = o.Cve2026127507Potential
+	}
 	if !IsNil(o.Cve2026137827) {
 		toSerialize["cve_2026_137827"] = o.Cve2026137827
 	}
@@ -15666,6 +15702,7 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) UnmarshalJSON(data []b
 		delete(additionalProperties, "cve_2026_114938")
 		delete(additionalProperties, "cve_2026_123007")
 		delete(additionalProperties, "cve_2026_123633")
+		delete(additionalProperties, "cve_2026_127507_potential")
 		delete(additionalProperties, "cve_2026_137827")
 		delete(additionalProperties, "cve_2026_137827_potential")
 		delete(additionalProperties, "cve_2026_142748")
