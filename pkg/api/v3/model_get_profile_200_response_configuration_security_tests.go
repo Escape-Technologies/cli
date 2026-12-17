@@ -427,6 +427,7 @@ type GetProfile200ResponseConfigurationSecurityTests struct {
 	SshDefaultCredentials                     *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"ssh_default_credentials,omitempty"`
 	SshExposed                                *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"ssh_exposed,omitempty"`
 	SshPasswordAuthEnabled                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"ssh_password_auth_enabled,omitempty"`
+	SshWeakAlgorithms                         *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"ssh_weak_algorithms,omitempty"`
 	DefaultCredentialsUsed                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"default_credentials_used,omitempty"`
 	InsecureTechnologyUsed                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"insecure_technology_used,omitempty"`
 	Thinkphp6ArbitraryWrite                   *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"thinkphp6_arbitrary_write,omitempty"`
@@ -13529,6 +13530,38 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) SetSshPasswordAuthEnab
 	o.SshPasswordAuthEnabled = &v
 }
 
+// GetSshWeakAlgorithms returns the SshWeakAlgorithms field value if set, zero value otherwise.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetSshWeakAlgorithms() GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin {
+	if o == nil || IsNil(o.SshWeakAlgorithms) {
+		var ret GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin
+		return ret
+	}
+	return *o.SshWeakAlgorithms
+}
+
+// GetSshWeakAlgorithmsOk returns a tuple with the SshWeakAlgorithms field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetSshWeakAlgorithmsOk() (*GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin, bool) {
+	if o == nil || IsNil(o.SshWeakAlgorithms) {
+		return nil, false
+	}
+	return o.SshWeakAlgorithms, true
+}
+
+// HasSshWeakAlgorithms returns a boolean if a field has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) HasSshWeakAlgorithms() bool {
+	if o != nil && !IsNil(o.SshWeakAlgorithms) {
+		return true
+	}
+
+	return false
+}
+
+// SetSshWeakAlgorithms gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin and assigns it to the SshWeakAlgorithms field.
+func (o *GetProfile200ResponseConfigurationSecurityTests) SetSshWeakAlgorithms(v GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin) {
+	o.SshWeakAlgorithms = &v
+}
+
 // GetDefaultCredentialsUsed returns the DefaultCredentialsUsed field value if set, zero value otherwise.
 func (o *GetProfile200ResponseConfigurationSecurityTests) GetDefaultCredentialsUsed() GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin {
 	if o == nil || IsNil(o.DefaultCredentialsUsed) {
@@ -15531,6 +15564,9 @@ func (o GetProfile200ResponseConfigurationSecurityTests) ToMap() (map[string]int
 	if !IsNil(o.SshPasswordAuthEnabled) {
 		toSerialize["ssh_password_auth_enabled"] = o.SshPasswordAuthEnabled
 	}
+	if !IsNil(o.SshWeakAlgorithms) {
+		toSerialize["ssh_weak_algorithms"] = o.SshWeakAlgorithms
+	}
 	if !IsNil(o.DefaultCredentialsUsed) {
 		toSerialize["default_credentials_used"] = o.DefaultCredentialsUsed
 	}
@@ -16033,6 +16069,7 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) UnmarshalJSON(data []b
 		delete(additionalProperties, "ssh_default_credentials")
 		delete(additionalProperties, "ssh_exposed")
 		delete(additionalProperties, "ssh_password_auth_enabled")
+		delete(additionalProperties, "ssh_weak_algorithms")
 		delete(additionalProperties, "default_credentials_used")
 		delete(additionalProperties, "insecure_technology_used")
 		delete(additionalProperties, "thinkphp6_arbitrary_write")
