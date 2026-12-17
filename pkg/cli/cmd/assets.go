@@ -1163,7 +1163,7 @@ func init() {
 	assetsListCmd.Flags().StringVar(&assetListDNF, "dnf", "", "filter by a DNF expression as JSON")
 	assetsListCmd.Flags().StringVarP(&search, "search", "s", "", "free-text search across asset names and URLs")
 	assetsListCmd.Flags().BoolVarP(&manuallyCreated, "manually-created", "m", false, "show only manually created assets (exclude auto-discovered)")
-	assetsListCmd.Flags().StringVar(&assetSortType, "sort-by", "", "sort field (e.g., LAST_SEEN, CREATED_AT)")
+	bindSortBy(assetsListCmd, &assetSortType, v3.AllowedListAssetsSortTypeEnumValues)
 	assetsListCmd.Flags().StringVar(&assetSortDirection, "sort-direction", "", "sort direction: asc, desc")
 	assetListPage.bind(assetsListCmd)
 

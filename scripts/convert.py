@@ -387,5 +387,24 @@ if unified_integration_response_schema:
                 if "application/json" in content:
                     content["application/json"]["schema"] = {"$ref": "#/components/schemas/ListIntegrations200Response"}
 
+# Name each operation's sortType enum as a component, e.g. ListAssetsSortType. The generator
+# drops enums of query parameters, so without this the CLI copied the values by hand and the
+# copies drifted (SAA-2937). The parameter itself is left as it is: a component that no
+# operation references still yields Allowed<Name>EnumValues, while the request builders keep
+# their string argument.
+for path_data in data["paths"].values():
+    for operation_object in path_data.values():
+        if not isinstance(operation_object, dict):
+            continue
+
+        for param in operation_object.get("parameters", []):
+            schema = param.get("schema", {})
+            if param.get("in") != "query" or param.get("name") != "sortType" or "enum" not in schema:
+                continue
+
+            operation_id = operation_object["operationId"]
+            name = f"{operation_id[0].upper()}{operation_id[1:]}SortType"
+            data["components"]["schemas"][name] = {"type": "string", "enum": schema["enum"]}
+
 with open(output_file, "w") as f:
     json.dump(data, f, indent=2)

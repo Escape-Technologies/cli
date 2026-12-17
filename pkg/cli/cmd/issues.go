@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -132,10 +131,6 @@ func formatIssueCompliances(items []v3.GetIssue200ResponseCompliancesInner) stri
 
 	return strings.Join(values, ", ")
 }
-
-// issueSortTypes is the sortType enum of GET /v3/issues. The generated client
-// types sortType as a plain string, so this copy must follow the public API.
-var issueSortTypes = []string{"ASSET", "LAST_SEEN", "SEVERITY"}
 
 var (
 	issueUpdateStatusStr string
@@ -286,8 +281,8 @@ ID                                      CREATED AT  SEVERITY  STATUS  NAME      
 
 		if issueSortType != "" {
 			issueSortType = strings.ToUpper(issueSortType)
-			if !slices.Contains(issueSortTypes, issueSortType) {
-				return fmt.Errorf("invalid --sort-by %q; valid values: %s", issueSortType, strings.Join(issueSortTypes, ", "))
+			if _, err := parseStringEnum(issueSortType, "--sort-by", v3.AllowedListIssuesSortTypeEnumValues); err != nil {
+				return err
 			}
 		}
 
@@ -1625,8 +1620,7 @@ func init() {
 	issueListCmd.Flags().StringVar(&issueAgentic, "agentic", "", "filter by agentic (AI pentest) issues (true/false)")
 	issueListCmd.Flags().BoolVar(&issueNoTags, "no-tags", false, "filter by issues whose assets have no tags (only true is supported)")
 	issueListCmd.Flags().StringVar(&issueDnf, "dnf", "", "advanced filter as a DNF expression (URL-encoded JSON object)")
-	issueListCmd.Flags().StringVar(&issueSortType, "sort-by", "", "sort field: "+strings.Join(issueSortTypes, ", "))
-	setEnumAnnotation(issueListCmd.Flags(), "sort-by", issueSortTypes)
+	bindSortBy(issueListCmd, &issueSortType, v3.AllowedListIssuesSortTypeEnumValues)
 	issueListCmd.Flags().StringVar(&issueSortDirection, "sort-direction", "", "sort direction: asc, desc")
 	issueListPage.bind(issueListCmd)
 

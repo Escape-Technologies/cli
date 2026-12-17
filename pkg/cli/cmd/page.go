@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"strings"
 
 	"github.com/Escape-Technologies/cli/pkg/cli/out"
 	"github.com/spf13/cobra"
@@ -64,6 +65,19 @@ func (flags *pageFlags) bind(command *cobra.Command) {
 		"",
 		"Page cursor (nextCursor from the previous page). With --size or --cursor, return that single page.",
 	)
+}
+
+// bindSortBy registers --sort-by on a list command. values is the operation's sortType
+// enum as the client generates it (v3.Allowed<Operation>SortTypeEnumValues), so the help
+// text and the MCP enum follow the API without a copy in the CLI.
+func bindSortBy[T ~string](command *cobra.Command, target *string, values []T) {
+	labels := make([]string, len(values))
+	for i, value := range values {
+		labels[i] = string(value)
+	}
+
+	command.Flags().StringVar(target, "sort-by", "", "sort field: "+strings.Join(labels, ", "))
+	setEnumAnnotation(command.Flags(), "sort-by", values)
 }
 
 func singlePageRequested(command *cobra.Command) bool {

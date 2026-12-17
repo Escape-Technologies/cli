@@ -1196,9 +1196,6 @@ var (
 	scanTargetsPage          pageFlags
 )
 
-// The target sort enum is not generated. These are the OpenAPI values.
-var scanTargetSortTypes = []string{"CREATED_AT", "ISSUES_COUNT", "NAME"}
-
 var scanTargetSortDirections = []string{"asc", "desc"}
 
 var (
@@ -1582,8 +1579,7 @@ func init() {
 	scanTargetsCmd.Flags().StringSliceVar(&scanTargetsMethods, "method", []string{}, fmt.Sprintf("filter by HTTP method: %v", v3.AllowedENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHODEnumValues))
 	setEnumAnnotation(scanTargetsCmd.Flags(), "method", v3.AllowedENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHODEnumValues)
 	scanTargetsCmd.Flags().StringVar(&scanTargetsSearch, "search", "", "search targets")
-	scanTargetsCmd.Flags().StringVar(&scanTargetsSortType, "sort-by", "", fmt.Sprintf("sort field: %v", scanTargetSortTypes))
-	setEnumAnnotation(scanTargetsCmd.Flags(), "sort-by", scanTargetSortTypes)
+	bindSortBy(scanTargetsCmd, &scanTargetsSortType, v3.AllowedListScanTargetsSortTypeEnumValues)
 	scanTargetsCmd.Flags().StringVar(&scanTargetsSortDirection, "sort-direction", "", fmt.Sprintf("sort direction: %v", scanTargetSortDirections))
 	setEnumAnnotation(scanTargetsCmd.Flags(), "sort-direction", scanTargetSortDirections)
 	scanTargetsPage.bind(scanTargetsCmd)

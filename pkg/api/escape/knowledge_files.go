@@ -8,10 +8,6 @@ import (
 	v3 "github.com/Escape-Technologies/cli/pkg/api/v3"
 )
 
-// KnowledgeFileSortTypes lists the sort fields the knowledge file listing
-// accepts, mirroring the operation's sortType enum.
-var KnowledgeFileSortTypes = []string{"CREATED_AT", "KIND", "NAME", "STATUS"}
-
 // ListKnowledgeFiles lists one page of the organization knowledge library.
 func ListKnowledgeFiles(ctx context.Context, cursor string, size int, sortType, sortDirection string) ([]v3.KnowledgeFileSummary, *string, int, error) {
 	client, err := newAPIV3Client()

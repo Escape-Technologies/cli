@@ -8,7 +8,6 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/Escape-Technologies/cli/pkg/api/escape"
@@ -258,7 +257,7 @@ func init() {
 	knowledgeFilesCmd.AddCommand(knowledgeFilesListCmd, knowledgeFilesUploadCmd, knowledgeFilesDeleteCmd)
 
 	knowledgeFileListPage.bind(knowledgeFilesListCmd)
-	knowledgeFilesListCmd.Flags().StringVar(&knowledgeFilesSortType, "sort-by", "", "sort field: "+strings.Join(escape.KnowledgeFileSortTypes, ", "))
+	bindSortBy(knowledgeFilesListCmd, &knowledgeFilesSortType, v3.AllowedListKnowledgeFilesSortTypeEnumValues)
 	knowledgeFilesListCmd.Flags().StringVar(&knowledgeFilesSortDirection, "sort-direction", "", "sort direction: asc, desc")
 
 	knowledgeFilesUploadCmd.Flags().StringVar(&knowledgeFileUploadFile, "file", "", "path to the file to upload (reads stdin when omitted)")
