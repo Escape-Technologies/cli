@@ -25,7 +25,7 @@ type CreateRoleRequest struct {
 	// The permissions of the role
 	Permissions []ENUMITEMSPROPERTIESID `json:"permissions"`
 	// An optional list of role bindings to create for the role
-	Bindings             []CreateProjectRequestBindingsInner `json:"bindings"`
+	Bindings             []CreateRoleRequestBindingsInner `json:"bindings,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -35,11 +35,10 @@ type _CreateRoleRequest CreateRoleRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCreateRoleRequest(name string, permissions []ENUMITEMSPROPERTIESID, bindings []CreateProjectRequestBindingsInner) *CreateRoleRequest {
+func NewCreateRoleRequest(name string, permissions []ENUMITEMSPROPERTIESID) *CreateRoleRequest {
 	this := CreateRoleRequest{}
 	this.Name = name
 	this.Permissions = permissions
-	this.Bindings = bindings
 	return &this
 }
 
@@ -99,27 +98,35 @@ func (o *CreateRoleRequest) SetPermissions(v []ENUMITEMSPROPERTIESID) {
 	o.Permissions = v
 }
 
-// GetBindings returns the Bindings field value
-func (o *CreateRoleRequest) GetBindings() []CreateProjectRequestBindingsInner {
-	if o == nil {
-		var ret []CreateProjectRequestBindingsInner
+// GetBindings returns the Bindings field value if set, zero value otherwise.
+func (o *CreateRoleRequest) GetBindings() []CreateRoleRequestBindingsInner {
+	if o == nil || IsNil(o.Bindings) {
+		var ret []CreateRoleRequestBindingsInner
 		return ret
 	}
-
 	return o.Bindings
 }
 
-// GetBindingsOk returns a tuple with the Bindings field value
+// GetBindingsOk returns a tuple with the Bindings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateRoleRequest) GetBindingsOk() ([]CreateProjectRequestBindingsInner, bool) {
-	if o == nil {
+func (o *CreateRoleRequest) GetBindingsOk() ([]CreateRoleRequestBindingsInner, bool) {
+	if o == nil || IsNil(o.Bindings) {
 		return nil, false
 	}
 	return o.Bindings, true
 }
 
-// SetBindings sets field value
-func (o *CreateRoleRequest) SetBindings(v []CreateProjectRequestBindingsInner) {
+// HasBindings returns a boolean if a field has been set.
+func (o *CreateRoleRequest) HasBindings() bool {
+	if o != nil && !IsNil(o.Bindings) {
+		return true
+	}
+
+	return false
+}
+
+// SetBindings gets a reference to the given []CreateRoleRequestBindingsInner and assigns it to the Bindings field.
+func (o *CreateRoleRequest) SetBindings(v []CreateRoleRequestBindingsInner) {
 	o.Bindings = v
 }
 
@@ -135,7 +142,9 @@ func (o CreateRoleRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
 	toSerialize["permissions"] = o.Permissions
-	toSerialize["bindings"] = o.Bindings
+	if !IsNil(o.Bindings) {
+		toSerialize["bindings"] = o.Bindings
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -151,7 +160,6 @@ func (o *CreateRoleRequest) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"name",
 		"permissions",
-		"bindings",
 	}
 
 	allProperties := make(map[string]interface{})
