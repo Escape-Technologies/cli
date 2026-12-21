@@ -100,6 +100,7 @@ type GetProfile200ResponseConfigurationSecurityTests struct {
 	Cve2026137827                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_137827,omitempty"`
 	Cve2026137827Potential                    *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_137827_potential,omitempty"`
 	Cve2026142748                             *GetProfile200ResponseConfigurationSecurityTestsCve2026142748             `json:"cve_2026_142748,omitempty"`
+	Cve2026151113                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_151113,omitempty"`
 	Cve202663030                              *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_63030,omitempty"`
 	Cve202664638                              *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"cve_2026_64638,omitempty"`
 	CsrfPostBased                             *GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin       `json:"csrf_post_based,omitempty"`
@@ -3064,6 +3065,38 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) HasCve2026142748() boo
 // SetCve2026142748 gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsCve2026142748 and assigns it to the Cve2026142748 field.
 func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026142748(v GetProfile200ResponseConfigurationSecurityTestsCve2026142748) {
 	o.Cve2026142748 = &v
+}
+
+// GetCve2026151113 returns the Cve2026151113 field value if set, zero value otherwise.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026151113() GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin {
+	if o == nil || IsNil(o.Cve2026151113) {
+		var ret GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin
+		return ret
+	}
+	return *o.Cve2026151113
+}
+
+// GetCve2026151113Ok returns a tuple with the Cve2026151113 field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) GetCve2026151113Ok() (*GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin, bool) {
+	if o == nil || IsNil(o.Cve2026151113) {
+		return nil, false
+	}
+	return o.Cve2026151113, true
+}
+
+// HasCve2026151113 returns a boolean if a field has been set.
+func (o *GetProfile200ResponseConfigurationSecurityTests) HasCve2026151113() bool {
+	if o != nil && !IsNil(o.Cve2026151113) {
+		return true
+	}
+
+	return false
+}
+
+// SetCve2026151113 gets a reference to the given GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin and assigns it to the Cve2026151113 field.
+func (o *GetProfile200ResponseConfigurationSecurityTests) SetCve2026151113(v GetProfile200ResponseConfigurationSecurityTestsAdminerDefaultLogin) {
+	o.Cve2026151113 = &v
 }
 
 // GetCve202663030 returns the Cve202663030 field value if set, zero value otherwise.
@@ -14583,6 +14616,9 @@ func (o GetProfile200ResponseConfigurationSecurityTests) ToMap() (map[string]int
 	if !IsNil(o.Cve2026142748) {
 		toSerialize["cve_2026_142748"] = o.Cve2026142748
 	}
+	if !IsNil(o.Cve2026151113) {
+		toSerialize["cve_2026_151113"] = o.Cve2026151113
+	}
 	if !IsNil(o.Cve202663030) {
 		toSerialize["cve_2026_63030"] = o.Cve202663030
 	}
@@ -15742,6 +15778,7 @@ func (o *GetProfile200ResponseConfigurationSecurityTests) UnmarshalJSON(data []b
 		delete(additionalProperties, "cve_2026_137827")
 		delete(additionalProperties, "cve_2026_137827_potential")
 		delete(additionalProperties, "cve_2026_142748")
+		delete(additionalProperties, "cve_2026_151113")
 		delete(additionalProperties, "cve_2026_63030")
 		delete(additionalProperties, "cve_2026_64638")
 		delete(additionalProperties, "csrf_post_based")
