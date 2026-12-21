@@ -18,6 +18,11 @@ builds:
     goarch:
       - amd64
       - arm64
+    # Sign before archiving so the release checksums and Homebrew cask agree.
+    hooks:
+      post:
+        - cmd: '{{ if and (eq .Os "darwin") (not .IsSnapshot) }}bash scripts/sign-macos.sh "{{ .Path }}"{{ else }}true{{ end }}'
+          output: true
     binary: 'escape-cli'
     main: ./cmd/
     ldflags:

@@ -20,11 +20,11 @@ brew install --cask escape-technologies/tap/escape-cli
 brew upgrade --cask escape-technologies/tap/escape-cli
 ```
 
-> On first run, macOS Gatekeeper may block the binary (_"Apple could not verify 'escape-cli' is free of malware"_). Strip the quarantine attribute:
->
-> ```bash
-> xattr -d com.apple.quarantine "$(which escape-cli)"
-> ```
+You can verify the macOS signature and Apple notarization ticket with `codesign`.
+
+```bash
+codesign --verify --strict --check-notarization --verbose=2 "$(command -v escape-cli)"
+```
 
 **Docker:**
 

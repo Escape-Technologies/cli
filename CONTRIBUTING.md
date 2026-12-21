@@ -43,3 +43,19 @@ just cli-release minor   # new commands or features → x.Y.0
 That's it. CI automatically mirrors the code to GitHub and pushes the version tag — goreleaser fires and publishes the GitHub Release, Docker image, and binaries.
 
 > For a major version bump (`X.0.0`, breaking changes), update `packages/cli/version.txt` manually and commit.
+
+### macOS signing
+
+The release job signs the Intel and Apple Silicon binaries with Escape Technologies’ Developer ID Application certificate. GoReleaser waits for Apple to accept both submissions before creating archives, checksums and the Homebrew cask. Snapshot builds skip signing.
+
+Keep the following secrets in the GitHub mirror’s `release` environment, restricted to `v*` tags and `main` for manual releases.
+
+| Secret                    | Value                                                                                         |
+| ------------------------- | --------------------------------------------------------------------------------------------- |
+| `MACOS_SIGN_P12`          | Base64-encoded PKCS#12 export of the Developer ID Application certificate and its private key |
+| `MACOS_SIGN_PASSWORD`     | Password for the PKCS#12 export                                                               |
+| `MACOS_NOTARY_KEY_BASE64` | Base64-encoded App Store Connect team API private key (`.p8`)                                 |
+| `MACOS_NOTARY_KEY_ID`     | API key ID                                                                                    |
+| `MACOS_NOTARY_ISSUER_ID`  | Team issuer UUID                                                                              |
+
+If Apple rejects a submission, use its ID from the release log with `xcrun notarytool log` to investigate before retrying the tag.
