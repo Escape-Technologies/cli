@@ -59,8 +59,8 @@ func TestParsePortScanRequestPortList(t *testing.T) {
 		t.Fatalf("parse port scan request: %v", err)
 	}
 
-	if req.Ports != shodanPorts {
-		t.Fatalf("expected shodan ports list")
+	if req.Ports != shodanPorts+","+otlpPorts {
+		t.Fatalf("expected shodan ports list plus the OTLP ports")
 	}
 }
 

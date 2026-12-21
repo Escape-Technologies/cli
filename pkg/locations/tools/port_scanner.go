@@ -154,7 +154,7 @@ func parsePortScanRequest(payload map[string]any) (portScanRequest, error) {
 func portsForList(portList string) (string, error) {
 	switch portList {
 	case portListShodan:
-		return shodanPorts, nil
+		return shodanPorts + "," + otlpPorts, nil
 	default:
 		return "", fmt.Errorf("unsupported port_list %q", portList)
 	}
