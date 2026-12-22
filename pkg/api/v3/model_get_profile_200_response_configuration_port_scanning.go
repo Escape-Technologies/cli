@@ -20,6 +20,7 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationPortScanning{}
 // GetProfile200ResponseConfigurationPortScanning struct for GetProfile200ResponseConfigurationPortScanning
 type GetProfile200ResponseConfigurationPortScanning struct {
 	Ports                []float32 `json:"ports,omitempty"`
+	ProbesPerSecond      *float32  `json:"probes_per_second,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -74,6 +75,38 @@ func (o *GetProfile200ResponseConfigurationPortScanning) SetPorts(v []float32) {
 	o.Ports = v
 }
 
+// GetProbesPerSecond returns the ProbesPerSecond field value if set, zero value otherwise.
+func (o *GetProfile200ResponseConfigurationPortScanning) GetProbesPerSecond() float32 {
+	if o == nil || IsNil(o.ProbesPerSecond) {
+		var ret float32
+		return ret
+	}
+	return *o.ProbesPerSecond
+}
+
+// GetProbesPerSecondOk returns a tuple with the ProbesPerSecond field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetProfile200ResponseConfigurationPortScanning) GetProbesPerSecondOk() (*float32, bool) {
+	if o == nil || IsNil(o.ProbesPerSecond) {
+		return nil, false
+	}
+	return o.ProbesPerSecond, true
+}
+
+// HasProbesPerSecond returns a boolean if a field has been set.
+func (o *GetProfile200ResponseConfigurationPortScanning) HasProbesPerSecond() bool {
+	if o != nil && !IsNil(o.ProbesPerSecond) {
+		return true
+	}
+
+	return false
+}
+
+// SetProbesPerSecond gets a reference to the given float32 and assigns it to the ProbesPerSecond field.
+func (o *GetProfile200ResponseConfigurationPortScanning) SetProbesPerSecond(v float32) {
+	o.ProbesPerSecond = &v
+}
+
 func (o GetProfile200ResponseConfigurationPortScanning) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -86,6 +119,9 @@ func (o GetProfile200ResponseConfigurationPortScanning) ToMap() (map[string]inte
 	toSerialize := map[string]interface{}{}
 	if !IsNil(o.Ports) {
 		toSerialize["ports"] = o.Ports
+	}
+	if !IsNil(o.ProbesPerSecond) {
+		toSerialize["probes_per_second"] = o.ProbesPerSecond
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -110,6 +146,7 @@ func (o *GetProfile200ResponseConfigurationPortScanning) UnmarshalJSON(data []by
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "ports")
+		delete(additionalProperties, "probes_per_second")
 		o.AdditionalProperties = additionalProperties
 	}
 
