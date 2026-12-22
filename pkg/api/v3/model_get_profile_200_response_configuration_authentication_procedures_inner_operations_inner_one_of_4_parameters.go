@@ -20,7 +20,6 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationProcedur
 
 // GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters struct for GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters
 type GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters struct {
-	ProxyOverride        *string                                                                                                                                         `json:"proxy_override,omitempty"`
 	Environment          ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPROCEDURESITEMSPROPERTIESOPERATIONSITEMS4PROPERTIESPARAMETERSPROPERTIESENVIRONMENT `json:"environment"`
 	EnvironmentOverrides *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides                             `json:"environment_overrides,omitempty"`
 	AdditionalProperties map[string]interface{}
@@ -44,38 +43,6 @@ func NewGetProfile200ResponseConfigurationAuthenticationProceduresInnerOperation
 func NewGetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersWithDefaults() *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters {
 	this := GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters{}
 	return &this
-}
-
-// GetProxyOverride returns the ProxyOverride field value if set, zero value otherwise.
-func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters) GetProxyOverride() string {
-	if o == nil || IsNil(o.ProxyOverride) {
-		var ret string
-		return ret
-	}
-	return *o.ProxyOverride
-}
-
-// GetProxyOverrideOk returns a tuple with the ProxyOverride field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters) GetProxyOverrideOk() (*string, bool) {
-	if o == nil || IsNil(o.ProxyOverride) {
-		return nil, false
-	}
-	return o.ProxyOverride, true
-}
-
-// HasProxyOverride returns a boolean if a field has been set.
-func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters) HasProxyOverride() bool {
-	if o != nil && !IsNil(o.ProxyOverride) {
-		return true
-	}
-
-	return false
-}
-
-// SetProxyOverride gets a reference to the given string and assigns it to the ProxyOverride field.
-func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters) SetProxyOverride(v string) {
-	o.ProxyOverride = &v
 }
 
 // GetEnvironment returns the Environment field value
@@ -144,9 +111,6 @@ func (o GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperation
 
 func (o GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4Parameters) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.ProxyOverride) {
-		toSerialize["proxy_override"] = o.ProxyOverride
-	}
 	toSerialize["environment"] = o.Environment
 	if !IsNil(o.EnvironmentOverrides) {
 		toSerialize["environment_overrides"] = o.EnvironmentOverrides
@@ -194,7 +158,6 @@ func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperatio
 	additionalProperties := make(map[string]interface{})
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
-		delete(additionalProperties, "proxy_override")
 		delete(additionalProperties, "environment")
 		delete(additionalProperties, "environment_overrides")
 		o.AdditionalProperties = additionalProperties

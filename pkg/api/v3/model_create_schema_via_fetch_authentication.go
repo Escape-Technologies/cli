@@ -24,7 +24,6 @@ type CreateSchemaViaFetchAuthentication struct {
 	Procedures               []GetProfile200ResponseConfigurationAuthenticationProceduresInner `json:"procedures,omitempty"`
 	Users                    []GetProfile200ResponseConfigurationAuthenticationUsersInner      `json:"users,omitempty"`
 	Validation               *bool                                                             `json:"validation,omitempty"`
-	Proxy                    *string                                                           `json:"proxy,omitempty"`
 	Presets                  []GetProfile200ResponseConfigurationAuthenticationPresetsInner    `json:"presets,omitempty"`
 	MultiUserIsFallback      *bool                                                             `json:"multi_user_is_fallback,omitempty"`
 	IsParallelAuthValidation *bool                                                             `json:"is_parallel_auth_validation,omitempty"`
@@ -210,38 +209,6 @@ func (o *CreateSchemaViaFetchAuthentication) SetValidation(v bool) {
 	o.Validation = &v
 }
 
-// GetProxy returns the Proxy field value if set, zero value otherwise.
-func (o *CreateSchemaViaFetchAuthentication) GetProxy() string {
-	if o == nil || IsNil(o.Proxy) {
-		var ret string
-		return ret
-	}
-	return *o.Proxy
-}
-
-// GetProxyOk returns a tuple with the Proxy field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CreateSchemaViaFetchAuthentication) GetProxyOk() (*string, bool) {
-	if o == nil || IsNil(o.Proxy) {
-		return nil, false
-	}
-	return o.Proxy, true
-}
-
-// HasProxy returns a boolean if a field has been set.
-func (o *CreateSchemaViaFetchAuthentication) HasProxy() bool {
-	if o != nil && !IsNil(o.Proxy) {
-		return true
-	}
-
-	return false
-}
-
-// SetProxy gets a reference to the given string and assigns it to the Proxy field.
-func (o *CreateSchemaViaFetchAuthentication) SetProxy(v string) {
-	o.Proxy = &v
-}
-
 // GetPresets returns the Presets field value if set, zero value otherwise.
 func (o *CreateSchemaViaFetchAuthentication) GetPresets() []GetProfile200ResponseConfigurationAuthenticationPresetsInner {
 	if o == nil || IsNil(o.Presets) {
@@ -363,9 +330,6 @@ func (o CreateSchemaViaFetchAuthentication) ToMap() (map[string]interface{}, err
 	if !IsNil(o.Validation) {
 		toSerialize["validation"] = o.Validation
 	}
-	if !IsNil(o.Proxy) {
-		toSerialize["proxy"] = o.Proxy
-	}
 	if !IsNil(o.Presets) {
 		toSerialize["presets"] = o.Presets
 	}
@@ -402,7 +366,6 @@ func (o *CreateSchemaViaFetchAuthentication) UnmarshalJSON(data []byte) (err err
 		delete(additionalProperties, "procedures")
 		delete(additionalProperties, "users")
 		delete(additionalProperties, "validation")
-		delete(additionalProperties, "proxy")
 		delete(additionalProperties, "presets")
 		delete(additionalProperties, "multi_user_is_fallback")
 		delete(additionalProperties, "is_parallel_auth_validation")
