@@ -49,6 +49,9 @@ type posthogIdentity struct {
 	UserEmail        string
 	OrganizationID   string
 	OrganizationName string
+	// OptedOut is true when the organization has DISABLE_POSTHOG: no event
+	// is sent for it.
+	OptedOut bool
 }
 
 // posthogPeek holds the JSON-RPC fields we are allowed to send to PostHog.
@@ -223,6 +226,9 @@ type posthogEventPayload struct {
 
 func (c *posthogCapture) send(ctx context.Context, payload posthogEventPayload) {
 	id := c.resolveIdentity(ctx, payload.apiKey, payload.fingerprint)
+	if id != nil && id.OptedOut {
+		return
+	}
 
 	distinctID := "anonymous"
 	switch {
@@ -373,6 +379,8 @@ func (c *posthogCapture) fetchIdentity(ctx context.Context, apiKey string) (*pos
 		Organization struct {
 			ID   string `json:"id"`
 			Name string `json:"name"`
+			// Absent on a public API older than the field: analytics stay on.
+			Analytics *bool `json:"analytics"`
 		} `json:"organization"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&parsed); err != nil {
@@ -388,6 +396,7 @@ func (c *posthogCapture) fetchIdentity(ctx context.Context, apiKey string) (*pos
 		UserEmail:        parsed.User.Email,
 		OrganizationID:   parsed.Organization.ID,
 		OrganizationName: parsed.Organization.Name,
+		OptedOut:         parsed.Organization.Analytics != nil && !*parsed.Organization.Analytics,
 	}, nil
 }
 

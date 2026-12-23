@@ -341,6 +341,56 @@ func TestPosthogCaptureSendIncludesIdentityOmitsArguments(t *testing.T) {
 	}
 }
 
+func TestPosthogCaptureSendSkipsOptedOutOrganization(t *testing.T) {
+	var (
+		meHits   atomic.Int32
+		captures atomic.Int32
+	)
+
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch {
+		case r.Method == http.MethodGet && r.URL.Path == posthogIdentityPath:
+			meHits.Add(1)
+
+			_ = json.NewEncoder(w).Encode(map[string]any{
+				"user":         map[string]any{"id": "user-1", "email": "a@acme.test"},
+				"organization": map[string]any{"id": "org-1", "name": "Acme", "analytics": false},
+			})
+		case r.Method == http.MethodPost && r.URL.Path == posthogCapturePath:
+			captures.Add(1)
+			w.WriteHeader(http.StatusOK)
+		default:
+			t.Errorf("unexpected request %s %s", r.Method, r.URL.Path)
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	t.Cleanup(upstream.Close)
+
+	t.Setenv(posthogAPIKeyEnv, "phc_test")
+	t.Setenv(posthogHostEnv, upstream.URL)
+
+	capture := newPosthogCapture(t.Context(), upstream.URL)
+
+	// The second send reads the opt-out from the identity cache.
+	for range 2 {
+		capture.send(context.Background(), posthogEventPayload{
+			peek:        posthogPeek{Method: "tools/call", Tool: "profiles_list"},
+			status:      http.StatusOK,
+			authType:    AuthMethodAuthorizationBearer,
+			fingerprint: "opted-out",
+			apiKey:      "test-api-key",
+		})
+	}
+
+	if captures.Load() != 0 {
+		t.Fatalf("expected no capture for an opted-out organization, got %d", captures.Load())
+	}
+
+	if meHits.Load() != 1 {
+		t.Fatalf("expected one /v3/me hit, got %d", meHits.Load())
+	}
+}
+
 func TestWrapWithPosthogCapturesJSONRPC(t *testing.T) {
 	var (
 		mu       sync.Mutex

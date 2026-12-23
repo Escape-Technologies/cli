@@ -30,7 +30,9 @@ type GetMe200ResponseOrganization struct {
 	// Whether the organization is on a paid subscription
 	Paying bool `json:"paying"`
 	// The date and time the current subscription or trial expires
-	ExpiresAt            time.Time `json:"expiresAt"`
+	ExpiresAt time.Time `json:"expiresAt"`
+	// Whether Escape collects product analytics for the organization. Only Escape can turn it off, on request.
+	Analytics            bool `json:"analytics"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -40,13 +42,14 @@ type _GetMe200ResponseOrganization GetMe200ResponseOrganization
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGetMe200ResponseOrganization(id string, name string, mailboxId string, paying bool, expiresAt time.Time) *GetMe200ResponseOrganization {
+func NewGetMe200ResponseOrganization(id string, name string, mailboxId string, paying bool, expiresAt time.Time, analytics bool) *GetMe200ResponseOrganization {
 	this := GetMe200ResponseOrganization{}
 	this.Id = id
 	this.Name = name
 	this.MailboxId = mailboxId
 	this.Paying = paying
 	this.ExpiresAt = expiresAt
+	this.Analytics = analytics
 	return &this
 }
 
@@ -178,6 +181,30 @@ func (o *GetMe200ResponseOrganization) SetExpiresAt(v time.Time) {
 	o.ExpiresAt = v
 }
 
+// GetAnalytics returns the Analytics field value
+func (o *GetMe200ResponseOrganization) GetAnalytics() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Analytics
+}
+
+// GetAnalyticsOk returns a tuple with the Analytics field value
+// and a boolean to check if the value has been set.
+func (o *GetMe200ResponseOrganization) GetAnalyticsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Analytics, true
+}
+
+// SetAnalytics sets field value
+func (o *GetMe200ResponseOrganization) SetAnalytics(v bool) {
+	o.Analytics = v
+}
+
 func (o GetMe200ResponseOrganization) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -193,6 +220,7 @@ func (o GetMe200ResponseOrganization) ToMap() (map[string]interface{}, error) {
 	toSerialize["mailboxId"] = o.MailboxId
 	toSerialize["paying"] = o.Paying
 	toSerialize["expiresAt"] = o.ExpiresAt
+	toSerialize["analytics"] = o.Analytics
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -211,6 +239,7 @@ func (o *GetMe200ResponseOrganization) UnmarshalJSON(data []byte) (err error) {
 		"mailboxId",
 		"paying",
 		"expiresAt",
+		"analytics",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -245,6 +274,7 @@ func (o *GetMe200ResponseOrganization) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "mailboxId")
 		delete(additionalProperties, "paying")
 		delete(additionalProperties, "expiresAt")
+		delete(additionalProperties, "analytics")
 		o.AdditionalProperties = additionalProperties
 	}
 
