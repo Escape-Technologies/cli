@@ -2155,8 +2155,6 @@ CreatelinearIntegration Create Linear integrations.
 
 Create a Linear integration.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiCreatelinearIntegrationRequest
 */
@@ -2420,8 +2418,6 @@ func (r ApiCreateservicenowIntegrationRequest) Execute() (*CreateakamaiIntegrati
 CreateservicenowIntegration Create ServiceNow integrations.
 
 Create a ServiceNow integration.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiCreateservicenowIntegrationRequest
@@ -5082,8 +5078,6 @@ DeletelinearIntegration Delete Linear integration.
 
 Delete a Linear integration.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiDeletelinearIntegrationRequest
@@ -5383,8 +5377,6 @@ func (r ApiDeleteservicenowIntegrationRequest) Execute() (*CreateakamaiIntegrati
 DeleteservicenowIntegration Delete ServiceNow integration.
 
 Delete a ServiceNow integration.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
@@ -7910,8 +7902,6 @@ GetlinearIntegration Get Linear integration.
 
 Get a Linear integration.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiGetlinearIntegrationRequest
@@ -8189,8 +8179,6 @@ func (r ApiGetservicenowIntegrationRequest) Execute() (*CreateakamaiIntegration2
 GetservicenowIntegration Get ServiceNow integration.
 
 Get a ServiceNow integration.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
@@ -12378,8 +12366,6 @@ ListLinearIntegrationRuns List Linear integration runs.
 
 List the discovery runs executed by a Linear integration, most recent first.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiListLinearIntegrationRunsRequest
@@ -13445,8 +13431,6 @@ func (r ApiListServicenowIntegrationRunsRequest) Execute() (*ListIntegrations200
 ListServicenowIntegrationRuns List ServiceNow integration runs.
 
 List the discovery runs executed by a ServiceNow integration, most recent first.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
@@ -17461,8 +17445,6 @@ ListlinearIntegrations List Linear integrations.
 
 List and search Linear integrations of the organization.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiListlinearIntegrationsRequest
 */
@@ -17914,8 +17896,6 @@ func (r ApiListservicenowIntegrationsRequest) Execute() (*ListIntegrations200Res
 ListservicenowIntegrations List ServiceNow integrations.
 
 List and search ServiceNow integrations of the organization.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiListservicenowIntegrationsRequest
@@ -20399,8 +20379,6 @@ SyncLinearIntegration Sync Linear integration.
 
 Start a discovery run (PULL) for a Linear integration and return the created run.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiSyncLinearIntegrationRequest
@@ -20678,8 +20656,6 @@ func (r ApiSyncServicenowIntegrationRequest) Execute() (*SyncAkamaiIntegration20
 SyncServicenowIntegration Sync ServiceNow integration.
 
 Start a discovery run (PULL) for a ServiceNow integration and return the created run.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
@@ -22766,8 +22742,6 @@ TestLinearIntegration Test Linear integration.
 
 Validate the connection (VALIDATE) of a Linear integration and return the created run.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiTestLinearIntegrationRequest
@@ -23045,8 +23019,6 @@ func (r ApiTestServicenowIntegrationRequest) Execute() (*SyncAkamaiIntegration20
 TestServicenowIntegration Test ServiceNow integration.
 
 Validate the connection (VALIDATE) of a ServiceNow integration and return the created run.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
@@ -25684,8 +25656,6 @@ UpdatelinearIntegration Update Linear integration.
 
 Update a Linear integration.
 
-Beta: subject to change.
-
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID
 	@return ApiUpdatelinearIntegrationRequest
@@ -25979,8 +25949,6 @@ func (r ApiUpdateservicenowIntegrationRequest) Execute() (*CreateakamaiIntegrati
 UpdateservicenowIntegration Update ServiceNow integration.
 
 Update a ServiceNow integration.
-
-Beta: subject to change.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param id The integration ID

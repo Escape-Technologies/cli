@@ -22,7 +22,7 @@ var _ MappedNullable = &CreateRoleRequest{}
 type CreateRoleRequest struct {
 	// The name of the role
 	Name string `json:"name"`
-	// The permissions of the role
+	// The permissions of the role, stored as sent. Starting, stopping or scheduling scans needs `RUN_SCANS`: `EDIT_PROFILES` and `EDIT_ASSETS` do not grant it.
 	Permissions []ENUMITEMSPROPERTIESID `json:"permissions"`
 	// An optional list of role bindings to create for the role
 	Bindings             []CreateRoleRequestBindingsInner `json:"bindings,omitempty"`
