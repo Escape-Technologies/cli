@@ -1,8 +1,17 @@
 [
-  { "path": "/ai-pentesting/", "tokens": ["ai", "pentesting"] },
+  { "path": "/ai-pentesting/", "tokens": ["ai", "pentesting", "pentest"] },
   { "path": "/all-risks/", "tokens": ["all", "risks"] },
   { "path": "/all-risks/issues/", "tokens": ["all", "risks", "issues"] },
   { "path": "/all-risks/next/", "tokens": ["all", "risks", "next"] },
+  { "path": "/app-pentesting/", "tokens": ["app", "pentesting", "pentest"] },
+  { "path": "/app-pentesting/create/", "tokens": ["app", "pentesting", "pentest", "create"] },
+  { "path": "/app-pentesting/overview/", "tokens": ["app", "pentesting", "pentest", "overview"] },
+  { "path": "/app-pentesting/pentests/", "tokens": ["app", "pentesting", "pentest", "pentests"] },
+  { "path": "/app-pentesting/profiles/", "tokens": ["app", "pentesting", "pentest", "profiles"] },
+  {
+    "path": "/app-pentesting/validation/",
+    "tokens": ["app", "pentesting", "pentest", "validation"]
+  },
   { "path": "/asm/", "tokens": ["asm"] },
   { "path": "/asm/assets/", "tokens": ["asm", "assets"] },
   { "path": "/asm/code/", "tokens": ["asm", "code"] },
@@ -27,7 +36,6 @@
   { "path": "/dast/rules/", "tokens": ["dast", "rules"] },
   { "path": "/dast/scans/", "tokens": ["dast", "scans"] },
   { "path": "/dast/tests/", "tokens": ["dast", "tests"] },
-  { "path": "/integrations-next/", "tokens": ["integrations", "next"] },
   { "path": "/integrations/", "tokens": ["integrations"] },
   {
     "path": "/integrations/azure-boards/oauth/callback/",
@@ -47,11 +55,23 @@
   { "path": "/learning/scenarios/", "tokens": ["learning", "scenarios"] },
   { "path": "/learning/studio/", "tokens": ["learning", "studio"] },
   { "path": "/mcp/", "tokens": ["mcp"] },
-  { "path": "/network/", "tokens": ["network"] },
-  { "path": "/network/assessments/", "tokens": ["network", "assessments"] },
-  { "path": "/network/create/", "tokens": ["network", "create"] },
-  { "path": "/network/profiles/", "tokens": ["network", "profiles"] },
-  { "path": "/network/wizard/create/", "tokens": ["network", "wizard", "create"] },
+  { "path": "/network-pentesting/", "tokens": ["network", "pentesting", "pentest"] },
+  {
+    "path": "/network-pentesting/create/",
+    "tokens": ["network", "pentesting", "pentest", "create"]
+  },
+  {
+    "path": "/network-pentesting/pentests/",
+    "tokens": ["network", "pentesting", "pentest", "pentests"]
+  },
+  {
+    "path": "/network-pentesting/profiles/",
+    "tokens": ["network", "pentesting", "pentest", "profiles"]
+  },
+  {
+    "path": "/network-pentesting/wizard/create/",
+    "tokens": ["network", "pentesting", "pentest", "wizard", "create"]
+  },
   { "path": "/organization/", "tokens": ["organization"] },
   { "path": "/organization/access/", "tokens": ["organization", "access"] },
   { "path": "/organization/access/members/", "tokens": ["organization", "access", "members"] },
@@ -73,7 +93,6 @@
   },
   { "path": "/organization/projects/", "tokens": ["organization", "projects"] },
   { "path": "/organization/projects/create/", "tokens": ["organization", "projects", "create"] },
-  { "path": "/organization/roles-next/", "tokens": ["organization", "roles", "next"] },
   { "path": "/organization/roles/", "tokens": ["organization", "roles"] },
   { "path": "/organization/roles/create/", "tokens": ["organization", "roles", "create"] },
   { "path": "/organization/tags/", "tokens": ["organization", "tags"] },
@@ -83,17 +102,6 @@
     "path": "/organization/vault-variables/create/",
     "tokens": ["organization", "vault", "variables", "create"]
   },
-  { "path": "/pentest/", "tokens": ["pentest"] },
-  { "path": "/pentest/assessments/", "tokens": ["pentest", "assessments"] },
-  { "path": "/pentest/create/", "tokens": ["pentest", "create"] },
-  { "path": "/pentest/network/", "tokens": ["pentest", "network"] },
-  { "path": "/pentest/network/assessments/", "tokens": ["pentest", "network", "assessments"] },
-  { "path": "/pentest/network/create/", "tokens": ["pentest", "network", "create"] },
-  { "path": "/pentest/network/profiles/", "tokens": ["pentest", "network", "profiles"] },
-  { "path": "/pentest/overview/", "tokens": ["pentest", "overview"] },
-  { "path": "/pentest/profiles/", "tokens": ["pentest", "profiles"] },
-  { "path": "/pentest/scans/", "tokens": ["pentest", "scans"] },
-  { "path": "/pentest/validation/", "tokens": ["pentest", "validation"] },
   { "path": "/profiles/", "tokens": ["profiles"] },
   { "path": "/profiles/custom-rules/", "tokens": ["profiles", "custom", "rules"] },
   { "path": "/profiles/scans/", "tokens": ["profiles", "scans"] },
@@ -109,7 +117,6 @@
   { "path": "/user/", "tokens": ["user"] },
   { "path": "/user/profile/", "tokens": ["user", "profile"] },
   { "path": "/user/subscription/", "tokens": ["user", "subscription"] },
-  { "path": "/workflows-next/", "tokens": ["workflows", "next"] },
   { "path": "/workflows/", "tokens": ["workflows"] },
   { "path": "/workflows/create/", "tokens": ["workflows", "create"] },
   { "path": "/workflows/executions/", "tokens": ["workflows", "executions"] },

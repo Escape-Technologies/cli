@@ -387,7 +387,7 @@ func TestParseChatContext_KeepsPageContext(t *testing.T) {
 
 	payload, err := json.Marshal(ChatContext{
 		Current:     "did user A make successful requests?",
-		PageContext: "Current URL: https://app.escape.tech/pentest/assessments/fbc37c64-b718-4cca-a966-d17e2f5d8a5f/coverage/",
+		PageContext: "Current URL: https://app.escape.tech/app-pentesting/pentests/fbc37c64-b718-4cca-a966-d17e2f5d8a5f/coverage/",
 	})
 	if err != nil {
 		t.Fatalf("marshal: %v", err)

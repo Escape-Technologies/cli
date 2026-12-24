@@ -109,6 +109,26 @@ func TestPlatformLinkSelector_MatchesRelevantRoutes(t *testing.T) {
 	}
 }
 
+func TestPlatformLinkSelector_FindsThePentestingSectionsForPentest(t *testing.T) {
+	t.Parallel()
+
+	selector, err := NewPlatformLinkSelector("https://app.escape.tech")
+	if err != nil {
+		t.Fatalf("NewPlatformLinkSelector: %v", err)
+	}
+
+	first := map[string]string{
+		"pentest profiles":         "https://app.escape.tech/app-pentesting/profiles/",
+		"network pentest profiles": "https://app.escape.tech/network-pentesting/profiles/",
+	}
+	for query, want := range first {
+		got := selector.Select(query, 1)
+		if len(got) != 1 || got[0].URL != want {
+			t.Errorf("Select(%q) = %+v, want %s first", query, got, want)
+		}
+	}
+}
+
 func TestDocsSearchIndex_SearchScoresMatches(t *testing.T) {
 	t.Parallel()
 
