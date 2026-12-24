@@ -19,7 +19,7 @@ import (
 const defaultToolExecutionTimeout = 30 * time.Second
 
 // ReasoningToolExecutionTimeout extends the default MCP subprocess budget for
-// scans reasoning and scans coverage, which paginate large assessments.
+// scans reasoning and scans coverage, which paginate large pentests.
 const ReasoningToolExecutionTimeout = 2 * time.Minute //nolint:mnd
 
 // SchemaAssetCreateToolExecutionTimeout is the MCP budget for assets create.

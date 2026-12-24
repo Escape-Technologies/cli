@@ -33,7 +33,7 @@ var reasoningAgentID string
 var reasoningSearch string
 
 // ScanReasoningLogs bundles AI agent reasoning and action events for a scan so
-// MCP/CLI callers can inspect how an assessment unfolded in one tool call.
+// MCP/CLI callers can inspect how a pentest unfolded in one tool call.
 type ScanReasoningLogs struct {
 	ScanID          string                   `json:"scanId"`
 	Summaries       []v3.EventSummarized     `json:"summaries"`
@@ -52,7 +52,7 @@ var scansReasoningCmd = &cobra.Command{
 	Use:     "reasoning scan-id",
 	Aliases: []string{"reasoning-logs", "agent-reasoning"},
 	Short:   "List AI agent reasoning logs for a scan (Beta)",
-	Long: `List AI Agent Reasoning Logs - Inspect How an Assessment Unfolded
+	Long: `List AI Agent Reasoning Logs - Inspect How a Pentest Unfolded
 
 Fetches AGENT_REASONING and AGENT_ACTION events for a scan. Summaries are always
 returned (up to --list-limit). Full descriptions and attachments are hydrated
@@ -173,7 +173,7 @@ func fetchScanReasoningLogs(
 	return result, nil
 }
 
-// ponytail: caps API pagination — assessments can have 10k+ reasoning events;
+// ponytail: caps API pagination — pentests can have 10k+ reasoning events;
 // listing them all times out MCP (30s default) and staging public API.
 func listReasoningEvents(
 	ctx context.Context,
