@@ -20,7 +20,7 @@ var _ MappedNullable = &BulkUpdateIssues200Response{}
 
 // BulkUpdateIssues200Response struct for BulkUpdateIssues200Response
 type BulkUpdateIssues200Response struct {
-	// IDs of the updated issues (or matching issues on dry run)
+	// IDs of the updated issues (or of those that would be updated on dry run)
 	Ids []string `json:"ids"`
 	// Number of issue IDs in `ids`
 	Count int `json:"count"`

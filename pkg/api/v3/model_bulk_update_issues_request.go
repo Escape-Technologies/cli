@@ -24,7 +24,7 @@ type BulkUpdateIssuesRequest struct {
 	Where    *BulkUpdateIssuesRequestWhere           `json:"where,omitempty"`
 	// Set to true to target every issue. Mutually exclusive with a non-empty `where`.
 	All *bool `json:"all,omitempty"`
-	// Return the matching issue IDs and count without updating anything
+	// Return the IDs and count of the issues that would be updated, without updating anything
 	DryRun               *bool `json:"dryRun,omitempty"`
 	AdditionalProperties map[string]interface{}
 }

@@ -173,7 +173,7 @@ func (r ApiBulkUpdateIssuesRequest) Execute() (*BulkUpdateIssues200Response, *ht
 /*
 BulkUpdateIssues Bulk update issues
 
-Update the status and/or severity of multiple issues matching a filter predicate. For example, mark all LOW severity issues on a given asset as IGNORED, or reset severities to scanner values. A non-empty `where` or `all: true` is required. Set `dryRun` to preview the matching issue IDs without changing anything. Requests matching more than 10,000 issues are rejected: narrow the filter.
+Update the status and/or severity of multiple issues matching a filter predicate. For example, mark all LOW severity issues on a given asset as IGNORED, or reset severities to scanner values. A non-empty `where` or `all: true` is required. Matching issues you cannot edit are skipped, and the request is refused when you can edit none of them. Set `dryRun` to preview the IDs that would be updated without changing anything. Requests matching more than 10,000 issues are rejected: narrow the filter.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiBulkUpdateIssuesRequest
