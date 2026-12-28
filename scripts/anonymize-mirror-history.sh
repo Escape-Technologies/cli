@@ -17,6 +17,16 @@ ANON_EMAIL='bot@escape.tech'
 # wherever it sits in the tree.
 excluded_file_pattern='(^|/)MONITORING\.md$'
 
+# The only UUIDs allowed out are placeholders matching the full pattern
+# 00000000-0000-0000-0000-0000000000NN (NN = two hex digits, e.g.
+# 00000000-0000-0000-0000-000000000001). The scan is case-insensitive and the
+# placeholder shape is checked in full, not just by its prefix: any other UUID
+# in an example, test or doc is a real object id (scan, asset, integration,
+# email) that an attacker could replay against the API (INC-89, PLA-2402): the
+# sync must fail instead.
+uuid_pattern='[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
+placeholder_uuid_regex='^00000000-0000-0000-0000-0000000000[0-9a-fA-F]{2}$'
+
 log() {
   printf '[cli-mirror %s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2
 }
@@ -81,6 +91,7 @@ anonymize() {
   object=$(git rev-parse --verify "${tree_ish}") || die "cannot resolve ${tree_ish}"
   tree=$(git rev-parse "${object}^{tree}") || die "cannot peel tree from ${object}"
   tree=$(strip_excluded_files "$tree")
+  assert_placeholder_uuids "$tree"
   log "object=${object} tree=${tree}"
 
   if [[ -n "$onto_ref" ]]; then
@@ -101,6 +112,27 @@ anonymize() {
 
   log "creating orphan anonymized commit"
   commit_tree "$tree"
+}
+
+# assert_placeholder_uuids fails when the tree contains a UUID outside the
+# placeholder pattern. It runs on the stripped tree, so it sees exactly what
+# would be published, and -a keeps binary files in the scan: a UUID inside a
+# fixture must not slip past because git classified the file as binary. The
+# die message names the path and only the first 8 characters of the offending
+# value: the script itself is published, so it must not echo a real id in full.
+assert_placeholder_uuids() {
+  local tree="$1"
+  local line path uuid
+  local leaks=()
+  while IFS= read -r line; do
+    [[ -z "$line" ]] && continue
+    path=${line%:*}
+    uuid=${line##*:}
+    [[ "$uuid" =~ $placeholder_uuid_regex ]] || leaks+=("$path ${uuid:0:8}…")
+  done < <(git grep -a -o -E "$uuid_pattern" "$tree" | sed "s/^${tree}://" | sort -u)
+  if ((${#leaks[@]} > 0)); then
+    die "refusing to publish: non-placeholder UUID(s) in tree: ${leaks[*]}"
+  fi
 }
 
 assert_anon_commit() {
@@ -191,6 +223,43 @@ Co-authored-by: internal <internal@escape.tech>'
     || die "exclusion removed unrelated files"
   git -C "$root" ls-tree -r --name-only "$monitored_anon" | grep -qx 'packages/cli/file' \
     || die "exclusion removed unrelated nested files"
+
+  # The UUID guard must let the 00000000-0000-0000-0000-0000000000NN
+  # placeholder convention through ...
+  echo 'asset 00000000-0000-0000-0000-000000000003  WEBAPP' >"$root/packages/cli/example.txt"
+  git -C "$root" add packages/cli/example.txt
+  git -C "$root" commit -q -m 'feat: example with placeholder id'
+  local placeholder_anon
+  placeholder_anon=$(cd "$root" && "$script" HEAD "$monitored_anon")
+  [[ "$placeholder_anon" != "$monitored_anon" ]] \
+    || die "placeholder uuid example should create a new mirror commit"
+
+  # ... and refuse any other UUID: a real object id in the tree must fail the
+  # sync (INC-89, PLA-2402) instead of reaching the public mirror. The fixture
+  # id is split so this source line does not itself match the guarded pattern.
+  echo "scan 12345678-abcd-1234-abcd-1234567890"'ab' >"$root/packages/cli/leak.txt"
+  git -C "$root" add packages/cli/leak.txt
+  git -C "$root" commit -q -m 'feat: example with a real-looking id'
+  if (cd "$root" && "$script" HEAD "$placeholder_anon") >/dev/null 2>&1; then
+    die "guard should have refused a non-placeholder UUID"
+  fi
+
+  # Uppercase hex is the same UUID shape: it must be rejected too.
+  echo "scan 12345678-ABCD-1234-ABCD-1234567890"'AB' >"$root/packages/cli/leak-upper.txt"
+  git -C "$root" add packages/cli/leak-upper.txt
+  git -C "$root" commit -q -m 'feat: example with an uppercase id'
+  if (cd "$root" && "$script" HEAD "$placeholder_anon") >/dev/null 2>&1; then
+    die "guard should have refused an uppercase UUID"
+  fi
+
+  # A placeholder prefix with a wrong tail is not a placeholder: the full
+  # pattern is enforced, not just the 00000000-0000-0000-0000- prefix.
+  echo "scan 00000000-0000-0000-0000-1234567890"'ab' >"$root/packages/cli/leak-shape.txt"
+  git -C "$root" add packages/cli/leak-shape.txt
+  git -C "$root" commit -q -m 'feat: example with a malformed placeholder'
+  if (cd "$root" && "$script" HEAD "$placeholder_anon") >/dev/null 2>&1; then
+    die "guard should have refused a malformed placeholder UUID"
+  fi
 
   echo 'anonymize-mirror-history self-check ok'
 }

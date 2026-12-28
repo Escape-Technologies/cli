@@ -784,7 +784,7 @@ https://public.escape.tech/v3/#tag/assets
 
 Example output:
 ID                                    TYPE    NAME                  STATUS
-8163b58c-5413-4224-bdae-a0d395c4a766  WEBAPP  https://example.com   MONITORED`,
+00000000-0000-0000-0000-000000000003  WEBAPP  https://example.com   MONITORED`,
 	Example: `  # Create a web application asset
   echo '{"asset_type": "WEBAPP", "url": "https://app.example.com"}' | escape-cli assets create
 

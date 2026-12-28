@@ -126,8 +126,8 @@ var emailsReadCmd = &cobra.Command{
 	Use:     "read email-id",
 	Aliases: []string{"get", "show"},
 	Short:   "Read a full inbox email by ID (Beta)",
-	Example: `  escape-cli emails read 1126f550-e77b-49e8-9952-e74ac3014825
-  escape-cli emails read 1126f550-e77b-49e8-9952-e74ac3014825 -o json`,
+	Example: `  escape-cli emails read 00000000-0000-0000-0000-000000000004
+  escape-cli emails read 00000000-0000-0000-0000-000000000004 -o json`,
 	Args: func(cmd *cobra.Command, args []string) error {
 		if len(args) != 1 {
 			_ = cmd.Help()
@@ -157,7 +157,7 @@ var emailsWaitCmd = &cobra.Command{
 	Short: "Poll until the next new inbox email is received (Beta)",
 	Example: `  escape-cli emails wait --email test.abc123@scan.escape.tech
   escape-cli emails wait --email test.abc123@scan.escape.tech --timeout 2m
-  escape-cli emails wait --email test.abc123@scan.escape.tech --after 2026-04-15T16:47:32Z --seen-id 1126f550-e77b-49e8-9952-e74ac3014825`,
+  escape-cli emails wait --email test.abc123@scan.escape.tech --after 2026-04-15T16:47:32Z --seen-id 00000000-0000-0000-0000-000000000004`,
 	Args: cobra.NoArgs,
 	RunE: func(cmd *cobra.Command, _ []string) error {
 		if out.Schema(v3.ScanEmailDetails{}) {

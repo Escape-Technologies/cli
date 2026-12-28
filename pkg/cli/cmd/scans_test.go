@@ -62,8 +62,8 @@ func TestResolveKinds_KindOverrides(t *testing.T) {
 func TestScansListPrintsProfileAndAssetIDs(t *testing.T) {
 	const (
 		scanID    = "00000000-0000-0000-0000-0000000000ce"
-		profileID = "11111111-1111-1111-1111-111111111111"
-		assetID   = "22222222-2222-2222-2222-222222222222"
+		profileID = "00000000-0000-0000-0000-000000000011"
+		assetID   = "00000000-0000-0000-0000-000000000022"
 	)
 
 	serveJSON(t, func(w http.ResponseWriter, r *http.Request) {

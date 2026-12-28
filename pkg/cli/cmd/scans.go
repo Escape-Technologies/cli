@@ -126,7 +126,7 @@ SCANNER TYPES:
 
 Example output:
 ID                                      PROFILE ID                              ASSET ID                                CREATED AT                           KIND           STATUS      PROGRESS    LINK
-00000000-0000-0000-0000-000000000001    11111111-1111-1111-1111-111111111111    22222222-2222-2222-2222-222222222222    2025-02-05 08:34:47.541 +0000 UTC    BLST_REST      FINISHED    1.000000    https://...`,
+00000000-0000-0000-0000-000000000001    00000000-0000-0000-0000-000000000011    00000000-0000-0000-0000-000000000022    2025-02-05 08:34:47.541 +0000 UTC    BLST_REST      FINISHED    1.000000    https://...`,
 	Example: `  # List all scans for a specific profile
   escape-cli scans list -p 00000000-0000-0000-0000-000000000000
 

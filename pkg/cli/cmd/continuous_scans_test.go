@@ -19,7 +19,7 @@ func TestContinuousScansStartPrintsDeclaredDocument(t *testing.T) {
 		}
 
 		writeJSON(t, w, map[string]any{
-			"id":             "33333333-3333-3333-3333-333333333333",
+			"id":             "00000000-0000-0000-0000-000000000033",
 			"status":         "STARTING",
 			"createdAt":      "2026-01-01T00:00:00Z",
 			"updatedAt":      "2026-01-01T00:00:00Z",
@@ -43,7 +43,7 @@ func TestContinuousScansStartPrintsDeclaredDocument(t *testing.T) {
 
 	var result v3.StartScan200Response
 	mustUnmarshalOne(t, stdout, &result)
-	if result.GetId() != "33333333-3333-3333-3333-333333333333" {
+	if result.GetId() != "00000000-0000-0000-0000-000000000033" {
 		t.Fatalf("id = %q", result.GetId())
 	}
 

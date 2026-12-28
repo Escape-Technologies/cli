@@ -627,7 +627,7 @@ Alternatively, provide a JSON object via stdin with any combination of fields.`,
 
   # Attach extra assets (e.g. schemas) to a profile
   escape-cli profiles update <profile-id> \
-    --extra-asset-id 11111111-1111-1111-1111-111111111111,22222222-2222-2222-2222-222222222222
+    --extra-asset-id 00000000-0000-0000-0000-000000000011,00000000-0000-0000-0000-000000000022
 
   # Detach every extra asset from a profile
   escape-cli profiles update <profile-id> --clear-extra-assets
@@ -643,7 +643,7 @@ Alternatively, provide a JSON object via stdin with any combination of fields.`,
   echo '{"name": "Updated Name", "cron": "0 22 * * *"}' | escape-cli profiles update <profile-id>
 
   # Update extra assets via JSON stdin
-  echo '{"extraAssetIds": ["11111111-1111-1111-1111-111111111111"]}' | escape-cli profiles update <profile-id>`,
+  echo '{"extraAssetIds": ["00000000-0000-0000-0000-000000000011"]}' | escape-cli profiles update <profile-id>`,
 	Args: cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		if out.Schema(v3.GetProfile200Response{}) {

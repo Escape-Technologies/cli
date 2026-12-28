@@ -39,7 +39,7 @@ func TestKnowledgeFilesUploadRunsTheThreeStepFlow(t *testing.T) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/v3/upload/signed-url":
 			signedURL = server.URL + "/signed"
-			_, _ = io.WriteString(w, `{"id":"11111111-1111-1111-1111-111111111111","url":"`+signedURL+`"}`)
+			_, _ = io.WriteString(w, `{"id":"00000000-0000-0000-0000-000000000011","url":"`+signedURL+`"}`)
 		case r.Method == http.MethodPut && r.URL.Path == "/signed":
 			data, _ := io.ReadAll(r.Body)
 			putBytes = string(data)
@@ -95,7 +95,7 @@ func TestKnowledgeFilesUploadRunsTheThreeStepFlow(t *testing.T) {
 		t.Fatalf("register = %#v, want the file name and the kind derived from it", register)
 	}
 
-	if register["temporaryObjectKey"] != "11111111-1111-1111-1111-111111111111" {
+	if register["temporaryObjectKey"] != "00000000-0000-0000-0000-000000000011" {
 		t.Fatalf("temporaryObjectKey = %#v, want the id of the signed upload", register["temporaryObjectKey"])
 	}
 }
@@ -138,7 +138,7 @@ func TestKnowledgeFilesUploadAcceptsInlineContent(t *testing.T) {
 		switch {
 		case r.Method == http.MethodPost && r.URL.Path == "/v3/upload/signed-url":
 			signedURL = server.URL + "/signed"
-			_, _ = io.WriteString(w, `{"id":"11111111-1111-1111-1111-111111111111","url":"`+signedURL+`"}`)
+			_, _ = io.WriteString(w, `{"id":"00000000-0000-0000-0000-000000000011","url":"`+signedURL+`"}`)
 		case r.Method == http.MethodPut && r.URL.Path == "/signed":
 			data, _ := io.ReadAll(r.Body)
 			putBytes = string(data)

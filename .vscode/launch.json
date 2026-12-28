@@ -53,7 +53,7 @@
       "mode": "auto",
       "program": "cmd/main.go",
       "envFile": "${workspaceFolder}/.env",
-      "args": ["integrations", "get", "438d2637-1cdf-47c7-983c-f46a580532ae"]
+      "args": ["integrations", "get", "00000000-0000-0000-0000-000000000002"]
     }
   ]
 }
