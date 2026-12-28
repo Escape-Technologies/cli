@@ -21,23 +21,23 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf{}
 
 // StartValidationRequestAssetOneOf struct for StartValidationRequestAssetOneOf
 type StartValidationRequestAssetOneOf struct {
-	AssetClass ENUMHOST `json:"asset_class"`
-	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
-	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
-	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
-	AssetType ENUMDNS `json:"asset_type"`
-	Address string `json:"address"`
-	Favicon *string `json:"favicon,omitempty"`
-	OpenPorts []CreateAssetDNSRequestOpenPortsInner `json:"open_ports,omitempty"`
-	PortsInsights []float32 `json:"ports_insights,omitempty"`
-	PathsInsights []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
-	Private *bool `json:"private,omitempty"`
-	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
-	DnsRecords []CreateAssetDNSRequestDnsRecordsInner `json:"dns_records,omitempty"`
-	Ips []string `json:"ips,omitempty"`
-	RegionCountryCodes []string `json:"region_country_codes,omitempty"`
-	Registrar *string `json:"registrar,omitempty"`
+	AssetClass           ENUMHOST                                  `json:"asset_class"`
+	ExtraMetadata        map[string]*interface{}                   `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key      *string                                   `json:"screenshot_s3_key,omitempty"`
+	Parents              []CreateAssetDNSRequestParentsInner       `json:"parents,omitempty"`
+	Childrens            []CreateAssetDNSRequestParentsInner       `json:"childrens,omitempty"`
+	AssetType            ENUMDNS                                   `json:"asset_type"`
+	Address              string                                    `json:"address"`
+	Favicon              *string                                   `json:"favicon,omitempty"`
+	OpenPorts            []CreateAssetDNSRequestOpenPortsInner     `json:"open_ports,omitempty"`
+	PortsInsights        []float32                                 `json:"ports_insights,omitempty"`
+	PathsInsights        []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
+	Private              *bool                                     `json:"private,omitempty"`
+	ThirdParty           *ENUMPROPERTIESTHIRDPARTY                 `json:"third_party,omitempty"`
+	DnsRecords           []CreateAssetDNSRequestDnsRecordsInner    `json:"dns_records,omitempty"`
+	Ips                  []string                                  `json:"ips,omitempty"`
+	RegionCountryCodes   []string                                  `json:"region_country_codes,omitempty"`
+	Registrar            *string                                   `json:"registrar,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,7 +46,7 @@ type _StartValidationRequestAssetOneOf StartValidationRequestAssetOneOf
 func (o *StartValidationRequestAssetOneOf) validateStringEnumValues(data []byte) error {
 	var fields struct {
 		AssetClass json.RawMessage `json:"asset_class"`
-		AssetType json.RawMessage `json:"asset_type"`
+		AssetType  json.RawMessage `json:"asset_type"`
 		ThirdParty json.RawMessage `json:"third_party,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
@@ -632,7 +632,7 @@ func (o *StartValidationRequestAssetOneOf) SetRegistrar(v string) {
 }
 
 func (o StartValidationRequestAssetOneOf) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -712,7 +712,7 @@ func (o *StartValidationRequestAssetOneOf) UnmarshalJSON(data []byte) (err error
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -726,7 +726,7 @@ func (o *StartValidationRequestAssetOneOf) UnmarshalJSON(data []byte) (err error
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -803,5 +803,3 @@ func (v *NullableStartValidationRequestAssetOneOf) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

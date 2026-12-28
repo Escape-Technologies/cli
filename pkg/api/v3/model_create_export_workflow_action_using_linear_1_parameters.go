@@ -21,13 +21,13 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingLinear1Parameters{}
 // CreateExportWorkflowActionUsingLinear1Parameters struct for CreateExportWorkflowActionUsingLinear1Parameters
 type CreateExportWorkflowActionUsingLinear1Parameters struct {
 	// Id of the Linear team the issues are created in.
-	TeamId string `json:"teamId"`
-	ProjectId *string `json:"projectId,omitempty"`
-	ParentId *string `json:"parentId,omitempty"`
-	LabelIds []string `json:"labelIds,omitempty"`
+	TeamId                  string                                                                        `json:"teamId"`
+	ProjectId               *string                                                                       `json:"projectId,omitempty"`
+	ParentId                *string                                                                       `json:"parentId,omitempty"`
+	LabelIds                []string                                                                      `json:"labelIds,omitempty"`
 	StaticPropertiesMapping []CreateExportWorkflowActionUsingLinearParametersStaticPropertiesMappingInner `json:"staticPropertiesMapping,omitempty"`
-	StatusMapping *CreateExportWorkflowActionUsingLinear1ParametersStatusMapping `json:"statusMapping,omitempty"`
-	AdditionalProperties map[string]interface{}
+	StatusMapping           *CreateExportWorkflowActionUsingLinear1ParametersStatusMapping                `json:"statusMapping,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _CreateExportWorkflowActionUsingLinear1Parameters CreateExportWorkflowActionUsingLinear1Parameters
@@ -235,7 +235,7 @@ func (o *CreateExportWorkflowActionUsingLinear1Parameters) SetStatusMapping(v Cr
 }
 
 func (o CreateExportWorkflowActionUsingLinear1Parameters) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -281,10 +281,10 @@ func (o *CreateExportWorkflowActionUsingLinear1Parameters) UnmarshalJSON(data []
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -350,5 +350,3 @@ func (v *NullableCreateExportWorkflowActionUsingLinear1Parameters) UnmarshalJSON
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

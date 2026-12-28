@@ -19,10 +19,10 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingServiceNow1ParametersStat
 
 // CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping ServiceNow incident state to set for each Escape issue status. A status with no entry uses the default: OPEN stays New, RESOLVED becomes Resolved, FALSE_POSITIVE and IGNORED become Canceled, and MANUAL_REVIEW leaves the incident unchanged.
 type CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping struct {
-	OPEN *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"OPEN,omitempty"`
-	RESOLVED *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
-	MANUAL_REVIEW *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
-	IGNORED *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
+	OPEN           *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"OPEN,omitempty"`
+	RESOLVED       *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
+	MANUAL_REVIEW  *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
+	IGNORED        *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
 	FALSE_POSITIVE *CreateExportWorkflowActionUsingServiceNowParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
 }
 
@@ -204,7 +204,7 @@ func (o *CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping) SetF
 }
 
 func (o CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -266,5 +266,3 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNow1ParametersStatusMappi
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

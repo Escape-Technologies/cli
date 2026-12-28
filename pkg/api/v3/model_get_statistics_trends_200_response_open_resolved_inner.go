@@ -25,7 +25,7 @@ type GetStatisticsTrends200ResponseOpenResolvedInner struct {
 	// Issues first seen at or before the bucket start that were still open at the bucket end
 	Open int `json:"open"`
 	// Cumulative count of issues first seen at or before the bucket start that were already resolved as of the bucket end. Once an issue is resolved it is counted in every later bucket, so this value repeats; difference consecutive buckets to get resolutions per bucket.
-	Resolved int `json:"resolved"`
+	Resolved             int `json:"resolved"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -124,7 +124,7 @@ func (o *GetStatisticsTrends200ResponseOpenResolvedInner) SetResolved(v int) {
 }
 
 func (o GetStatisticsTrends200ResponseOpenResolvedInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -159,10 +159,10 @@ func (o *GetStatisticsTrends200ResponseOpenResolvedInner) UnmarshalJSON(data []b
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -225,5 +225,3 @@ func (v *NullableGetStatisticsTrends200ResponseOpenResolvedInner) UnmarshalJSON(
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

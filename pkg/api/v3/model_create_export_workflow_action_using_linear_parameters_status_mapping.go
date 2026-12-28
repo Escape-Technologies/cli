@@ -19,11 +19,11 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingLinearParametersStatusMap
 
 // CreateExportWorkflowActionUsingLinearParametersStatusMapping Linear workflow state to move the issue to for each Escape issue status. A status with no entry uses the default: OPEN moves the issue to the first unstarted state (backlog when the team has none), RESOLVED to the first completed state, FALSE_POSITIVE and IGNORED to the first canceled state, and MANUAL_REVIEW leaves the issue unchanged.
 type CreateExportWorkflowActionUsingLinearParametersStatusMapping struct {
-	OPEN *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"OPEN,omitempty"`
-	RESOLVED *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
-	MANUAL_REVIEW *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
-	IGNORED *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
-	FALSE_POSITIVE *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
+	OPEN                 *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"OPEN,omitempty"`
+	RESOLVED             *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
+	MANUAL_REVIEW        *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
+	IGNORED              *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
+	FALSE_POSITIVE       *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -207,7 +207,7 @@ func (o *CreateExportWorkflowActionUsingLinearParametersStatusMapping) SetFALSE_
 }
 
 func (o CreateExportWorkflowActionUsingLinearParametersStatusMapping) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -299,5 +299,3 @@ func (v *NullableCreateExportWorkflowActionUsingLinearParametersStatusMapping) U
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

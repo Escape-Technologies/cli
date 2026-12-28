@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateEnabledCompliancesRequest{}
 // UpdateEnabledCompliancesRequest struct for UpdateEnabledCompliancesRequest
 type UpdateEnabledCompliancesRequest struct {
 	// The full list of compliance frameworks to enable.
-	Frameworks []ENUMPROPERTIESISSUEPROPERTIESCOMPLIANCEITEMSPROPERTIESCOMPLIANCE `json:"frameworks"`
+	Frameworks           []ENUMPROPERTIESISSUEPROPERTIESCOMPLIANCEITEMSPROPERTIESCOMPLIANCE `json:"frameworks"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *UpdateEnabledCompliancesRequest) SetFrameworks(v []ENUMPROPERTIESISSUEP
 }
 
 func (o UpdateEnabledCompliancesRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *UpdateEnabledCompliancesRequest) UnmarshalJSON(data []byte) (err error)
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,5 +165,3 @@ func (v *NullableUpdateEnabledCompliancesRequest) UnmarshalJSON(src []byte) erro
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

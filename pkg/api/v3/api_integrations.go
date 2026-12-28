@@ -16,17 +16,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // IntegrationsAPIService IntegrationsAPI service
 type IntegrationsAPIService service
 
 type ApiCreateakamaiIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	createakamaiIntegrationRequest *CreateakamaiIntegrationRequest
 }
 
@@ -44,24 +43,25 @@ CreateakamaiIntegration Create Akamai integrations.
 
 Create a Akamai integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateakamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateakamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateakamaiIntegration(ctx context.Context) ApiCreateakamaiIntegrationRequest {
 	return ApiCreateakamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateakamaiIntegrationExecute(r ApiCreateakamaiIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateakamaiIntegration")
@@ -137,8 +137,8 @@ func (a *IntegrationsAPIService) CreateakamaiIntegrationExecute(r ApiCreateakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -156,8 +156,8 @@ func (a *IntegrationsAPIService) CreateakamaiIntegrationExecute(r ApiCreateakama
 }
 
 type ApiCreateawsAccountIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
 	createawsAccountIntegrationRequest *CreateawsAccountIntegrationRequest
 }
 
@@ -175,24 +175,25 @@ CreateawsAccountIntegration Create AWS Account (Legacy) integrations.
 
 Create a AWS Account (Legacy) integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateawsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateawsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateawsAccountIntegration(ctx context.Context) ApiCreateawsAccountIntegrationRequest {
 	return ApiCreateawsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateawsAccountIntegrationExecute(r ApiCreateawsAccountIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateawsAccountIntegration")
@@ -268,8 +269,8 @@ func (a *IntegrationsAPIService) CreateawsAccountIntegrationExecute(r ApiCreatea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -287,8 +288,8 @@ func (a *IntegrationsAPIService) CreateawsAccountIntegrationExecute(r ApiCreatea
 }
 
 type ApiCreateawsIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
 	createawsIntegrationRequest *CreateawsIntegrationRequest
 }
 
@@ -306,24 +307,25 @@ CreateawsIntegration Create AWS integrations.
 
 Create a AWS integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateawsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateawsIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateawsIntegration(ctx context.Context) ApiCreateawsIntegrationRequest {
 	return ApiCreateawsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateawsIntegrationExecute(r ApiCreateawsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateawsIntegration")
@@ -399,8 +401,8 @@ func (a *IntegrationsAPIService) CreateawsIntegrationExecute(r ApiCreateawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -418,8 +420,8 @@ func (a *IntegrationsAPIService) CreateawsIntegrationExecute(r ApiCreateawsInteg
 }
 
 type ApiCreateazureBoardsIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                 context.Context
+	ApiService                          *IntegrationsAPIService
 	createazureBoardsIntegrationRequest *CreateazureBoardsIntegrationRequest
 }
 
@@ -437,24 +439,25 @@ CreateazureBoardsIntegration Create Azure Boards integrations.
 
 Create a Azure Boards integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateazureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateazureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateazureBoardsIntegration(ctx context.Context) ApiCreateazureBoardsIntegrationRequest {
 	return ApiCreateazureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateazureBoardsIntegrationExecute(r ApiCreateazureBoardsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateazureBoardsIntegration")
@@ -530,8 +533,8 @@ func (a *IntegrationsAPIService) CreateazureBoardsIntegrationExecute(r ApiCreate
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -549,8 +552,8 @@ func (a *IntegrationsAPIService) CreateazureBoardsIntegrationExecute(r ApiCreate
 }
 
 type ApiCreateazureIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                           context.Context
+	ApiService                    *IntegrationsAPIService
 	createazureIntegrationRequest *CreateazureIntegrationRequest
 }
 
@@ -568,24 +571,25 @@ CreateazureIntegration Create Azure integrations.
 
 Create a Azure integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateazureIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateazureIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateazureIntegration(ctx context.Context) ApiCreateazureIntegrationRequest {
 	return ApiCreateazureIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateazureIntegrationExecute(r ApiCreateazureIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateazureIntegration")
@@ -661,8 +665,8 @@ func (a *IntegrationsAPIService) CreateazureIntegrationExecute(r ApiCreateazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -680,8 +684,8 @@ func (a *IntegrationsAPIService) CreateazureIntegrationExecute(r ApiCreateazureI
 }
 
 type ApiCreateazureKeyVaultIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                   context.Context
+	ApiService                            *IntegrationsAPIService
 	createazureKeyVaultIntegrationRequest *CreateazureKeyVaultIntegrationRequest
 }
 
@@ -699,24 +703,25 @@ CreateazureKeyVaultIntegration Create Azure Key Vault integrations.
 
 Create a Azure Key Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateazureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateazureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateazureKeyVaultIntegration(ctx context.Context) ApiCreateazureKeyVaultIntegrationRequest {
 	return ApiCreateazureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateazureKeyVaultIntegrationExecute(r ApiCreateazureKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateazureKeyVaultIntegration")
@@ -792,8 +797,8 @@ func (a *IntegrationsAPIService) CreateazureKeyVaultIntegrationExecute(r ApiCrea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -811,8 +816,8 @@ func (a *IntegrationsAPIService) CreateazureKeyVaultIntegrationExecute(r ApiCrea
 }
 
 type ApiCreatebitbucketIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                               context.Context
+	ApiService                        *IntegrationsAPIService
 	createbitbucketIntegrationRequest *CreatebitbucketIntegrationRequest
 }
 
@@ -830,24 +835,25 @@ CreatebitbucketIntegration Create Bitbucket integrations.
 
 Create a Bitbucket integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatebitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatebitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatebitbucketIntegration(ctx context.Context) ApiCreatebitbucketIntegrationRequest {
 	return ApiCreatebitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatebitbucketIntegrationExecute(r ApiCreatebitbucketIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatebitbucketIntegration")
@@ -923,8 +929,8 @@ func (a *IntegrationsAPIService) CreatebitbucketIntegrationExecute(r ApiCreatebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -942,8 +948,8 @@ func (a *IntegrationsAPIService) CreatebitbucketIntegrationExecute(r ApiCreatebi
 }
 
 type ApiCreatecloudflareIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
 	createcloudflareIntegrationRequest *CreatecloudflareIntegrationRequest
 }
 
@@ -961,24 +967,25 @@ CreatecloudflareIntegration Create Cloudflare integrations.
 
 Create a Cloudflare integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatecloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatecloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatecloudflareIntegration(ctx context.Context) ApiCreatecloudflareIntegrationRequest {
 	return ApiCreatecloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatecloudflareIntegrationExecute(r ApiCreatecloudflareIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatecloudflareIntegration")
@@ -1054,8 +1061,8 @@ func (a *IntegrationsAPIService) CreatecloudflareIntegrationExecute(r ApiCreatec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1073,8 +1080,8 @@ func (a *IntegrationsAPIService) CreatecloudflareIntegrationExecute(r ApiCreatec
 }
 
 type ApiCreatecustomIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	createcustomIntegrationRequest *CreatecustomIntegrationRequest
 }
 
@@ -1092,24 +1099,25 @@ CreatecustomIntegration Create Custom Integration integrations.
 
 Create a Custom Integration integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatecustomIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatecustomIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatecustomIntegration(ctx context.Context) ApiCreatecustomIntegrationRequest {
 	return ApiCreatecustomIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatecustomIntegrationExecute(r ApiCreatecustomIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatecustomIntegration")
@@ -1185,8 +1193,8 @@ func (a *IntegrationsAPIService) CreatecustomIntegrationExecute(r ApiCreatecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1204,8 +1212,8 @@ func (a *IntegrationsAPIService) CreatecustomIntegrationExecute(r ApiCreatecusto
 }
 
 type ApiCreategcpIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
 	creategcpIntegrationRequest *CreategcpIntegrationRequest
 }
 
@@ -1223,24 +1231,25 @@ CreategcpIntegration Create GCP integrations.
 
 Create a GCP integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreategcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreategcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreategcpIntegration(ctx context.Context) ApiCreategcpIntegrationRequest {
 	return ApiCreategcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreategcpIntegrationExecute(r ApiCreategcpIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreategcpIntegration")
@@ -1316,8 +1325,8 @@ func (a *IntegrationsAPIService) CreategcpIntegrationExecute(r ApiCreategcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1335,8 +1344,8 @@ func (a *IntegrationsAPIService) CreategcpIntegrationExecute(r ApiCreategcpInteg
 }
 
 type ApiCreategithubIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	creategithubIntegrationRequest *CreategithubIntegrationRequest
 }
 
@@ -1354,24 +1363,25 @@ CreategithubIntegration Create GitHub integrations.
 
 Create a GitHub integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreategithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreategithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreategithubIntegration(ctx context.Context) ApiCreategithubIntegrationRequest {
 	return ApiCreategithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreategithubIntegrationExecute(r ApiCreategithubIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreategithubIntegration")
@@ -1447,8 +1457,8 @@ func (a *IntegrationsAPIService) CreategithubIntegrationExecute(r ApiCreategithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1466,8 +1476,8 @@ func (a *IntegrationsAPIService) CreategithubIntegrationExecute(r ApiCreategithu
 }
 
 type ApiCreategitlabIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	creategitlabIntegrationRequest *CreategitlabIntegrationRequest
 }
 
@@ -1485,24 +1495,25 @@ CreategitlabIntegration Create GitLab integrations.
 
 Create a GitLab integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreategitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreategitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreategitlabIntegration(ctx context.Context) ApiCreategitlabIntegrationRequest {
 	return ApiCreategitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreategitlabIntegrationExecute(r ApiCreategitlabIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreategitlabIntegration")
@@ -1578,8 +1589,8 @@ func (a *IntegrationsAPIService) CreategitlabIntegrationExecute(r ApiCreategitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1597,8 +1608,8 @@ func (a *IntegrationsAPIService) CreategitlabIntegrationExecute(r ApiCreategitla
 }
 
 type ApiCreatehashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                       context.Context
+	ApiService                                *IntegrationsAPIService
 	createhashicorpKeyVaultIntegrationRequest *CreatehashicorpKeyVaultIntegrationRequest
 }
 
@@ -1616,24 +1627,25 @@ CreatehashicorpKeyVaultIntegration Create HashiCorp Vault integrations.
 
 Create a HashiCorp Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatehashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatehashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatehashicorpKeyVaultIntegration(ctx context.Context) ApiCreatehashicorpKeyVaultIntegrationRequest {
 	return ApiCreatehashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatehashicorpKeyVaultIntegrationExecute(r ApiCreatehashicorpKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatehashicorpKeyVaultIntegration")
@@ -1709,8 +1721,8 @@ func (a *IntegrationsAPIService) CreatehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1728,8 +1740,8 @@ func (a *IntegrationsAPIService) CreatehashicorpKeyVaultIntegrationExecute(r Api
 }
 
 type ApiCreatejiraIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                          context.Context
+	ApiService                   *IntegrationsAPIService
 	createjiraIntegrationRequest *CreatejiraIntegrationRequest
 }
 
@@ -1747,24 +1759,25 @@ CreatejiraIntegration Create Jira integrations.
 
 Create a Jira integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatejiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatejiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatejiraIntegration(ctx context.Context) ApiCreatejiraIntegrationRequest {
 	return ApiCreatejiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatejiraIntegrationExecute(r ApiCreatejiraIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatejiraIntegration")
@@ -1840,8 +1853,8 @@ func (a *IntegrationsAPIService) CreatejiraIntegrationExecute(r ApiCreatejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1859,8 +1872,8 @@ func (a *IntegrationsAPIService) CreatejiraIntegrationExecute(r ApiCreatejiraInt
 }
 
 type ApiCreatekeeperIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	createkeeperIntegrationRequest *CreatekeeperIntegrationRequest
 }
 
@@ -1878,24 +1891,25 @@ CreatekeeperIntegration Create Keeper integrations.
 
 Create a Keeper integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatekeeperIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatekeeperIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatekeeperIntegration(ctx context.Context) ApiCreatekeeperIntegrationRequest {
 	return ApiCreatekeeperIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatekeeperIntegrationExecute(r ApiCreatekeeperIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatekeeperIntegration")
@@ -1971,8 +1985,8 @@ func (a *IntegrationsAPIService) CreatekeeperIntegrationExecute(r ApiCreatekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1990,8 +2004,8 @@ func (a *IntegrationsAPIService) CreatekeeperIntegrationExecute(r ApiCreatekeepe
 }
 
 type ApiCreatekubernetesIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
 	createkubernetesIntegrationRequest *CreatekubernetesIntegrationRequest
 }
 
@@ -2009,24 +2023,25 @@ CreatekubernetesIntegration Create Kubernetes integrations.
 
 Create a Kubernetes integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatekubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatekubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatekubernetesIntegration(ctx context.Context) ApiCreatekubernetesIntegrationRequest {
 	return ApiCreatekubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatekubernetesIntegrationExecute(r ApiCreatekubernetesIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatekubernetesIntegration")
@@ -2102,8 +2117,8 @@ func (a *IntegrationsAPIService) CreatekubernetesIntegrationExecute(r ApiCreatek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2121,8 +2136,8 @@ func (a *IntegrationsAPIService) CreatekubernetesIntegrationExecute(r ApiCreatek
 }
 
 type ApiCreatelinearIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
 	createlinearIntegrationRequest *CreatelinearIntegrationRequest
 }
 
@@ -2140,24 +2155,25 @@ CreatelinearIntegration Create Linear integrations.
 
 Create a Linear integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatelinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatelinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatelinearIntegration(ctx context.Context) ApiCreatelinearIntegrationRequest {
 	return ApiCreatelinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatelinearIntegrationExecute(r ApiCreatelinearIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatelinearIntegration")
@@ -2233,8 +2249,8 @@ func (a *IntegrationsAPIService) CreatelinearIntegrationExecute(r ApiCreatelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2252,8 +2268,8 @@ func (a *IntegrationsAPIService) CreatelinearIntegrationExecute(r ApiCreatelinea
 }
 
 type ApiCreatepostmanIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
 	createcloudflareIntegrationRequest *CreatecloudflareIntegrationRequest
 }
 
@@ -2271,24 +2287,25 @@ CreatepostmanIntegration Create Postman integrations.
 
 Create a Postman integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatepostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatepostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatepostmanIntegration(ctx context.Context) ApiCreatepostmanIntegrationRequest {
 	return ApiCreatepostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatepostmanIntegrationExecute(r ApiCreatepostmanIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatepostmanIntegration")
@@ -2364,8 +2381,8 @@ func (a *IntegrationsAPIService) CreatepostmanIntegrationExecute(r ApiCreatepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2383,8 +2400,8 @@ func (a *IntegrationsAPIService) CreatepostmanIntegrationExecute(r ApiCreatepost
 }
 
 type ApiCreateservicenowIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
 	createservicenowIntegrationRequest *CreateservicenowIntegrationRequest
 }
 
@@ -2402,24 +2419,25 @@ CreateservicenowIntegration Create ServiceNow integrations.
 
 Create a ServiceNow integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateservicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateservicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreateservicenowIntegration(ctx context.Context) ApiCreateservicenowIntegrationRequest {
 	return ApiCreateservicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreateservicenowIntegrationExecute(r ApiCreateservicenowIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreateservicenowIntegration")
@@ -2495,8 +2513,8 @@ func (a *IntegrationsAPIService) CreateservicenowIntegrationExecute(r ApiCreates
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2514,8 +2532,8 @@ func (a *IntegrationsAPIService) CreateservicenowIntegrationExecute(r ApiCreates
 }
 
 type ApiCreatewizIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
 	createwizIntegrationRequest *CreatewizIntegrationRequest
 }
 
@@ -2533,24 +2551,25 @@ CreatewizIntegration Create Wiz integrations.
 
 Create a Wiz integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatewizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatewizIntegrationRequest
 */
 func (a *IntegrationsAPIService) CreatewizIntegration(ctx context.Context) ApiCreatewizIntegrationRequest {
 	return ApiCreatewizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) CreatewizIntegrationExecute(r ApiCreatewizIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.CreatewizIntegration")
@@ -2626,8 +2645,8 @@ func (a *IntegrationsAPIService) CreatewizIntegrationExecute(r ApiCreatewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2645,9 +2664,9 @@ func (a *IntegrationsAPIService) CreatewizIntegrationExecute(r ApiCreatewizInteg
 }
 
 type ApiDeleteakamaiIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteakamaiIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -2659,26 +2678,27 @@ DeleteakamaiIntegration Delete Akamai integration.
 
 Delete a Akamai integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteakamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteakamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteakamaiIntegration(ctx context.Context, id string) ApiDeleteakamaiIntegrationRequest {
 	return ApiDeleteakamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteakamaiIntegrationExecute(r ApiDeleteakamaiIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteakamaiIntegration")
@@ -2753,8 +2773,8 @@ func (a *IntegrationsAPIService) DeleteakamaiIntegrationExecute(r ApiDeleteakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2764,8 +2784,8 @@ func (a *IntegrationsAPIService) DeleteakamaiIntegrationExecute(r ApiDeleteakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -2775,8 +2795,8 @@ func (a *IntegrationsAPIService) DeleteakamaiIntegrationExecute(r ApiDeleteakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2794,9 +2814,9 @@ func (a *IntegrationsAPIService) DeleteakamaiIntegrationExecute(r ApiDeleteakama
 }
 
 type ApiDeleteawsAccountIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteawsAccountIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -2808,26 +2828,27 @@ DeleteawsAccountIntegration Delete AWS Account (Legacy) integration.
 
 Delete a AWS Account (Legacy) integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteawsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteawsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteawsAccountIntegration(ctx context.Context, id string) ApiDeleteawsAccountIntegrationRequest {
 	return ApiDeleteawsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteawsAccountIntegrationExecute(r ApiDeleteawsAccountIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteawsAccountIntegration")
@@ -2902,8 +2923,8 @@ func (a *IntegrationsAPIService) DeleteawsAccountIntegrationExecute(r ApiDeletea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2913,8 +2934,8 @@ func (a *IntegrationsAPIService) DeleteawsAccountIntegrationExecute(r ApiDeletea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -2924,8 +2945,8 @@ func (a *IntegrationsAPIService) DeleteawsAccountIntegrationExecute(r ApiDeletea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2943,9 +2964,9 @@ func (a *IntegrationsAPIService) DeleteawsAccountIntegrationExecute(r ApiDeletea
 }
 
 type ApiDeleteawsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteawsIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -2957,26 +2978,27 @@ DeleteawsIntegration Delete AWS integration.
 
 Delete a AWS integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteawsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteawsIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteawsIntegration(ctx context.Context, id string) ApiDeleteawsIntegrationRequest {
 	return ApiDeleteawsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteawsIntegrationExecute(r ApiDeleteawsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteawsIntegration")
@@ -3051,8 +3073,8 @@ func (a *IntegrationsAPIService) DeleteawsIntegrationExecute(r ApiDeleteawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3062,8 +3084,8 @@ func (a *IntegrationsAPIService) DeleteawsIntegrationExecute(r ApiDeleteawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3073,8 +3095,8 @@ func (a *IntegrationsAPIService) DeleteawsIntegrationExecute(r ApiDeleteawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3092,9 +3114,9 @@ func (a *IntegrationsAPIService) DeleteawsIntegrationExecute(r ApiDeleteawsInteg
 }
 
 type ApiDeleteazureBoardsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteazureBoardsIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3106,26 +3128,27 @@ DeleteazureBoardsIntegration Delete Azure Boards integration.
 
 Delete a Azure Boards integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteazureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteazureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteazureBoardsIntegration(ctx context.Context, id string) ApiDeleteazureBoardsIntegrationRequest {
 	return ApiDeleteazureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteazureBoardsIntegrationExecute(r ApiDeleteazureBoardsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteazureBoardsIntegration")
@@ -3200,8 +3223,8 @@ func (a *IntegrationsAPIService) DeleteazureBoardsIntegrationExecute(r ApiDelete
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3211,8 +3234,8 @@ func (a *IntegrationsAPIService) DeleteazureBoardsIntegrationExecute(r ApiDelete
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3222,8 +3245,8 @@ func (a *IntegrationsAPIService) DeleteazureBoardsIntegrationExecute(r ApiDelete
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3241,9 +3264,9 @@ func (a *IntegrationsAPIService) DeleteazureBoardsIntegrationExecute(r ApiDelete
 }
 
 type ApiDeleteazureIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteazureIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3255,26 +3278,27 @@ DeleteazureIntegration Delete Azure integration.
 
 Delete a Azure integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteazureIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteazureIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteazureIntegration(ctx context.Context, id string) ApiDeleteazureIntegrationRequest {
 	return ApiDeleteazureIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteazureIntegrationExecute(r ApiDeleteazureIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteazureIntegration")
@@ -3349,8 +3373,8 @@ func (a *IntegrationsAPIService) DeleteazureIntegrationExecute(r ApiDeleteazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3360,8 +3384,8 @@ func (a *IntegrationsAPIService) DeleteazureIntegrationExecute(r ApiDeleteazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3371,8 +3395,8 @@ func (a *IntegrationsAPIService) DeleteazureIntegrationExecute(r ApiDeleteazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3390,9 +3414,9 @@ func (a *IntegrationsAPIService) DeleteazureIntegrationExecute(r ApiDeleteazureI
 }
 
 type ApiDeleteazureKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteazureKeyVaultIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3404,26 +3428,27 @@ DeleteazureKeyVaultIntegration Delete Azure Key Vault integration.
 
 Delete a Azure Key Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteazureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteazureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegration(ctx context.Context, id string) ApiDeleteazureKeyVaultIntegrationRequest {
 	return ApiDeleteazureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegrationExecute(r ApiDeleteazureKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteazureKeyVaultIntegration")
@@ -3498,8 +3523,8 @@ func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegrationExecute(r ApiDele
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3509,8 +3534,8 @@ func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegrationExecute(r ApiDele
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3520,8 +3545,8 @@ func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegrationExecute(r ApiDele
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3539,9 +3564,9 @@ func (a *IntegrationsAPIService) DeleteazureKeyVaultIntegrationExecute(r ApiDele
 }
 
 type ApiDeletebitbucketIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletebitbucketIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3553,26 +3578,27 @@ DeletebitbucketIntegration Delete Bitbucket integration.
 
 Delete a Bitbucket integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletebitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletebitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletebitbucketIntegration(ctx context.Context, id string) ApiDeletebitbucketIntegrationRequest {
 	return ApiDeletebitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletebitbucketIntegrationExecute(r ApiDeletebitbucketIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletebitbucketIntegration")
@@ -3647,8 +3673,8 @@ func (a *IntegrationsAPIService) DeletebitbucketIntegrationExecute(r ApiDeletebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3658,8 +3684,8 @@ func (a *IntegrationsAPIService) DeletebitbucketIntegrationExecute(r ApiDeletebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3669,8 +3695,8 @@ func (a *IntegrationsAPIService) DeletebitbucketIntegrationExecute(r ApiDeletebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3688,9 +3714,9 @@ func (a *IntegrationsAPIService) DeletebitbucketIntegrationExecute(r ApiDeletebi
 }
 
 type ApiDeletecloudflareIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletecloudflareIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3702,26 +3728,27 @@ DeletecloudflareIntegration Delete Cloudflare integration.
 
 Delete a Cloudflare integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletecloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletecloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletecloudflareIntegration(ctx context.Context, id string) ApiDeletecloudflareIntegrationRequest {
 	return ApiDeletecloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletecloudflareIntegrationExecute(r ApiDeletecloudflareIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletecloudflareIntegration")
@@ -3796,8 +3823,8 @@ func (a *IntegrationsAPIService) DeletecloudflareIntegrationExecute(r ApiDeletec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3807,8 +3834,8 @@ func (a *IntegrationsAPIService) DeletecloudflareIntegrationExecute(r ApiDeletec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3818,8 +3845,8 @@ func (a *IntegrationsAPIService) DeletecloudflareIntegrationExecute(r ApiDeletec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3837,9 +3864,9 @@ func (a *IntegrationsAPIService) DeletecloudflareIntegrationExecute(r ApiDeletec
 }
 
 type ApiDeletecustomIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletecustomIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -3851,26 +3878,27 @@ DeletecustomIntegration Delete Custom Integration integration.
 
 Delete a Custom Integration integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletecustomIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletecustomIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletecustomIntegration(ctx context.Context, id string) ApiDeletecustomIntegrationRequest {
 	return ApiDeletecustomIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletecustomIntegrationExecute(r ApiDeletecustomIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletecustomIntegration")
@@ -3945,8 +3973,8 @@ func (a *IntegrationsAPIService) DeletecustomIntegrationExecute(r ApiDeletecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -3956,8 +3984,8 @@ func (a *IntegrationsAPIService) DeletecustomIntegrationExecute(r ApiDeletecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -3967,8 +3995,8 @@ func (a *IntegrationsAPIService) DeletecustomIntegrationExecute(r ApiDeletecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -3986,9 +4014,9 @@ func (a *IntegrationsAPIService) DeletecustomIntegrationExecute(r ApiDeletecusto
 }
 
 type ApiDeletegcpIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletegcpIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4000,26 +4028,27 @@ DeletegcpIntegration Delete GCP integration.
 
 Delete a GCP integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletegcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletegcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletegcpIntegration(ctx context.Context, id string) ApiDeletegcpIntegrationRequest {
 	return ApiDeletegcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletegcpIntegrationExecute(r ApiDeletegcpIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletegcpIntegration")
@@ -4094,8 +4123,8 @@ func (a *IntegrationsAPIService) DeletegcpIntegrationExecute(r ApiDeletegcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4105,8 +4134,8 @@ func (a *IntegrationsAPIService) DeletegcpIntegrationExecute(r ApiDeletegcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4116,8 +4145,8 @@ func (a *IntegrationsAPIService) DeletegcpIntegrationExecute(r ApiDeletegcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4135,9 +4164,9 @@ func (a *IntegrationsAPIService) DeletegcpIntegrationExecute(r ApiDeletegcpInteg
 }
 
 type ApiDeletegithubIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletegithubIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4149,26 +4178,27 @@ DeletegithubIntegration Delete GitHub integration.
 
 Delete a GitHub integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletegithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletegithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletegithubIntegration(ctx context.Context, id string) ApiDeletegithubIntegrationRequest {
 	return ApiDeletegithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletegithubIntegrationExecute(r ApiDeletegithubIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletegithubIntegration")
@@ -4243,8 +4273,8 @@ func (a *IntegrationsAPIService) DeletegithubIntegrationExecute(r ApiDeletegithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4254,8 +4284,8 @@ func (a *IntegrationsAPIService) DeletegithubIntegrationExecute(r ApiDeletegithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4265,8 +4295,8 @@ func (a *IntegrationsAPIService) DeletegithubIntegrationExecute(r ApiDeletegithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4284,9 +4314,9 @@ func (a *IntegrationsAPIService) DeletegithubIntegrationExecute(r ApiDeletegithu
 }
 
 type ApiDeletegitlabIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletegitlabIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4298,26 +4328,27 @@ DeletegitlabIntegration Delete GitLab integration.
 
 Delete a GitLab integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletegitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletegitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletegitlabIntegration(ctx context.Context, id string) ApiDeletegitlabIntegrationRequest {
 	return ApiDeletegitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletegitlabIntegrationExecute(r ApiDeletegitlabIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletegitlabIntegration")
@@ -4392,8 +4423,8 @@ func (a *IntegrationsAPIService) DeletegitlabIntegrationExecute(r ApiDeletegitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4403,8 +4434,8 @@ func (a *IntegrationsAPIService) DeletegitlabIntegrationExecute(r ApiDeletegitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4414,8 +4445,8 @@ func (a *IntegrationsAPIService) DeletegitlabIntegrationExecute(r ApiDeletegitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4433,9 +4464,9 @@ func (a *IntegrationsAPIService) DeletegitlabIntegrationExecute(r ApiDeletegitla
 }
 
 type ApiDeletehashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletehashicorpKeyVaultIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4447,26 +4478,27 @@ DeletehashicorpKeyVaultIntegration Delete HashiCorp Vault integration.
 
 Delete a HashiCorp Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletehashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletehashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegration(ctx context.Context, id string) ApiDeletehashicorpKeyVaultIntegrationRequest {
 	return ApiDeletehashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegrationExecute(r ApiDeletehashicorpKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletehashicorpKeyVaultIntegration")
@@ -4541,8 +4573,8 @@ func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4552,8 +4584,8 @@ func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4563,8 +4595,8 @@ func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4582,9 +4614,9 @@ func (a *IntegrationsAPIService) DeletehashicorpKeyVaultIntegrationExecute(r Api
 }
 
 type ApiDeletejiraIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletejiraIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4596,26 +4628,27 @@ DeletejiraIntegration Delete Jira integration.
 
 Delete a Jira integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletejiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletejiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletejiraIntegration(ctx context.Context, id string) ApiDeletejiraIntegrationRequest {
 	return ApiDeletejiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletejiraIntegrationExecute(r ApiDeletejiraIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletejiraIntegration")
@@ -4690,8 +4723,8 @@ func (a *IntegrationsAPIService) DeletejiraIntegrationExecute(r ApiDeletejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4701,8 +4734,8 @@ func (a *IntegrationsAPIService) DeletejiraIntegrationExecute(r ApiDeletejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4712,8 +4745,8 @@ func (a *IntegrationsAPIService) DeletejiraIntegrationExecute(r ApiDeletejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4731,9 +4764,9 @@ func (a *IntegrationsAPIService) DeletejiraIntegrationExecute(r ApiDeletejiraInt
 }
 
 type ApiDeletekeeperIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletekeeperIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4745,26 +4778,27 @@ DeletekeeperIntegration Delete Keeper integration.
 
 Delete a Keeper integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletekeeperIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletekeeperIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletekeeperIntegration(ctx context.Context, id string) ApiDeletekeeperIntegrationRequest {
 	return ApiDeletekeeperIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletekeeperIntegrationExecute(r ApiDeletekeeperIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletekeeperIntegration")
@@ -4839,8 +4873,8 @@ func (a *IntegrationsAPIService) DeletekeeperIntegrationExecute(r ApiDeletekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4850,8 +4884,8 @@ func (a *IntegrationsAPIService) DeletekeeperIntegrationExecute(r ApiDeletekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -4861,8 +4895,8 @@ func (a *IntegrationsAPIService) DeletekeeperIntegrationExecute(r ApiDeletekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -4880,9 +4914,9 @@ func (a *IntegrationsAPIService) DeletekeeperIntegrationExecute(r ApiDeletekeepe
 }
 
 type ApiDeletekubernetesIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletekubernetesIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -4894,26 +4928,27 @@ DeletekubernetesIntegration Delete Kubernetes integration.
 
 Delete a Kubernetes integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletekubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletekubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletekubernetesIntegration(ctx context.Context, id string) ApiDeletekubernetesIntegrationRequest {
 	return ApiDeletekubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletekubernetesIntegrationExecute(r ApiDeletekubernetesIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletekubernetesIntegration")
@@ -4988,8 +5023,8 @@ func (a *IntegrationsAPIService) DeletekubernetesIntegrationExecute(r ApiDeletek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -4999,8 +5034,8 @@ func (a *IntegrationsAPIService) DeletekubernetesIntegrationExecute(r ApiDeletek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -5010,8 +5045,8 @@ func (a *IntegrationsAPIService) DeletekubernetesIntegrationExecute(r ApiDeletek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5029,9 +5064,9 @@ func (a *IntegrationsAPIService) DeletekubernetesIntegrationExecute(r ApiDeletek
 }
 
 type ApiDeletelinearIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletelinearIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5043,26 +5078,27 @@ DeletelinearIntegration Delete Linear integration.
 
 Delete a Linear integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletelinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletelinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletelinearIntegration(ctx context.Context, id string) ApiDeletelinearIntegrationRequest {
 	return ApiDeletelinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletelinearIntegrationExecute(r ApiDeletelinearIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletelinearIntegration")
@@ -5137,8 +5173,8 @@ func (a *IntegrationsAPIService) DeletelinearIntegrationExecute(r ApiDeletelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5148,8 +5184,8 @@ func (a *IntegrationsAPIService) DeletelinearIntegrationExecute(r ApiDeletelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -5159,8 +5195,8 @@ func (a *IntegrationsAPIService) DeletelinearIntegrationExecute(r ApiDeletelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5178,9 +5214,9 @@ func (a *IntegrationsAPIService) DeletelinearIntegrationExecute(r ApiDeletelinea
 }
 
 type ApiDeletepostmanIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletepostmanIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5192,26 +5228,27 @@ DeletepostmanIntegration Delete Postman integration.
 
 Delete a Postman integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletepostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletepostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletepostmanIntegration(ctx context.Context, id string) ApiDeletepostmanIntegrationRequest {
 	return ApiDeletepostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletepostmanIntegrationExecute(r ApiDeletepostmanIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletepostmanIntegration")
@@ -5286,8 +5323,8 @@ func (a *IntegrationsAPIService) DeletepostmanIntegrationExecute(r ApiDeletepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5297,8 +5334,8 @@ func (a *IntegrationsAPIService) DeletepostmanIntegrationExecute(r ApiDeletepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -5308,8 +5345,8 @@ func (a *IntegrationsAPIService) DeletepostmanIntegrationExecute(r ApiDeletepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5327,9 +5364,9 @@ func (a *IntegrationsAPIService) DeletepostmanIntegrationExecute(r ApiDeletepost
 }
 
 type ApiDeleteservicenowIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeleteservicenowIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5341,26 +5378,27 @@ DeleteservicenowIntegration Delete ServiceNow integration.
 
 Delete a ServiceNow integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeleteservicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeleteservicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeleteservicenowIntegration(ctx context.Context, id string) ApiDeleteservicenowIntegrationRequest {
 	return ApiDeleteservicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeleteservicenowIntegrationExecute(r ApiDeleteservicenowIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeleteservicenowIntegration")
@@ -5435,8 +5473,8 @@ func (a *IntegrationsAPIService) DeleteservicenowIntegrationExecute(r ApiDeletes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5446,8 +5484,8 @@ func (a *IntegrationsAPIService) DeleteservicenowIntegrationExecute(r ApiDeletes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -5457,8 +5495,8 @@ func (a *IntegrationsAPIService) DeleteservicenowIntegrationExecute(r ApiDeletes
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5476,9 +5514,9 @@ func (a *IntegrationsAPIService) DeleteservicenowIntegrationExecute(r ApiDeletes
 }
 
 type ApiDeletewizIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiDeletewizIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5490,26 +5528,27 @@ DeletewizIntegration Delete Wiz integration.
 
 Delete a Wiz integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiDeletewizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiDeletewizIntegrationRequest
 */
 func (a *IntegrationsAPIService) DeletewizIntegration(ctx context.Context, id string) ApiDeletewizIntegrationRequest {
 	return ApiDeletewizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) DeletewizIntegrationExecute(r ApiDeletewizIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.DeletewizIntegration")
@@ -5584,8 +5623,8 @@ func (a *IntegrationsAPIService) DeletewizIntegrationExecute(r ApiDeletewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5595,8 +5634,8 @@ func (a *IntegrationsAPIService) DeletewizIntegrationExecute(r ApiDeletewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -5606,8 +5645,8 @@ func (a *IntegrationsAPIService) DeletewizIntegrationExecute(r ApiDeletewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5625,9 +5664,9 @@ func (a *IntegrationsAPIService) DeletewizIntegrationExecute(r ApiDeletewizInteg
 }
 
 type ApiGetakamaiIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetakamaiIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5639,26 +5678,27 @@ GetakamaiIntegration Get Akamai integration.
 
 Get a Akamai integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetakamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetakamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetakamaiIntegration(ctx context.Context, id string) ApiGetakamaiIntegrationRequest {
 	return ApiGetakamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetakamaiIntegrationExecute(r ApiGetakamaiIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetakamaiIntegration")
@@ -5733,8 +5773,8 @@ func (a *IntegrationsAPIService) GetakamaiIntegrationExecute(r ApiGetakamaiInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5744,8 +5784,8 @@ func (a *IntegrationsAPIService) GetakamaiIntegrationExecute(r ApiGetakamaiInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5763,9 +5803,9 @@ func (a *IntegrationsAPIService) GetakamaiIntegrationExecute(r ApiGetakamaiInteg
 }
 
 type ApiGetawsAccountIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetawsAccountIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5777,26 +5817,27 @@ GetawsAccountIntegration Get AWS Account (Legacy) integration.
 
 Get a AWS Account (Legacy) integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetawsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetawsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetawsAccountIntegration(ctx context.Context, id string) ApiGetawsAccountIntegrationRequest {
 	return ApiGetawsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetawsAccountIntegrationExecute(r ApiGetawsAccountIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetawsAccountIntegration")
@@ -5871,8 +5912,8 @@ func (a *IntegrationsAPIService) GetawsAccountIntegrationExecute(r ApiGetawsAcco
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -5882,8 +5923,8 @@ func (a *IntegrationsAPIService) GetawsAccountIntegrationExecute(r ApiGetawsAcco
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -5901,9 +5942,9 @@ func (a *IntegrationsAPIService) GetawsAccountIntegrationExecute(r ApiGetawsAcco
 }
 
 type ApiGetawsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetawsIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -5915,26 +5956,27 @@ GetawsIntegration Get AWS integration.
 
 Get a AWS integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetawsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetawsIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetawsIntegration(ctx context.Context, id string) ApiGetawsIntegrationRequest {
 	return ApiGetawsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetawsIntegrationExecute(r ApiGetawsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetawsIntegration")
@@ -6009,8 +6051,8 @@ func (a *IntegrationsAPIService) GetawsIntegrationExecute(r ApiGetawsIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6020,8 +6062,8 @@ func (a *IntegrationsAPIService) GetawsIntegrationExecute(r ApiGetawsIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6039,9 +6081,9 @@ func (a *IntegrationsAPIService) GetawsIntegrationExecute(r ApiGetawsIntegration
 }
 
 type ApiGetazureBoardsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetazureBoardsIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6053,26 +6095,27 @@ GetazureBoardsIntegration Get Azure Boards integration.
 
 Get a Azure Boards integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetazureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetazureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetazureBoardsIntegration(ctx context.Context, id string) ApiGetazureBoardsIntegrationRequest {
 	return ApiGetazureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetazureBoardsIntegrationExecute(r ApiGetazureBoardsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetazureBoardsIntegration")
@@ -6147,8 +6190,8 @@ func (a *IntegrationsAPIService) GetazureBoardsIntegrationExecute(r ApiGetazureB
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6158,8 +6201,8 @@ func (a *IntegrationsAPIService) GetazureBoardsIntegrationExecute(r ApiGetazureB
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6177,9 +6220,9 @@ func (a *IntegrationsAPIService) GetazureBoardsIntegrationExecute(r ApiGetazureB
 }
 
 type ApiGetazureIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetazureIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6191,26 +6234,27 @@ GetazureIntegration Get Azure integration.
 
 Get a Azure integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetazureIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetazureIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetazureIntegration(ctx context.Context, id string) ApiGetazureIntegrationRequest {
 	return ApiGetazureIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetazureIntegrationExecute(r ApiGetazureIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetazureIntegration")
@@ -6285,8 +6329,8 @@ func (a *IntegrationsAPIService) GetazureIntegrationExecute(r ApiGetazureIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6296,8 +6340,8 @@ func (a *IntegrationsAPIService) GetazureIntegrationExecute(r ApiGetazureIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6315,9 +6359,9 @@ func (a *IntegrationsAPIService) GetazureIntegrationExecute(r ApiGetazureIntegra
 }
 
 type ApiGetazureKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetazureKeyVaultIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6329,26 +6373,27 @@ GetazureKeyVaultIntegration Get Azure Key Vault integration.
 
 Get a Azure Key Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetazureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetazureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetazureKeyVaultIntegration(ctx context.Context, id string) ApiGetazureKeyVaultIntegrationRequest {
 	return ApiGetazureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetazureKeyVaultIntegrationExecute(r ApiGetazureKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetazureKeyVaultIntegration")
@@ -6423,8 +6468,8 @@ func (a *IntegrationsAPIService) GetazureKeyVaultIntegrationExecute(r ApiGetazur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6434,8 +6479,8 @@ func (a *IntegrationsAPIService) GetazureKeyVaultIntegrationExecute(r ApiGetazur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6453,9 +6498,9 @@ func (a *IntegrationsAPIService) GetazureKeyVaultIntegrationExecute(r ApiGetazur
 }
 
 type ApiGetbitbucketIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetbitbucketIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6467,26 +6512,27 @@ GetbitbucketIntegration Get Bitbucket integration.
 
 Get a Bitbucket integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetbitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetbitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetbitbucketIntegration(ctx context.Context, id string) ApiGetbitbucketIntegrationRequest {
 	return ApiGetbitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetbitbucketIntegrationExecute(r ApiGetbitbucketIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetbitbucketIntegration")
@@ -6561,8 +6607,8 @@ func (a *IntegrationsAPIService) GetbitbucketIntegrationExecute(r ApiGetbitbucke
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6572,8 +6618,8 @@ func (a *IntegrationsAPIService) GetbitbucketIntegrationExecute(r ApiGetbitbucke
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6591,9 +6637,9 @@ func (a *IntegrationsAPIService) GetbitbucketIntegrationExecute(r ApiGetbitbucke
 }
 
 type ApiGetcloudflareIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetcloudflareIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6605,26 +6651,27 @@ GetcloudflareIntegration Get Cloudflare integration.
 
 Get a Cloudflare integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetcloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetcloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetcloudflareIntegration(ctx context.Context, id string) ApiGetcloudflareIntegrationRequest {
 	return ApiGetcloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetcloudflareIntegrationExecute(r ApiGetcloudflareIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetcloudflareIntegration")
@@ -6699,8 +6746,8 @@ func (a *IntegrationsAPIService) GetcloudflareIntegrationExecute(r ApiGetcloudfl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6710,8 +6757,8 @@ func (a *IntegrationsAPIService) GetcloudflareIntegrationExecute(r ApiGetcloudfl
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6729,9 +6776,9 @@ func (a *IntegrationsAPIService) GetcloudflareIntegrationExecute(r ApiGetcloudfl
 }
 
 type ApiGetcustomIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetcustomIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6743,26 +6790,27 @@ GetcustomIntegration Get Custom Integration integration.
 
 Get a Custom Integration integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetcustomIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetcustomIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetcustomIntegration(ctx context.Context, id string) ApiGetcustomIntegrationRequest {
 	return ApiGetcustomIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetcustomIntegrationExecute(r ApiGetcustomIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetcustomIntegration")
@@ -6837,8 +6885,8 @@ func (a *IntegrationsAPIService) GetcustomIntegrationExecute(r ApiGetcustomInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6848,8 +6896,8 @@ func (a *IntegrationsAPIService) GetcustomIntegrationExecute(r ApiGetcustomInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -6867,9 +6915,9 @@ func (a *IntegrationsAPIService) GetcustomIntegrationExecute(r ApiGetcustomInteg
 }
 
 type ApiGetgcpIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetgcpIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -6881,26 +6929,27 @@ GetgcpIntegration Get GCP integration.
 
 Get a GCP integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetgcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetgcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetgcpIntegration(ctx context.Context, id string) ApiGetgcpIntegrationRequest {
 	return ApiGetgcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetgcpIntegrationExecute(r ApiGetgcpIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetgcpIntegration")
@@ -6975,8 +7024,8 @@ func (a *IntegrationsAPIService) GetgcpIntegrationExecute(r ApiGetgcpIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -6986,8 +7035,8 @@ func (a *IntegrationsAPIService) GetgcpIntegrationExecute(r ApiGetgcpIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7005,9 +7054,9 @@ func (a *IntegrationsAPIService) GetgcpIntegrationExecute(r ApiGetgcpIntegration
 }
 
 type ApiGetgithubIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetgithubIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7019,26 +7068,27 @@ GetgithubIntegration Get GitHub integration.
 
 Get a GitHub integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetgithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetgithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetgithubIntegration(ctx context.Context, id string) ApiGetgithubIntegrationRequest {
 	return ApiGetgithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetgithubIntegrationExecute(r ApiGetgithubIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetgithubIntegration")
@@ -7113,8 +7163,8 @@ func (a *IntegrationsAPIService) GetgithubIntegrationExecute(r ApiGetgithubInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7124,8 +7174,8 @@ func (a *IntegrationsAPIService) GetgithubIntegrationExecute(r ApiGetgithubInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7143,9 +7193,9 @@ func (a *IntegrationsAPIService) GetgithubIntegrationExecute(r ApiGetgithubInteg
 }
 
 type ApiGetgitlabIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetgitlabIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7157,26 +7207,27 @@ GetgitlabIntegration Get GitLab integration.
 
 Get a GitLab integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetgitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetgitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetgitlabIntegration(ctx context.Context, id string) ApiGetgitlabIntegrationRequest {
 	return ApiGetgitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetgitlabIntegrationExecute(r ApiGetgitlabIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetgitlabIntegration")
@@ -7251,8 +7302,8 @@ func (a *IntegrationsAPIService) GetgitlabIntegrationExecute(r ApiGetgitlabInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7262,8 +7313,8 @@ func (a *IntegrationsAPIService) GetgitlabIntegrationExecute(r ApiGetgitlabInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7281,9 +7332,9 @@ func (a *IntegrationsAPIService) GetgitlabIntegrationExecute(r ApiGetgitlabInteg
 }
 
 type ApiGethashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGethashicorpKeyVaultIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7295,26 +7346,27 @@ GethashicorpKeyVaultIntegration Get HashiCorp Vault integration.
 
 Get a HashiCorp Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGethashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGethashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) GethashicorpKeyVaultIntegration(ctx context.Context, id string) ApiGethashicorpKeyVaultIntegrationRequest {
 	return ApiGethashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GethashicorpKeyVaultIntegrationExecute(r ApiGethashicorpKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GethashicorpKeyVaultIntegration")
@@ -7389,8 +7441,8 @@ func (a *IntegrationsAPIService) GethashicorpKeyVaultIntegrationExecute(r ApiGet
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7400,8 +7452,8 @@ func (a *IntegrationsAPIService) GethashicorpKeyVaultIntegrationExecute(r ApiGet
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7419,9 +7471,9 @@ func (a *IntegrationsAPIService) GethashicorpKeyVaultIntegrationExecute(r ApiGet
 }
 
 type ApiGetjiraIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetjiraIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7433,26 +7485,27 @@ GetjiraIntegration Get Jira integration.
 
 Get a Jira integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetjiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetjiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetjiraIntegration(ctx context.Context, id string) ApiGetjiraIntegrationRequest {
 	return ApiGetjiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetjiraIntegrationExecute(r ApiGetjiraIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetjiraIntegration")
@@ -7527,8 +7580,8 @@ func (a *IntegrationsAPIService) GetjiraIntegrationExecute(r ApiGetjiraIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7538,8 +7591,8 @@ func (a *IntegrationsAPIService) GetjiraIntegrationExecute(r ApiGetjiraIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7557,9 +7610,9 @@ func (a *IntegrationsAPIService) GetjiraIntegrationExecute(r ApiGetjiraIntegrati
 }
 
 type ApiGetkeeperIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetkeeperIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7571,26 +7624,27 @@ GetkeeperIntegration Get Keeper integration.
 
 Get a Keeper integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetkeeperIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetkeeperIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetkeeperIntegration(ctx context.Context, id string) ApiGetkeeperIntegrationRequest {
 	return ApiGetkeeperIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetkeeperIntegrationExecute(r ApiGetkeeperIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetkeeperIntegration")
@@ -7665,8 +7719,8 @@ func (a *IntegrationsAPIService) GetkeeperIntegrationExecute(r ApiGetkeeperInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7676,8 +7730,8 @@ func (a *IntegrationsAPIService) GetkeeperIntegrationExecute(r ApiGetkeeperInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7695,9 +7749,9 @@ func (a *IntegrationsAPIService) GetkeeperIntegrationExecute(r ApiGetkeeperInteg
 }
 
 type ApiGetkubernetesIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetkubernetesIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7709,26 +7763,27 @@ GetkubernetesIntegration Get Kubernetes integration.
 
 Get a Kubernetes integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetkubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetkubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetkubernetesIntegration(ctx context.Context, id string) ApiGetkubernetesIntegrationRequest {
 	return ApiGetkubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetkubernetesIntegrationExecute(r ApiGetkubernetesIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetkubernetesIntegration")
@@ -7803,8 +7858,8 @@ func (a *IntegrationsAPIService) GetkubernetesIntegrationExecute(r ApiGetkuberne
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7814,8 +7869,8 @@ func (a *IntegrationsAPIService) GetkubernetesIntegrationExecute(r ApiGetkuberne
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7833,9 +7888,9 @@ func (a *IntegrationsAPIService) GetkubernetesIntegrationExecute(r ApiGetkuberne
 }
 
 type ApiGetlinearIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetlinearIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7847,26 +7902,27 @@ GetlinearIntegration Get Linear integration.
 
 Get a Linear integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetlinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetlinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetlinearIntegration(ctx context.Context, id string) ApiGetlinearIntegrationRequest {
 	return ApiGetlinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetlinearIntegrationExecute(r ApiGetlinearIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetlinearIntegration")
@@ -7941,8 +7997,8 @@ func (a *IntegrationsAPIService) GetlinearIntegrationExecute(r ApiGetlinearInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -7952,8 +8008,8 @@ func (a *IntegrationsAPIService) GetlinearIntegrationExecute(r ApiGetlinearInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -7971,9 +8027,9 @@ func (a *IntegrationsAPIService) GetlinearIntegrationExecute(r ApiGetlinearInteg
 }
 
 type ApiGetpostmanIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetpostmanIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -7985,26 +8041,27 @@ GetpostmanIntegration Get Postman integration.
 
 Get a Postman integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetpostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetpostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetpostmanIntegration(ctx context.Context, id string) ApiGetpostmanIntegrationRequest {
 	return ApiGetpostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetpostmanIntegrationExecute(r ApiGetpostmanIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetpostmanIntegration")
@@ -8079,8 +8136,8 @@ func (a *IntegrationsAPIService) GetpostmanIntegrationExecute(r ApiGetpostmanInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8090,8 +8147,8 @@ func (a *IntegrationsAPIService) GetpostmanIntegrationExecute(r ApiGetpostmanInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8109,9 +8166,9 @@ func (a *IntegrationsAPIService) GetpostmanIntegrationExecute(r ApiGetpostmanInt
 }
 
 type ApiGetservicenowIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetservicenowIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -8123,26 +8180,27 @@ GetservicenowIntegration Get ServiceNow integration.
 
 Get a ServiceNow integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetservicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetservicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetservicenowIntegration(ctx context.Context, id string) ApiGetservicenowIntegrationRequest {
 	return ApiGetservicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetservicenowIntegrationExecute(r ApiGetservicenowIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetservicenowIntegration")
@@ -8217,8 +8275,8 @@ func (a *IntegrationsAPIService) GetservicenowIntegrationExecute(r ApiGetservice
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8228,8 +8286,8 @@ func (a *IntegrationsAPIService) GetservicenowIntegrationExecute(r ApiGetservice
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8247,9 +8305,9 @@ func (a *IntegrationsAPIService) GetservicenowIntegrationExecute(r ApiGetservice
 }
 
 type ApiGetwizIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiGetwizIntegrationRequest) Execute() (*CreateakamaiIntegration200Response, *http.Response, error) {
@@ -8261,26 +8319,27 @@ GetwizIntegration Get Wiz integration.
 
 Get a Wiz integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiGetwizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiGetwizIntegrationRequest
 */
 func (a *IntegrationsAPIService) GetwizIntegration(ctx context.Context, id string) ApiGetwizIntegrationRequest {
 	return ApiGetwizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) GetwizIntegrationExecute(r ApiGetwizIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.GetwizIntegration")
@@ -8355,8 +8414,8 @@ func (a *IntegrationsAPIService) GetwizIntegrationExecute(r ApiGetwizIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8366,8 +8425,8 @@ func (a *IntegrationsAPIService) GetwizIntegrationExecute(r ApiGetwizIntegration
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8385,12 +8444,12 @@ func (a *IntegrationsAPIService) GetwizIntegrationExecute(r ApiGetwizIntegration
 }
 
 type ApiListAkamaiIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -8427,26 +8486,27 @@ ListAkamaiIntegrationRuns List Akamai integration runs.
 
 List the discovery runs executed by a Akamai integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAkamaiIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAkamaiIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAkamaiIntegrationRuns(ctx context.Context, id string) ApiListAkamaiIntegrationRunsRequest {
 	return ApiListAkamaiIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAkamaiIntegrationRunsExecute(r ApiListAkamaiIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAkamaiIntegrationRuns")
@@ -8533,8 +8593,8 @@ func (a *IntegrationsAPIService) ListAkamaiIntegrationRunsExecute(r ApiListAkama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8544,8 +8604,8 @@ func (a *IntegrationsAPIService) ListAkamaiIntegrationRunsExecute(r ApiListAkama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8563,12 +8623,12 @@ func (a *IntegrationsAPIService) ListAkamaiIntegrationRunsExecute(r ApiListAkama
 }
 
 type ApiListAwsAccountIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -8605,26 +8665,27 @@ ListAwsAccountIntegrationRuns List AWS Account (Legacy) integration runs.
 
 List the discovery runs executed by a AWS Account (Legacy) integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAwsAccountIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAwsAccountIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAwsAccountIntegrationRuns(ctx context.Context, id string) ApiListAwsAccountIntegrationRunsRequest {
 	return ApiListAwsAccountIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAwsAccountIntegrationRunsExecute(r ApiListAwsAccountIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAwsAccountIntegrationRuns")
@@ -8711,8 +8772,8 @@ func (a *IntegrationsAPIService) ListAwsAccountIntegrationRunsExecute(r ApiListA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8722,8 +8783,8 @@ func (a *IntegrationsAPIService) ListAwsAccountIntegrationRunsExecute(r ApiListA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8741,12 +8802,12 @@ func (a *IntegrationsAPIService) ListAwsAccountIntegrationRunsExecute(r ApiListA
 }
 
 type ApiListAwsIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -8783,26 +8844,27 @@ ListAwsIntegrationRuns List AWS integration runs.
 
 List the discovery runs executed by a AWS integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAwsIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAwsIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAwsIntegrationRuns(ctx context.Context, id string) ApiListAwsIntegrationRunsRequest {
 	return ApiListAwsIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAwsIntegrationRunsExecute(r ApiListAwsIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAwsIntegrationRuns")
@@ -8889,8 +8951,8 @@ func (a *IntegrationsAPIService) ListAwsIntegrationRunsExecute(r ApiListAwsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -8900,8 +8962,8 @@ func (a *IntegrationsAPIService) ListAwsIntegrationRunsExecute(r ApiListAwsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -8919,10 +8981,10 @@ func (a *IntegrationsAPIService) ListAwsIntegrationRunsExecute(r ApiListAwsInteg
 }
 
 type ApiListAzureBoardsAreasRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	project *string
+	ctx          context.Context
+	ApiService   *IntegrationsAPIService
+	id           string
+	project      *string
 	workItemType *string
 }
 
@@ -8949,26 +9011,27 @@ List the area paths an Azure Boards project accepts for one work item type. Area
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAzureBoardsAreasRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAzureBoardsAreasRequest
 */
 func (a *IntegrationsAPIService) ListAzureBoardsAreas(ctx context.Context, id string) ApiListAzureBoardsAreasRequest {
 	return ApiListAzureBoardsAreasRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoardsAreasRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAzureBoardsAreas")
@@ -9051,8 +9114,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoard
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -9062,8 +9125,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoard
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9073,8 +9136,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoard
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -9084,8 +9147,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoard
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9103,12 +9166,12 @@ func (a *IntegrationsAPIService) ListAzureBoardsAreasExecute(r ApiListAzureBoard
 }
 
 type ApiListAzureBoardsIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -9145,26 +9208,27 @@ ListAzureBoardsIntegrationRuns List Azure Boards integration runs.
 
 List the discovery runs executed by a Azure Boards integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAzureBoardsIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAzureBoardsIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAzureBoardsIntegrationRuns(ctx context.Context, id string) ApiListAzureBoardsIntegrationRunsRequest {
 	return ApiListAzureBoardsIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAzureBoardsIntegrationRunsExecute(r ApiListAzureBoardsIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAzureBoardsIntegrationRuns")
@@ -9251,8 +9315,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsIntegrationRunsExecute(r ApiList
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9262,8 +9326,8 @@ func (a *IntegrationsAPIService) ListAzureBoardsIntegrationRunsExecute(r ApiList
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9281,12 +9345,12 @@ func (a *IntegrationsAPIService) ListAzureBoardsIntegrationRunsExecute(r ApiList
 }
 
 type ApiListAzureIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -9323,26 +9387,27 @@ ListAzureIntegrationRuns List Azure integration runs.
 
 List the discovery runs executed by a Azure integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAzureIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAzureIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAzureIntegrationRuns(ctx context.Context, id string) ApiListAzureIntegrationRunsRequest {
 	return ApiListAzureIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAzureIntegrationRunsExecute(r ApiListAzureIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAzureIntegrationRuns")
@@ -9429,8 +9494,8 @@ func (a *IntegrationsAPIService) ListAzureIntegrationRunsExecute(r ApiListAzureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9440,8 +9505,8 @@ func (a *IntegrationsAPIService) ListAzureIntegrationRunsExecute(r ApiListAzureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9459,12 +9524,12 @@ func (a *IntegrationsAPIService) ListAzureIntegrationRunsExecute(r ApiListAzureI
 }
 
 type ApiListAzureKeyVaultIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -9501,26 +9566,27 @@ ListAzureKeyVaultIntegrationRuns List Azure Key Vault integration runs.
 
 List the discovery runs executed by a Azure Key Vault integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListAzureKeyVaultIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListAzureKeyVaultIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListAzureKeyVaultIntegrationRuns(ctx context.Context, id string) ApiListAzureKeyVaultIntegrationRunsRequest {
 	return ApiListAzureKeyVaultIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListAzureKeyVaultIntegrationRunsExecute(r ApiListAzureKeyVaultIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListAzureKeyVaultIntegrationRuns")
@@ -9607,8 +9673,8 @@ func (a *IntegrationsAPIService) ListAzureKeyVaultIntegrationRunsExecute(r ApiLi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9618,8 +9684,8 @@ func (a *IntegrationsAPIService) ListAzureKeyVaultIntegrationRunsExecute(r ApiLi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9637,12 +9703,12 @@ func (a *IntegrationsAPIService) ListAzureKeyVaultIntegrationRunsExecute(r ApiLi
 }
 
 type ApiListBitbucketIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -9679,26 +9745,27 @@ ListBitbucketIntegrationRuns List Bitbucket integration runs.
 
 List the discovery runs executed by a Bitbucket integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListBitbucketIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListBitbucketIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListBitbucketIntegrationRuns(ctx context.Context, id string) ApiListBitbucketIntegrationRunsRequest {
 	return ApiListBitbucketIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListBitbucketIntegrationRunsExecute(r ApiListBitbucketIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListBitbucketIntegrationRuns")
@@ -9785,8 +9852,8 @@ func (a *IntegrationsAPIService) ListBitbucketIntegrationRunsExecute(r ApiListBi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9796,8 +9863,8 @@ func (a *IntegrationsAPIService) ListBitbucketIntegrationRunsExecute(r ApiListBi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9815,12 +9882,12 @@ func (a *IntegrationsAPIService) ListBitbucketIntegrationRunsExecute(r ApiListBi
 }
 
 type ApiListCloudflareIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -9857,26 +9924,27 @@ ListCloudflareIntegrationRuns List Cloudflare integration runs.
 
 List the discovery runs executed by a Cloudflare integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListCloudflareIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListCloudflareIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListCloudflareIntegrationRuns(ctx context.Context, id string) ApiListCloudflareIntegrationRunsRequest {
 	return ApiListCloudflareIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListCloudflareIntegrationRunsExecute(r ApiListCloudflareIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListCloudflareIntegrationRuns")
@@ -9963,8 +10031,8 @@ func (a *IntegrationsAPIService) ListCloudflareIntegrationRunsExecute(r ApiListC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -9974,8 +10042,8 @@ func (a *IntegrationsAPIService) ListCloudflareIntegrationRunsExecute(r ApiListC
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -9993,12 +10061,12 @@ func (a *IntegrationsAPIService) ListCloudflareIntegrationRunsExecute(r ApiListC
 }
 
 type ApiListCustomIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -10035,26 +10103,27 @@ ListCustomIntegrationRuns List Custom Integration integration runs.
 
 List the discovery runs executed by a Custom Integration integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListCustomIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListCustomIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListCustomIntegrationRuns(ctx context.Context, id string) ApiListCustomIntegrationRunsRequest {
 	return ApiListCustomIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListCustomIntegrationRunsExecute(r ApiListCustomIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListCustomIntegrationRuns")
@@ -10141,8 +10210,8 @@ func (a *IntegrationsAPIService) ListCustomIntegrationRunsExecute(r ApiListCusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -10152,8 +10221,8 @@ func (a *IntegrationsAPIService) ListCustomIntegrationRunsExecute(r ApiListCusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -10171,12 +10240,12 @@ func (a *IntegrationsAPIService) ListCustomIntegrationRunsExecute(r ApiListCusto
 }
 
 type ApiListGcpIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -10213,26 +10282,27 @@ ListGcpIntegrationRuns List GCP integration runs.
 
 List the discovery runs executed by a GCP integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListGcpIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListGcpIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListGcpIntegrationRuns(ctx context.Context, id string) ApiListGcpIntegrationRunsRequest {
 	return ApiListGcpIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListGcpIntegrationRunsExecute(r ApiListGcpIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListGcpIntegrationRuns")
@@ -10319,8 +10389,8 @@ func (a *IntegrationsAPIService) ListGcpIntegrationRunsExecute(r ApiListGcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -10330,8 +10400,8 @@ func (a *IntegrationsAPIService) ListGcpIntegrationRunsExecute(r ApiListGcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -10349,13 +10419,13 @@ func (a *IntegrationsAPIService) ListGcpIntegrationRunsExecute(r ApiListGcpInteg
 }
 
 type ApiListGithubIntegrationRepositoriesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	search *string
-	fullNames *[]string
+	id         string
+	cursor     *string
+	size       *int
+	search     *string
+	fullNames  *[]string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -10391,26 +10461,27 @@ ListGithubIntegrationRepositories List GitHub integration repositories.
 
 List repositories the Escape GitHub App reaches for a specific installation.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListGithubIntegrationRepositoriesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListGithubIntegrationRepositoriesRequest
 */
 func (a *IntegrationsAPIService) ListGithubIntegrationRepositories(ctx context.Context, id string) ApiListGithubIntegrationRepositoriesRequest {
 	return ApiListGithubIntegrationRepositoriesRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListGithubIntegrationRepositoriesExecute(r ApiListGithubIntegrationRepositoriesRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListGithubIntegrationRepositories")
@@ -10505,8 +10576,8 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRepositoriesExecute(r ApiL
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -10516,8 +10587,8 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRepositoriesExecute(r ApiL
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -10535,12 +10606,12 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRepositoriesExecute(r ApiL
 }
 
 type ApiListGithubIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -10577,26 +10648,27 @@ ListGithubIntegrationRuns List GitHub integration runs.
 
 List the discovery runs executed by a GitHub integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListGithubIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListGithubIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListGithubIntegrationRuns(ctx context.Context, id string) ApiListGithubIntegrationRunsRequest {
 	return ApiListGithubIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListGithubIntegrationRunsExecute(r ApiListGithubIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListGithubIntegrationRuns")
@@ -10683,8 +10755,8 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRunsExecute(r ApiListGithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -10694,8 +10766,8 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRunsExecute(r ApiListGithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -10713,12 +10785,12 @@ func (a *IntegrationsAPIService) ListGithubIntegrationRunsExecute(r ApiListGithu
 }
 
 type ApiListGithubRepositoriesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	search *string
-	fullNames *[]string
+	cursor     *string
+	size       *int
+	search     *string
+	fullNames  *[]string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -10754,24 +10826,25 @@ ListGithubRepositories List GitHub repositories.
 
 List repositories the Escape GitHub App reaches, across every installation of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListGithubRepositoriesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListGithubRepositoriesRequest
 */
 func (a *IntegrationsAPIService) ListGithubRepositories(ctx context.Context) ApiListGithubRepositoriesRequest {
 	return ApiListGithubRepositoriesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListGithubRepositoriesExecute(r ApiListGithubRepositoriesRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListGithubRepositories")
@@ -10865,8 +10938,8 @@ func (a *IntegrationsAPIService) ListGithubRepositoriesExecute(r ApiListGithubRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -10884,12 +10957,12 @@ func (a *IntegrationsAPIService) ListGithubRepositoriesExecute(r ApiListGithubRe
 }
 
 type ApiListGitlabIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -10926,26 +10999,27 @@ ListGitlabIntegrationRuns List GitLab integration runs.
 
 List the discovery runs executed by a GitLab integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListGitlabIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListGitlabIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListGitlabIntegrationRuns(ctx context.Context, id string) ApiListGitlabIntegrationRunsRequest {
 	return ApiListGitlabIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListGitlabIntegrationRunsExecute(r ApiListGitlabIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListGitlabIntegrationRuns")
@@ -11032,8 +11106,8 @@ func (a *IntegrationsAPIService) ListGitlabIntegrationRunsExecute(r ApiListGitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11043,8 +11117,8 @@ func (a *IntegrationsAPIService) ListGitlabIntegrationRunsExecute(r ApiListGitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11062,12 +11136,12 @@ func (a *IntegrationsAPIService) ListGitlabIntegrationRunsExecute(r ApiListGitla
 }
 
 type ApiListHashicorpKeyVaultIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -11104,26 +11178,27 @@ ListHashicorpKeyVaultIntegrationRuns List HashiCorp Vault integration runs.
 
 List the discovery runs executed by a HashiCorp Vault integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListHashicorpKeyVaultIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListHashicorpKeyVaultIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListHashicorpKeyVaultIntegrationRuns(ctx context.Context, id string) ApiListHashicorpKeyVaultIntegrationRunsRequest {
 	return ApiListHashicorpKeyVaultIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListHashicorpKeyVaultIntegrationRunsExecute(r ApiListHashicorpKeyVaultIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListHashicorpKeyVaultIntegrationRuns")
@@ -11210,8 +11285,8 @@ func (a *IntegrationsAPIService) ListHashicorpKeyVaultIntegrationRunsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11221,8 +11296,8 @@ func (a *IntegrationsAPIService) ListHashicorpKeyVaultIntegrationRunsExecute(r A
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11240,12 +11315,12 @@ func (a *IntegrationsAPIService) ListHashicorpKeyVaultIntegrationRunsExecute(r A
 }
 
 type ApiListJiraIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -11282,26 +11357,27 @@ ListJiraIntegrationRuns List Jira integration runs.
 
 List the discovery runs executed by a Jira integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListJiraIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListJiraIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListJiraIntegrationRuns(ctx context.Context, id string) ApiListJiraIntegrationRunsRequest {
 	return ApiListJiraIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListJiraIntegrationRunsExecute(r ApiListJiraIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListJiraIntegrationRuns")
@@ -11388,8 +11464,8 @@ func (a *IntegrationsAPIService) ListJiraIntegrationRunsExecute(r ApiListJiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11399,8 +11475,8 @@ func (a *IntegrationsAPIService) ListJiraIntegrationRunsExecute(r ApiListJiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11418,10 +11494,10 @@ func (a *IntegrationsAPIService) ListJiraIntegrationRunsExecute(r ApiListJiraInt
 }
 
 type ApiListJiraIssueTypesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
-	projectId *string
+	id         string
+	projectId  *string
 }
 
 // The Jira project ID
@@ -11441,26 +11517,27 @@ List the issue types a Jira project accepts. Use an issue type ID as `issueTypeI
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListJiraIssueTypesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListJiraIssueTypesRequest
 */
 func (a *IntegrationsAPIService) ListJiraIssueTypes(ctx context.Context, id string) ApiListJiraIssueTypesRequest {
 	return ApiListJiraIssueTypesRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTypesRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListJiraIssueTypes")
@@ -11539,8 +11616,8 @@ func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTyp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -11550,8 +11627,8 @@ func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTyp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11561,8 +11638,8 @@ func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTyp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -11572,8 +11649,8 @@ func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTyp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11591,12 +11668,12 @@ func (a *IntegrationsAPIService) ListJiraIssueTypesExecute(r ApiListJiraIssueTyp
 }
 
 type ApiListJiraProjectsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	search *string
+	id         string
+	cursor     *string
+	size       *int
+	search     *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -11628,26 +11705,27 @@ List the projects the Jira integration can open tickets in. Use a project ID as 
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListJiraProjectsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListJiraProjectsRequest
 */
 func (a *IntegrationsAPIService) ListJiraProjects(ctx context.Context, id string) ApiListJiraProjectsRequest {
 	return ApiListJiraProjectsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListJiraProjects")
@@ -11731,8 +11809,8 @@ func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -11742,8 +11820,8 @@ func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11753,8 +11831,8 @@ func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -11764,8 +11842,8 @@ func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11783,10 +11861,10 @@ func (a *IntegrationsAPIService) ListJiraProjectsExecute(r ApiListJiraProjectsRe
 }
 
 type ApiListJiraStatusesRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	projectId *string
+	ctx         context.Context
+	ApiService  *IntegrationsAPIService
+	id          string
+	projectId   *string
 	issueTypeId *string
 }
 
@@ -11813,26 +11891,27 @@ List the statuses of the workflow a Jira project uses for an issue type. Use a s
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListJiraStatusesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListJiraStatusesRequest
 */
 func (a *IntegrationsAPIService) ListJiraStatuses(ctx context.Context, id string) ApiListJiraStatusesRequest {
 	return ApiListJiraStatusesRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListJiraStatuses")
@@ -11915,8 +11994,8 @@ func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -11926,8 +12005,8 @@ func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -11937,8 +12016,8 @@ func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -11948,8 +12027,8 @@ func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -11967,12 +12046,12 @@ func (a *IntegrationsAPIService) ListJiraStatusesExecute(r ApiListJiraStatusesRe
 }
 
 type ApiListKubernetesIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -12009,26 +12088,27 @@ ListKubernetesIntegrationRuns List Kubernetes integration runs.
 
 List the discovery runs executed by a Kubernetes integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListKubernetesIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListKubernetesIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListKubernetesIntegrationRuns(ctx context.Context, id string) ApiListKubernetesIntegrationRunsRequest {
 	return ApiListKubernetesIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListKubernetesIntegrationRunsExecute(r ApiListKubernetesIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListKubernetesIntegrationRuns")
@@ -12115,8 +12195,8 @@ func (a *IntegrationsAPIService) ListKubernetesIntegrationRunsExecute(r ApiListK
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12126,8 +12206,8 @@ func (a *IntegrationsAPIService) ListKubernetesIntegrationRunsExecute(r ApiListK
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -12145,12 +12225,12 @@ func (a *IntegrationsAPIService) ListKubernetesIntegrationRunsExecute(r ApiListK
 }
 
 type ApiListLinearIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -12187,26 +12267,27 @@ ListLinearIntegrationRuns List Linear integration runs.
 
 List the discovery runs executed by a Linear integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListLinearIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListLinearIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListLinearIntegrationRuns(ctx context.Context, id string) ApiListLinearIntegrationRunsRequest {
 	return ApiListLinearIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListLinearIntegrationRunsExecute(r ApiListLinearIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListLinearIntegrationRuns")
@@ -12293,8 +12374,8 @@ func (a *IntegrationsAPIService) ListLinearIntegrationRunsExecute(r ApiListLinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12304,8 +12385,8 @@ func (a *IntegrationsAPIService) ListLinearIntegrationRunsExecute(r ApiListLinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -12323,12 +12404,12 @@ func (a *IntegrationsAPIService) ListLinearIntegrationRunsExecute(r ApiListLinea
 }
 
 type ApiListPostmanIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -12365,26 +12446,27 @@ ListPostmanIntegrationRuns List Postman integration runs.
 
 List the discovery runs executed by a Postman integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListPostmanIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListPostmanIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListPostmanIntegrationRuns(ctx context.Context, id string) ApiListPostmanIntegrationRunsRequest {
 	return ApiListPostmanIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListPostmanIntegrationRunsExecute(r ApiListPostmanIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListPostmanIntegrationRuns")
@@ -12471,8 +12553,8 @@ func (a *IntegrationsAPIService) ListPostmanIntegrationRunsExecute(r ApiListPost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12482,8 +12564,8 @@ func (a *IntegrationsAPIService) ListPostmanIntegrationRunsExecute(r ApiListPost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -12501,10 +12583,10 @@ func (a *IntegrationsAPIService) ListPostmanIntegrationRunsExecute(r ApiListPost
 }
 
 type ApiListServiceNowChoicesRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	field *string
+	ctx            context.Context
+	ApiService     *IntegrationsAPIService
+	id             string
+	field          *string
 	dependentValue *string
 }
 
@@ -12531,26 +12613,27 @@ List the active choices of an incident field: `category`, `subcategory` (pass th
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListServiceNowChoicesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListServiceNowChoicesRequest
 */
 func (a *IntegrationsAPIService) ListServiceNowChoices(ctx context.Context, id string) ApiListServiceNowChoicesRequest {
 	return ApiListServiceNowChoicesRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNowChoicesRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListServiceNowChoices")
@@ -12635,8 +12718,8 @@ func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -12646,8 +12729,8 @@ func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12657,8 +12740,8 @@ func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -12668,8 +12751,8 @@ func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNo
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -12687,9 +12770,9 @@ func (a *IntegrationsAPIService) ListServiceNowChoicesExecute(r ApiListServiceNo
 }
 
 type ApiListServiceNowFieldsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiListServiceNowFieldsRequest) Execute() (*ListIntegrations200Response, *http.Response, error) {
@@ -12703,26 +12786,27 @@ List the incident fields of the instance, including custom `u_*` fields. Use a f
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListServiceNowFieldsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListServiceNowFieldsRequest
 */
 func (a *IntegrationsAPIService) ListServiceNowFields(ctx context.Context, id string) ApiListServiceNowFieldsRequest {
 	return ApiListServiceNowFieldsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNowFieldsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListServiceNowFields")
@@ -12797,8 +12881,8 @@ func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -12808,8 +12892,8 @@ func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12819,8 +12903,8 @@ func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -12830,8 +12914,8 @@ func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -12849,10 +12933,10 @@ func (a *IntegrationsAPIService) ListServiceNowFieldsExecute(r ApiListServiceNow
 }
 
 type ApiListServiceNowGroupsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
-	search *string
+	id         string
+	search     *string
 }
 
 // Keep the groups whose name contains this text
@@ -12872,26 +12956,27 @@ List up to 50 active assignment groups, sorted by name, whose name contains `sea
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListServiceNowGroupsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListServiceNowGroupsRequest
 */
 func (a *IntegrationsAPIService) ListServiceNowGroups(ctx context.Context, id string) ApiListServiceNowGroupsRequest {
 	return ApiListServiceNowGroupsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNowGroupsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListServiceNowGroups")
@@ -12969,8 +13054,8 @@ func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -12980,8 +13065,8 @@ func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -12991,8 +13076,8 @@ func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -13002,8 +13087,8 @@ func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNow
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13021,10 +13106,10 @@ func (a *IntegrationsAPIService) ListServiceNowGroupsExecute(r ApiListServiceNow
 }
 
 type ApiListServiceNowUsersRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
-	search *string
+	id         string
+	search     *string
 }
 
 // Keep the users whose name or user ID contains this text
@@ -13044,26 +13129,27 @@ List up to 50 active users, sorted by name, whose name or user ID contains `sear
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListServiceNowUsersRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListServiceNowUsersRequest
 */
 func (a *IntegrationsAPIService) ListServiceNowUsers(ctx context.Context, id string) ApiListServiceNowUsersRequest {
 	return ApiListServiceNowUsersRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowUsersRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListServiceNowUsers")
@@ -13141,8 +13227,8 @@ func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowU
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -13152,8 +13238,8 @@ func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowU
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -13163,8 +13249,8 @@ func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowU
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -13174,8 +13260,8 @@ func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowU
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13193,12 +13279,12 @@ func (a *IntegrationsAPIService) ListServiceNowUsersExecute(r ApiListServiceNowU
 }
 
 type ApiListServicenowIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -13235,26 +13321,27 @@ ListServicenowIntegrationRuns List ServiceNow integration runs.
 
 List the discovery runs executed by a ServiceNow integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListServicenowIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListServicenowIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListServicenowIntegrationRuns(ctx context.Context, id string) ApiListServicenowIntegrationRunsRequest {
 	return ApiListServicenowIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListServicenowIntegrationRunsExecute(r ApiListServicenowIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListServicenowIntegrationRuns")
@@ -13341,8 +13428,8 @@ func (a *IntegrationsAPIService) ListServicenowIntegrationRunsExecute(r ApiListS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -13352,8 +13439,8 @@ func (a *IntegrationsAPIService) ListServicenowIntegrationRunsExecute(r ApiListS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13371,12 +13458,12 @@ func (a *IntegrationsAPIService) ListServicenowIntegrationRunsExecute(r ApiListS
 }
 
 type ApiListWizIntegrationRunsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	id            string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -13413,26 +13500,27 @@ ListWizIntegrationRuns List Wiz integration runs.
 
 List the discovery runs executed by a Wiz integration, most recent first.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiListWizIntegrationRunsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiListWizIntegrationRunsRequest
 */
 func (a *IntegrationsAPIService) ListWizIntegrationRuns(ctx context.Context, id string) ApiListWizIntegrationRunsRequest {
 	return ApiListWizIntegrationRunsRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListWizIntegrationRunsExecute(r ApiListWizIntegrationRunsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListWizIntegrationRuns")
@@ -13519,8 +13607,8 @@ func (a *IntegrationsAPIService) ListWizIntegrationRunsExecute(r ApiListWizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -13530,8 +13618,8 @@ func (a *IntegrationsAPIService) ListWizIntegrationRunsExecute(r ApiListWizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13549,16 +13637,16 @@ func (a *IntegrationsAPIService) ListWizIntegrationRunsExecute(r ApiListWizInteg
 }
 
 type ApiListakamaiIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -13618,24 +13706,25 @@ ListakamaiIntegrations List Akamai integrations.
 
 List and search Akamai integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListakamaiIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListakamaiIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListakamaiIntegrations(ctx context.Context) ApiListakamaiIntegrationsRequest {
 	return ApiListakamaiIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListakamaiIntegrationsExecute(r ApiListakamaiIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListakamaiIntegrations")
@@ -13749,8 +13838,8 @@ func (a *IntegrationsAPIService) ListakamaiIntegrationsExecute(r ApiListakamaiIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13768,16 +13857,16 @@ func (a *IntegrationsAPIService) ListakamaiIntegrationsExecute(r ApiListakamaiIn
 }
 
 type ApiListawsAccountIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -13837,24 +13926,25 @@ ListawsAccountIntegrations List AWS Account (Legacy) integrations.
 
 List and search AWS Account (Legacy) integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListawsAccountIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListawsAccountIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListawsAccountIntegrations(ctx context.Context) ApiListawsAccountIntegrationsRequest {
 	return ApiListawsAccountIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListawsAccountIntegrationsExecute(r ApiListawsAccountIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListawsAccountIntegrations")
@@ -13968,8 +14058,8 @@ func (a *IntegrationsAPIService) ListawsAccountIntegrationsExecute(r ApiListawsA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -13987,16 +14077,16 @@ func (a *IntegrationsAPIService) ListawsAccountIntegrationsExecute(r ApiListawsA
 }
 
 type ApiListawsIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -14056,24 +14146,25 @@ ListawsIntegrations List AWS integrations.
 
 List and search AWS integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListawsIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListawsIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListawsIntegrations(ctx context.Context) ApiListawsIntegrationsRequest {
 	return ApiListawsIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListawsIntegrationsExecute(r ApiListawsIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListawsIntegrations")
@@ -14187,8 +14278,8 @@ func (a *IntegrationsAPIService) ListawsIntegrationsExecute(r ApiListawsIntegrat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -14206,16 +14297,16 @@ func (a *IntegrationsAPIService) ListawsIntegrationsExecute(r ApiListawsIntegrat
 }
 
 type ApiListazureBoardsIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -14275,24 +14366,25 @@ ListazureBoardsIntegrations List Azure Boards integrations.
 
 List and search Azure Boards integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListazureBoardsIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListazureBoardsIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListazureBoardsIntegrations(ctx context.Context) ApiListazureBoardsIntegrationsRequest {
 	return ApiListazureBoardsIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListazureBoardsIntegrationsExecute(r ApiListazureBoardsIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListazureBoardsIntegrations")
@@ -14406,8 +14498,8 @@ func (a *IntegrationsAPIService) ListazureBoardsIntegrationsExecute(r ApiListazu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -14425,16 +14517,16 @@ func (a *IntegrationsAPIService) ListazureBoardsIntegrationsExecute(r ApiListazu
 }
 
 type ApiListazureIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -14494,24 +14586,25 @@ ListazureIntegrations List Azure integrations.
 
 List and search Azure integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListazureIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListazureIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListazureIntegrations(ctx context.Context) ApiListazureIntegrationsRequest {
 	return ApiListazureIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListazureIntegrationsExecute(r ApiListazureIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListazureIntegrations")
@@ -14625,8 +14718,8 @@ func (a *IntegrationsAPIService) ListazureIntegrationsExecute(r ApiListazureInte
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -14644,16 +14737,16 @@ func (a *IntegrationsAPIService) ListazureIntegrationsExecute(r ApiListazureInte
 }
 
 type ApiListazureKeyVaultIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -14713,24 +14806,25 @@ ListazureKeyVaultIntegrations List Azure Key Vault integrations.
 
 List and search Azure Key Vault integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListazureKeyVaultIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListazureKeyVaultIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListazureKeyVaultIntegrations(ctx context.Context) ApiListazureKeyVaultIntegrationsRequest {
 	return ApiListazureKeyVaultIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListazureKeyVaultIntegrationsExecute(r ApiListazureKeyVaultIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListazureKeyVaultIntegrations")
@@ -14844,8 +14938,8 @@ func (a *IntegrationsAPIService) ListazureKeyVaultIntegrationsExecute(r ApiLista
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -14863,16 +14957,16 @@ func (a *IntegrationsAPIService) ListazureKeyVaultIntegrationsExecute(r ApiLista
 }
 
 type ApiListbitbucketIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -14932,24 +15026,25 @@ ListbitbucketIntegrations List Bitbucket integrations.
 
 List and search Bitbucket integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListbitbucketIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListbitbucketIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListbitbucketIntegrations(ctx context.Context) ApiListbitbucketIntegrationsRequest {
 	return ApiListbitbucketIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListbitbucketIntegrationsExecute(r ApiListbitbucketIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListbitbucketIntegrations")
@@ -15063,8 +15158,8 @@ func (a *IntegrationsAPIService) ListbitbucketIntegrationsExecute(r ApiListbitbu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -15082,16 +15177,16 @@ func (a *IntegrationsAPIService) ListbitbucketIntegrationsExecute(r ApiListbitbu
 }
 
 type ApiListcloudflareIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -15151,24 +15246,25 @@ ListcloudflareIntegrations List Cloudflare integrations.
 
 List and search Cloudflare integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListcloudflareIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListcloudflareIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListcloudflareIntegrations(ctx context.Context) ApiListcloudflareIntegrationsRequest {
 	return ApiListcloudflareIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListcloudflareIntegrationsExecute(r ApiListcloudflareIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListcloudflareIntegrations")
@@ -15282,8 +15378,8 @@ func (a *IntegrationsAPIService) ListcloudflareIntegrationsExecute(r ApiListclou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -15301,16 +15397,16 @@ func (a *IntegrationsAPIService) ListcloudflareIntegrationsExecute(r ApiListclou
 }
 
 type ApiListcustomIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -15370,24 +15466,25 @@ ListcustomIntegrations List Custom Integration integrations.
 
 List and search Custom Integration integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListcustomIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListcustomIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListcustomIntegrations(ctx context.Context) ApiListcustomIntegrationsRequest {
 	return ApiListcustomIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListcustomIntegrationsExecute(r ApiListcustomIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListcustomIntegrations")
@@ -15501,8 +15598,8 @@ func (a *IntegrationsAPIService) ListcustomIntegrationsExecute(r ApiListcustomIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -15520,16 +15617,16 @@ func (a *IntegrationsAPIService) ListcustomIntegrationsExecute(r ApiListcustomIn
 }
 
 type ApiListgcpIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -15589,24 +15686,25 @@ ListgcpIntegrations List GCP integrations.
 
 List and search GCP integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListgcpIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListgcpIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListgcpIntegrations(ctx context.Context) ApiListgcpIntegrationsRequest {
 	return ApiListgcpIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListgcpIntegrationsExecute(r ApiListgcpIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListgcpIntegrations")
@@ -15720,8 +15818,8 @@ func (a *IntegrationsAPIService) ListgcpIntegrationsExecute(r ApiListgcpIntegrat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -15739,16 +15837,16 @@ func (a *IntegrationsAPIService) ListgcpIntegrationsExecute(r ApiListgcpIntegrat
 }
 
 type ApiListgithubIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -15808,24 +15906,25 @@ ListgithubIntegrations List GitHub integrations.
 
 List and search GitHub integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListgithubIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListgithubIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListgithubIntegrations(ctx context.Context) ApiListgithubIntegrationsRequest {
 	return ApiListgithubIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListgithubIntegrationsExecute(r ApiListgithubIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListgithubIntegrations")
@@ -15939,8 +16038,8 @@ func (a *IntegrationsAPIService) ListgithubIntegrationsExecute(r ApiListgithubIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -15958,16 +16057,16 @@ func (a *IntegrationsAPIService) ListgithubIntegrationsExecute(r ApiListgithubIn
 }
 
 type ApiListgitlabIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -16027,24 +16126,25 @@ ListgitlabIntegrations List GitLab integrations.
 
 List and search GitLab integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListgitlabIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListgitlabIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListgitlabIntegrations(ctx context.Context) ApiListgitlabIntegrationsRequest {
 	return ApiListgitlabIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListgitlabIntegrationsExecute(r ApiListgitlabIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListgitlabIntegrations")
@@ -16158,8 +16258,8 @@ func (a *IntegrationsAPIService) ListgitlabIntegrationsExecute(r ApiListgitlabIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -16177,16 +16277,16 @@ func (a *IntegrationsAPIService) ListgitlabIntegrationsExecute(r ApiListgitlabIn
 }
 
 type ApiListhashicorpKeyVaultIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -16246,24 +16346,25 @@ ListhashicorpKeyVaultIntegrations List HashiCorp Vault integrations.
 
 List and search HashiCorp Vault integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListhashicorpKeyVaultIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListhashicorpKeyVaultIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListhashicorpKeyVaultIntegrations(ctx context.Context) ApiListhashicorpKeyVaultIntegrationsRequest {
 	return ApiListhashicorpKeyVaultIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListhashicorpKeyVaultIntegrationsExecute(r ApiListhashicorpKeyVaultIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListhashicorpKeyVaultIntegrations")
@@ -16377,8 +16478,8 @@ func (a *IntegrationsAPIService) ListhashicorpKeyVaultIntegrationsExecute(r ApiL
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -16396,16 +16497,16 @@ func (a *IntegrationsAPIService) ListhashicorpKeyVaultIntegrationsExecute(r ApiL
 }
 
 type ApiListjiraIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -16465,24 +16566,25 @@ ListjiraIntegrations List Jira integrations.
 
 List and search Jira integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListjiraIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListjiraIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListjiraIntegrations(ctx context.Context) ApiListjiraIntegrationsRequest {
 	return ApiListjiraIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListjiraIntegrationsExecute(r ApiListjiraIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListjiraIntegrations")
@@ -16596,8 +16698,8 @@ func (a *IntegrationsAPIService) ListjiraIntegrationsExecute(r ApiListjiraIntegr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -16615,16 +16717,16 @@ func (a *IntegrationsAPIService) ListjiraIntegrationsExecute(r ApiListjiraIntegr
 }
 
 type ApiListkeeperIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -16684,24 +16786,25 @@ ListkeeperIntegrations List Keeper integrations.
 
 List and search Keeper integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListkeeperIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListkeeperIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListkeeperIntegrations(ctx context.Context) ApiListkeeperIntegrationsRequest {
 	return ApiListkeeperIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListkeeperIntegrationsExecute(r ApiListkeeperIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListkeeperIntegrations")
@@ -16815,8 +16918,8 @@ func (a *IntegrationsAPIService) ListkeeperIntegrationsExecute(r ApiListkeeperIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -16834,16 +16937,16 @@ func (a *IntegrationsAPIService) ListkeeperIntegrationsExecute(r ApiListkeeperIn
 }
 
 type ApiListkubernetesIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -16903,24 +17006,25 @@ ListkubernetesIntegrations List Kubernetes integrations.
 
 List and search Kubernetes integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListkubernetesIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListkubernetesIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListkubernetesIntegrations(ctx context.Context) ApiListkubernetesIntegrationsRequest {
 	return ApiListkubernetesIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListkubernetesIntegrationsExecute(r ApiListkubernetesIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListkubernetesIntegrations")
@@ -17034,8 +17138,8 @@ func (a *IntegrationsAPIService) ListkubernetesIntegrationsExecute(r ApiListkube
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -17053,16 +17157,16 @@ func (a *IntegrationsAPIService) ListkubernetesIntegrationsExecute(r ApiListkube
 }
 
 type ApiListlinearIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -17122,24 +17226,25 @@ ListlinearIntegrations List Linear integrations.
 
 List and search Linear integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListlinearIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListlinearIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListlinearIntegrations(ctx context.Context) ApiListlinearIntegrationsRequest {
 	return ApiListlinearIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListlinearIntegrationsExecute(r ApiListlinearIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListlinearIntegrations")
@@ -17253,8 +17358,8 @@ func (a *IntegrationsAPIService) ListlinearIntegrationsExecute(r ApiListlinearIn
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -17272,16 +17377,16 @@ func (a *IntegrationsAPIService) ListlinearIntegrationsExecute(r ApiListlinearIn
 }
 
 type ApiListpostmanIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -17341,24 +17446,25 @@ ListpostmanIntegrations List Postman integrations.
 
 List and search Postman integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListpostmanIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListpostmanIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListpostmanIntegrations(ctx context.Context) ApiListpostmanIntegrationsRequest {
 	return ApiListpostmanIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListpostmanIntegrationsExecute(r ApiListpostmanIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListpostmanIntegrations")
@@ -17472,8 +17578,8 @@ func (a *IntegrationsAPIService) ListpostmanIntegrationsExecute(r ApiListpostman
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -17491,16 +17597,16 @@ func (a *IntegrationsAPIService) ListpostmanIntegrationsExecute(r ApiListpostman
 }
 
 type ApiListservicenowIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -17560,24 +17666,25 @@ ListservicenowIntegrations List ServiceNow integrations.
 
 List and search ServiceNow integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListservicenowIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListservicenowIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListservicenowIntegrations(ctx context.Context) ApiListservicenowIntegrationsRequest {
 	return ApiListservicenowIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListservicenowIntegrationsExecute(r ApiListservicenowIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListservicenowIntegrations")
@@ -17691,8 +17798,8 @@ func (a *IntegrationsAPIService) ListservicenowIntegrationsExecute(r ApiListserv
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -17710,16 +17817,16 @@ func (a *IntegrationsAPIService) ListservicenowIntegrationsExecute(r ApiListserv
 }
 
 type ApiListwizIntegrationsRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *IntegrationsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	projectIds *[]string
-	ids *string
-	locationIds *[]string
-	search *string
+	projectIds    *[]string
+	ids           *string
+	locationIds   *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -17779,24 +17886,25 @@ ListwizIntegrations List Wiz integrations.
 
 List and search Wiz integrations of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListwizIntegrationsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListwizIntegrationsRequest
 */
 func (a *IntegrationsAPIService) ListwizIntegrations(ctx context.Context) ApiListwizIntegrationsRequest {
 	return ApiListwizIntegrationsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListIntegrations200Response
+//
+//	@return ListIntegrations200Response
 func (a *IntegrationsAPIService) ListwizIntegrationsExecute(r ApiListwizIntegrationsRequest) (*ListIntegrations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIntegrations200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIntegrations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.ListwizIntegrations")
@@ -17910,8 +18018,8 @@ func (a *IntegrationsAPIService) ListwizIntegrationsExecute(r ApiListwizIntegrat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -17929,9 +18037,9 @@ func (a *IntegrationsAPIService) ListwizIntegrationsExecute(r ApiListwizIntegrat
 }
 
 type ApiSyncAkamaiIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAkamaiIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -17943,26 +18051,27 @@ SyncAkamaiIntegration Sync Akamai integration.
 
 Start a discovery run (PULL) for a Akamai integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAkamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAkamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAkamaiIntegration(ctx context.Context, id string) ApiSyncAkamaiIntegrationRequest {
 	return ApiSyncAkamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAkamaiIntegrationExecute(r ApiSyncAkamaiIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAkamaiIntegration")
@@ -18037,8 +18146,8 @@ func (a *IntegrationsAPIService) SyncAkamaiIntegrationExecute(r ApiSyncAkamaiInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18048,8 +18157,8 @@ func (a *IntegrationsAPIService) SyncAkamaiIntegrationExecute(r ApiSyncAkamaiInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18067,9 +18176,9 @@ func (a *IntegrationsAPIService) SyncAkamaiIntegrationExecute(r ApiSyncAkamaiInt
 }
 
 type ApiSyncAwsAccountIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAwsAccountIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18081,26 +18190,27 @@ SyncAwsAccountIntegration Sync AWS Account (Legacy) integration.
 
 Start a discovery run (PULL) for a AWS Account (Legacy) integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAwsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAwsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAwsAccountIntegration(ctx context.Context, id string) ApiSyncAwsAccountIntegrationRequest {
 	return ApiSyncAwsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAwsAccountIntegrationExecute(r ApiSyncAwsAccountIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAwsAccountIntegration")
@@ -18175,8 +18285,8 @@ func (a *IntegrationsAPIService) SyncAwsAccountIntegrationExecute(r ApiSyncAwsAc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18186,8 +18296,8 @@ func (a *IntegrationsAPIService) SyncAwsAccountIntegrationExecute(r ApiSyncAwsAc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18205,9 +18315,9 @@ func (a *IntegrationsAPIService) SyncAwsAccountIntegrationExecute(r ApiSyncAwsAc
 }
 
 type ApiSyncAwsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAwsIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18219,26 +18329,27 @@ SyncAwsIntegration Sync AWS integration.
 
 Start a discovery run (PULL) for a AWS integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAwsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAwsIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAwsIntegration(ctx context.Context, id string) ApiSyncAwsIntegrationRequest {
 	return ApiSyncAwsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAwsIntegrationExecute(r ApiSyncAwsIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAwsIntegration")
@@ -18313,8 +18424,8 @@ func (a *IntegrationsAPIService) SyncAwsIntegrationExecute(r ApiSyncAwsIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18324,8 +18435,8 @@ func (a *IntegrationsAPIService) SyncAwsIntegrationExecute(r ApiSyncAwsIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18343,9 +18454,9 @@ func (a *IntegrationsAPIService) SyncAwsIntegrationExecute(r ApiSyncAwsIntegrati
 }
 
 type ApiSyncAzureBoardsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAzureBoardsIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18357,26 +18468,27 @@ SyncAzureBoardsIntegration Sync Azure Boards integration.
 
 Start a discovery run (PULL) for a Azure Boards integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAzureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAzureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAzureBoardsIntegration(ctx context.Context, id string) ApiSyncAzureBoardsIntegrationRequest {
 	return ApiSyncAzureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAzureBoardsIntegrationExecute(r ApiSyncAzureBoardsIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAzureBoardsIntegration")
@@ -18451,8 +18563,8 @@ func (a *IntegrationsAPIService) SyncAzureBoardsIntegrationExecute(r ApiSyncAzur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18462,8 +18574,8 @@ func (a *IntegrationsAPIService) SyncAzureBoardsIntegrationExecute(r ApiSyncAzur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18481,9 +18593,9 @@ func (a *IntegrationsAPIService) SyncAzureBoardsIntegrationExecute(r ApiSyncAzur
 }
 
 type ApiSyncAzureIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAzureIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18495,26 +18607,27 @@ SyncAzureIntegration Sync Azure integration.
 
 Start a discovery run (PULL) for a Azure integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAzureIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAzureIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAzureIntegration(ctx context.Context, id string) ApiSyncAzureIntegrationRequest {
 	return ApiSyncAzureIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAzureIntegrationExecute(r ApiSyncAzureIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAzureIntegration")
@@ -18589,8 +18702,8 @@ func (a *IntegrationsAPIService) SyncAzureIntegrationExecute(r ApiSyncAzureInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18600,8 +18713,8 @@ func (a *IntegrationsAPIService) SyncAzureIntegrationExecute(r ApiSyncAzureInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18619,9 +18732,9 @@ func (a *IntegrationsAPIService) SyncAzureIntegrationExecute(r ApiSyncAzureInteg
 }
 
 type ApiSyncAzureKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncAzureKeyVaultIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18633,26 +18746,27 @@ SyncAzureKeyVaultIntegration Sync Azure Key Vault integration.
 
 Start a discovery run (PULL) for a Azure Key Vault integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncAzureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncAzureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncAzureKeyVaultIntegration(ctx context.Context, id string) ApiSyncAzureKeyVaultIntegrationRequest {
 	return ApiSyncAzureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncAzureKeyVaultIntegrationExecute(r ApiSyncAzureKeyVaultIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncAzureKeyVaultIntegration")
@@ -18727,8 +18841,8 @@ func (a *IntegrationsAPIService) SyncAzureKeyVaultIntegrationExecute(r ApiSyncAz
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18738,8 +18852,8 @@ func (a *IntegrationsAPIService) SyncAzureKeyVaultIntegrationExecute(r ApiSyncAz
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18757,9 +18871,9 @@ func (a *IntegrationsAPIService) SyncAzureKeyVaultIntegrationExecute(r ApiSyncAz
 }
 
 type ApiSyncBitbucketIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncBitbucketIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18771,26 +18885,27 @@ SyncBitbucketIntegration Sync Bitbucket integration.
 
 Start a discovery run (PULL) for a Bitbucket integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncBitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncBitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncBitbucketIntegration(ctx context.Context, id string) ApiSyncBitbucketIntegrationRequest {
 	return ApiSyncBitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncBitbucketIntegrationExecute(r ApiSyncBitbucketIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncBitbucketIntegration")
@@ -18865,8 +18980,8 @@ func (a *IntegrationsAPIService) SyncBitbucketIntegrationExecute(r ApiSyncBitbuc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -18876,8 +18991,8 @@ func (a *IntegrationsAPIService) SyncBitbucketIntegrationExecute(r ApiSyncBitbuc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -18895,9 +19010,9 @@ func (a *IntegrationsAPIService) SyncBitbucketIntegrationExecute(r ApiSyncBitbuc
 }
 
 type ApiSyncCloudflareIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncCloudflareIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -18909,26 +19024,27 @@ SyncCloudflareIntegration Sync Cloudflare integration.
 
 Start a discovery run (PULL) for a Cloudflare integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncCloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncCloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncCloudflareIntegration(ctx context.Context, id string) ApiSyncCloudflareIntegrationRequest {
 	return ApiSyncCloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncCloudflareIntegrationExecute(r ApiSyncCloudflareIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncCloudflareIntegration")
@@ -19003,8 +19119,8 @@ func (a *IntegrationsAPIService) SyncCloudflareIntegrationExecute(r ApiSyncCloud
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19014,8 +19130,8 @@ func (a *IntegrationsAPIService) SyncCloudflareIntegrationExecute(r ApiSyncCloud
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19033,9 +19149,9 @@ func (a *IntegrationsAPIService) SyncCloudflareIntegrationExecute(r ApiSyncCloud
 }
 
 type ApiSyncCustomIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncCustomIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19047,26 +19163,27 @@ SyncCustomIntegration Sync Custom Integration integration.
 
 Start a discovery run (PULL) for a Custom Integration integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncCustomIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncCustomIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncCustomIntegration(ctx context.Context, id string) ApiSyncCustomIntegrationRequest {
 	return ApiSyncCustomIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncCustomIntegrationExecute(r ApiSyncCustomIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncCustomIntegration")
@@ -19141,8 +19258,8 @@ func (a *IntegrationsAPIService) SyncCustomIntegrationExecute(r ApiSyncCustomInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19152,8 +19269,8 @@ func (a *IntegrationsAPIService) SyncCustomIntegrationExecute(r ApiSyncCustomInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19171,9 +19288,9 @@ func (a *IntegrationsAPIService) SyncCustomIntegrationExecute(r ApiSyncCustomInt
 }
 
 type ApiSyncGcpIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncGcpIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19185,26 +19302,27 @@ SyncGcpIntegration Sync GCP integration.
 
 Start a discovery run (PULL) for a GCP integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncGcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncGcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncGcpIntegration(ctx context.Context, id string) ApiSyncGcpIntegrationRequest {
 	return ApiSyncGcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncGcpIntegrationExecute(r ApiSyncGcpIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncGcpIntegration")
@@ -19279,8 +19397,8 @@ func (a *IntegrationsAPIService) SyncGcpIntegrationExecute(r ApiSyncGcpIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19290,8 +19408,8 @@ func (a *IntegrationsAPIService) SyncGcpIntegrationExecute(r ApiSyncGcpIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19309,9 +19427,9 @@ func (a *IntegrationsAPIService) SyncGcpIntegrationExecute(r ApiSyncGcpIntegrati
 }
 
 type ApiSyncGithubIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncGithubIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19323,26 +19441,27 @@ SyncGithubIntegration Sync GitHub integration.
 
 Start a discovery run (PULL) for a GitHub integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncGithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncGithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncGithubIntegration(ctx context.Context, id string) ApiSyncGithubIntegrationRequest {
 	return ApiSyncGithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncGithubIntegrationExecute(r ApiSyncGithubIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncGithubIntegration")
@@ -19417,8 +19536,8 @@ func (a *IntegrationsAPIService) SyncGithubIntegrationExecute(r ApiSyncGithubInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19428,8 +19547,8 @@ func (a *IntegrationsAPIService) SyncGithubIntegrationExecute(r ApiSyncGithubInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19447,9 +19566,9 @@ func (a *IntegrationsAPIService) SyncGithubIntegrationExecute(r ApiSyncGithubInt
 }
 
 type ApiSyncGitlabIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncGitlabIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19461,26 +19580,27 @@ SyncGitlabIntegration Sync GitLab integration.
 
 Start a discovery run (PULL) for a GitLab integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncGitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncGitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncGitlabIntegration(ctx context.Context, id string) ApiSyncGitlabIntegrationRequest {
 	return ApiSyncGitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncGitlabIntegrationExecute(r ApiSyncGitlabIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncGitlabIntegration")
@@ -19555,8 +19675,8 @@ func (a *IntegrationsAPIService) SyncGitlabIntegrationExecute(r ApiSyncGitlabInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19566,8 +19686,8 @@ func (a *IntegrationsAPIService) SyncGitlabIntegrationExecute(r ApiSyncGitlabInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19585,9 +19705,9 @@ func (a *IntegrationsAPIService) SyncGitlabIntegrationExecute(r ApiSyncGitlabInt
 }
 
 type ApiSyncHashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncHashicorpKeyVaultIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19599,26 +19719,27 @@ SyncHashicorpKeyVaultIntegration Sync HashiCorp Vault integration.
 
 Start a discovery run (PULL) for a HashiCorp Vault integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncHashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncHashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncHashicorpKeyVaultIntegration(ctx context.Context, id string) ApiSyncHashicorpKeyVaultIntegrationRequest {
 	return ApiSyncHashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncHashicorpKeyVaultIntegrationExecute(r ApiSyncHashicorpKeyVaultIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncHashicorpKeyVaultIntegration")
@@ -19693,8 +19814,8 @@ func (a *IntegrationsAPIService) SyncHashicorpKeyVaultIntegrationExecute(r ApiSy
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19704,8 +19825,8 @@ func (a *IntegrationsAPIService) SyncHashicorpKeyVaultIntegrationExecute(r ApiSy
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19723,9 +19844,9 @@ func (a *IntegrationsAPIService) SyncHashicorpKeyVaultIntegrationExecute(r ApiSy
 }
 
 type ApiSyncJiraIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncJiraIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19737,26 +19858,27 @@ SyncJiraIntegration Sync Jira integration.
 
 Start a discovery run (PULL) for a Jira integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncJiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncJiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncJiraIntegration(ctx context.Context, id string) ApiSyncJiraIntegrationRequest {
 	return ApiSyncJiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncJiraIntegrationExecute(r ApiSyncJiraIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncJiraIntegration")
@@ -19831,8 +19953,8 @@ func (a *IntegrationsAPIService) SyncJiraIntegrationExecute(r ApiSyncJiraIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19842,8 +19964,8 @@ func (a *IntegrationsAPIService) SyncJiraIntegrationExecute(r ApiSyncJiraIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19861,9 +19983,9 @@ func (a *IntegrationsAPIService) SyncJiraIntegrationExecute(r ApiSyncJiraIntegra
 }
 
 type ApiSyncKubernetesIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncKubernetesIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -19875,26 +19997,27 @@ SyncKubernetesIntegration Sync Kubernetes integration.
 
 Start a discovery run (PULL) for a Kubernetes integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncKubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncKubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncKubernetesIntegration(ctx context.Context, id string) ApiSyncKubernetesIntegrationRequest {
 	return ApiSyncKubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncKubernetesIntegrationExecute(r ApiSyncKubernetesIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncKubernetesIntegration")
@@ -19969,8 +20092,8 @@ func (a *IntegrationsAPIService) SyncKubernetesIntegrationExecute(r ApiSyncKuber
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -19980,8 +20103,8 @@ func (a *IntegrationsAPIService) SyncKubernetesIntegrationExecute(r ApiSyncKuber
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -19999,9 +20122,9 @@ func (a *IntegrationsAPIService) SyncKubernetesIntegrationExecute(r ApiSyncKuber
 }
 
 type ApiSyncLinearIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncLinearIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20013,26 +20136,27 @@ SyncLinearIntegration Sync Linear integration.
 
 Start a discovery run (PULL) for a Linear integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncLinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncLinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncLinearIntegration(ctx context.Context, id string) ApiSyncLinearIntegrationRequest {
 	return ApiSyncLinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncLinearIntegrationExecute(r ApiSyncLinearIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncLinearIntegration")
@@ -20107,8 +20231,8 @@ func (a *IntegrationsAPIService) SyncLinearIntegrationExecute(r ApiSyncLinearInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20118,8 +20242,8 @@ func (a *IntegrationsAPIService) SyncLinearIntegrationExecute(r ApiSyncLinearInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20137,9 +20261,9 @@ func (a *IntegrationsAPIService) SyncLinearIntegrationExecute(r ApiSyncLinearInt
 }
 
 type ApiSyncPostmanIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncPostmanIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20151,26 +20275,27 @@ SyncPostmanIntegration Sync Postman integration.
 
 Start a discovery run (PULL) for a Postman integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncPostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncPostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncPostmanIntegration(ctx context.Context, id string) ApiSyncPostmanIntegrationRequest {
 	return ApiSyncPostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncPostmanIntegrationExecute(r ApiSyncPostmanIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncPostmanIntegration")
@@ -20245,8 +20370,8 @@ func (a *IntegrationsAPIService) SyncPostmanIntegrationExecute(r ApiSyncPostmanI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20256,8 +20381,8 @@ func (a *IntegrationsAPIService) SyncPostmanIntegrationExecute(r ApiSyncPostmanI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20275,9 +20400,9 @@ func (a *IntegrationsAPIService) SyncPostmanIntegrationExecute(r ApiSyncPostmanI
 }
 
 type ApiSyncServicenowIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncServicenowIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20289,26 +20414,27 @@ SyncServicenowIntegration Sync ServiceNow integration.
 
 Start a discovery run (PULL) for a ServiceNow integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncServicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncServicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncServicenowIntegration(ctx context.Context, id string) ApiSyncServicenowIntegrationRequest {
 	return ApiSyncServicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncServicenowIntegrationExecute(r ApiSyncServicenowIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncServicenowIntegration")
@@ -20383,8 +20509,8 @@ func (a *IntegrationsAPIService) SyncServicenowIntegrationExecute(r ApiSyncServi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20394,8 +20520,8 @@ func (a *IntegrationsAPIService) SyncServicenowIntegrationExecute(r ApiSyncServi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20413,9 +20539,9 @@ func (a *IntegrationsAPIService) SyncServicenowIntegrationExecute(r ApiSyncServi
 }
 
 type ApiSyncWizIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiSyncWizIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20427,26 +20553,27 @@ SyncWizIntegration Sync Wiz integration.
 
 Start a discovery run (PULL) for a Wiz integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiSyncWizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiSyncWizIntegrationRequest
 */
 func (a *IntegrationsAPIService) SyncWizIntegration(ctx context.Context, id string) ApiSyncWizIntegrationRequest {
 	return ApiSyncWizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) SyncWizIntegrationExecute(r ApiSyncWizIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.SyncWizIntegration")
@@ -20521,8 +20648,8 @@ func (a *IntegrationsAPIService) SyncWizIntegrationExecute(r ApiSyncWizIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20532,8 +20659,8 @@ func (a *IntegrationsAPIService) SyncWizIntegrationExecute(r ApiSyncWizIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20551,9 +20678,9 @@ func (a *IntegrationsAPIService) SyncWizIntegrationExecute(r ApiSyncWizIntegrati
 }
 
 type ApiTestAkamaiIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestAkamaiIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20565,26 +20692,27 @@ TestAkamaiIntegration Test Akamai integration.
 
 Validate the connection (VALIDATE) of a Akamai integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestAkamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestAkamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestAkamaiIntegration(ctx context.Context, id string) ApiTestAkamaiIntegrationRequest {
 	return ApiTestAkamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestAkamaiIntegrationExecute(r ApiTestAkamaiIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestAkamaiIntegration")
@@ -20659,8 +20787,8 @@ func (a *IntegrationsAPIService) TestAkamaiIntegrationExecute(r ApiTestAkamaiInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20670,8 +20798,8 @@ func (a *IntegrationsAPIService) TestAkamaiIntegrationExecute(r ApiTestAkamaiInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20689,9 +20817,9 @@ func (a *IntegrationsAPIService) TestAkamaiIntegrationExecute(r ApiTestAkamaiInt
 }
 
 type ApiTestAwsAccountIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestAwsAccountIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20703,26 +20831,27 @@ TestAwsAccountIntegration Test AWS Account (Legacy) integration.
 
 Validate the connection (VALIDATE) of a AWS Account (Legacy) integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestAwsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestAwsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestAwsAccountIntegration(ctx context.Context, id string) ApiTestAwsAccountIntegrationRequest {
 	return ApiTestAwsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestAwsAccountIntegrationExecute(r ApiTestAwsAccountIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestAwsAccountIntegration")
@@ -20797,8 +20926,8 @@ func (a *IntegrationsAPIService) TestAwsAccountIntegrationExecute(r ApiTestAwsAc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20808,8 +20937,8 @@ func (a *IntegrationsAPIService) TestAwsAccountIntegrationExecute(r ApiTestAwsAc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20827,9 +20956,9 @@ func (a *IntegrationsAPIService) TestAwsAccountIntegrationExecute(r ApiTestAwsAc
 }
 
 type ApiTestAwsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestAwsIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20841,26 +20970,27 @@ TestAwsIntegration Test AWS integration.
 
 Validate the connection (VALIDATE) of a AWS integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestAwsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestAwsIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestAwsIntegration(ctx context.Context, id string) ApiTestAwsIntegrationRequest {
 	return ApiTestAwsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestAwsIntegrationExecute(r ApiTestAwsIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestAwsIntegration")
@@ -20935,8 +21065,8 @@ func (a *IntegrationsAPIService) TestAwsIntegrationExecute(r ApiTestAwsIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -20946,8 +21076,8 @@ func (a *IntegrationsAPIService) TestAwsIntegrationExecute(r ApiTestAwsIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -20965,9 +21095,9 @@ func (a *IntegrationsAPIService) TestAwsIntegrationExecute(r ApiTestAwsIntegrati
 }
 
 type ApiTestAzureBoardsIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestAzureBoardsIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -20979,26 +21109,27 @@ TestAzureBoardsIntegration Test Azure Boards integration.
 
 Validate the connection (VALIDATE) of a Azure Boards integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestAzureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestAzureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestAzureBoardsIntegration(ctx context.Context, id string) ApiTestAzureBoardsIntegrationRequest {
 	return ApiTestAzureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestAzureBoardsIntegrationExecute(r ApiTestAzureBoardsIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestAzureBoardsIntegration")
@@ -21073,8 +21204,8 @@ func (a *IntegrationsAPIService) TestAzureBoardsIntegrationExecute(r ApiTestAzur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21084,8 +21215,8 @@ func (a *IntegrationsAPIService) TestAzureBoardsIntegrationExecute(r ApiTestAzur
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21103,9 +21234,9 @@ func (a *IntegrationsAPIService) TestAzureBoardsIntegrationExecute(r ApiTestAzur
 }
 
 type ApiTestAzureKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestAzureKeyVaultIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21117,26 +21248,27 @@ TestAzureKeyVaultIntegration Test Azure Key Vault integration.
 
 Validate the connection (VALIDATE) of a Azure Key Vault integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestAzureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestAzureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestAzureKeyVaultIntegration(ctx context.Context, id string) ApiTestAzureKeyVaultIntegrationRequest {
 	return ApiTestAzureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestAzureKeyVaultIntegrationExecute(r ApiTestAzureKeyVaultIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestAzureKeyVaultIntegration")
@@ -21211,8 +21343,8 @@ func (a *IntegrationsAPIService) TestAzureKeyVaultIntegrationExecute(r ApiTestAz
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21222,8 +21354,8 @@ func (a *IntegrationsAPIService) TestAzureKeyVaultIntegrationExecute(r ApiTestAz
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21241,9 +21373,9 @@ func (a *IntegrationsAPIService) TestAzureKeyVaultIntegrationExecute(r ApiTestAz
 }
 
 type ApiTestBitbucketIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestBitbucketIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21255,26 +21387,27 @@ TestBitbucketIntegration Test Bitbucket integration.
 
 Validate the connection (VALIDATE) of a Bitbucket integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestBitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestBitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestBitbucketIntegration(ctx context.Context, id string) ApiTestBitbucketIntegrationRequest {
 	return ApiTestBitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestBitbucketIntegrationExecute(r ApiTestBitbucketIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestBitbucketIntegration")
@@ -21349,8 +21482,8 @@ func (a *IntegrationsAPIService) TestBitbucketIntegrationExecute(r ApiTestBitbuc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21360,8 +21493,8 @@ func (a *IntegrationsAPIService) TestBitbucketIntegrationExecute(r ApiTestBitbuc
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21379,9 +21512,9 @@ func (a *IntegrationsAPIService) TestBitbucketIntegrationExecute(r ApiTestBitbuc
 }
 
 type ApiTestCloudflareIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestCloudflareIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21393,26 +21526,27 @@ TestCloudflareIntegration Test Cloudflare integration.
 
 Validate the connection (VALIDATE) of a Cloudflare integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestCloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestCloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestCloudflareIntegration(ctx context.Context, id string) ApiTestCloudflareIntegrationRequest {
 	return ApiTestCloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestCloudflareIntegrationExecute(r ApiTestCloudflareIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestCloudflareIntegration")
@@ -21487,8 +21621,8 @@ func (a *IntegrationsAPIService) TestCloudflareIntegrationExecute(r ApiTestCloud
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21498,8 +21632,8 @@ func (a *IntegrationsAPIService) TestCloudflareIntegrationExecute(r ApiTestCloud
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21517,9 +21651,9 @@ func (a *IntegrationsAPIService) TestCloudflareIntegrationExecute(r ApiTestCloud
 }
 
 type ApiTestGcpIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestGcpIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21531,26 +21665,27 @@ TestGcpIntegration Test GCP integration.
 
 Validate the connection (VALIDATE) of a GCP integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestGcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestGcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestGcpIntegration(ctx context.Context, id string) ApiTestGcpIntegrationRequest {
 	return ApiTestGcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestGcpIntegrationExecute(r ApiTestGcpIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestGcpIntegration")
@@ -21625,8 +21760,8 @@ func (a *IntegrationsAPIService) TestGcpIntegrationExecute(r ApiTestGcpIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21636,8 +21771,8 @@ func (a *IntegrationsAPIService) TestGcpIntegrationExecute(r ApiTestGcpIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21655,9 +21790,9 @@ func (a *IntegrationsAPIService) TestGcpIntegrationExecute(r ApiTestGcpIntegrati
 }
 
 type ApiTestGithubIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestGithubIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21669,26 +21804,27 @@ TestGithubIntegration Test GitHub integration.
 
 Validate the connection (VALIDATE) of a GitHub integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestGithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestGithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestGithubIntegration(ctx context.Context, id string) ApiTestGithubIntegrationRequest {
 	return ApiTestGithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestGithubIntegrationExecute(r ApiTestGithubIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestGithubIntegration")
@@ -21763,8 +21899,8 @@ func (a *IntegrationsAPIService) TestGithubIntegrationExecute(r ApiTestGithubInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21774,8 +21910,8 @@ func (a *IntegrationsAPIService) TestGithubIntegrationExecute(r ApiTestGithubInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21793,9 +21929,9 @@ func (a *IntegrationsAPIService) TestGithubIntegrationExecute(r ApiTestGithubInt
 }
 
 type ApiTestGitlabIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestGitlabIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21807,26 +21943,27 @@ TestGitlabIntegration Test GitLab integration.
 
 Validate the connection (VALIDATE) of a GitLab integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestGitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestGitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestGitlabIntegration(ctx context.Context, id string) ApiTestGitlabIntegrationRequest {
 	return ApiTestGitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestGitlabIntegrationExecute(r ApiTestGitlabIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestGitlabIntegration")
@@ -21901,8 +22038,8 @@ func (a *IntegrationsAPIService) TestGitlabIntegrationExecute(r ApiTestGitlabInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -21912,8 +22049,8 @@ func (a *IntegrationsAPIService) TestGitlabIntegrationExecute(r ApiTestGitlabInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -21931,9 +22068,9 @@ func (a *IntegrationsAPIService) TestGitlabIntegrationExecute(r ApiTestGitlabInt
 }
 
 type ApiTestHashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestHashicorpKeyVaultIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -21945,26 +22082,27 @@ TestHashicorpKeyVaultIntegration Test HashiCorp Vault integration.
 
 Validate the connection (VALIDATE) of a HashiCorp Vault integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestHashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestHashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestHashicorpKeyVaultIntegration(ctx context.Context, id string) ApiTestHashicorpKeyVaultIntegrationRequest {
 	return ApiTestHashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestHashicorpKeyVaultIntegrationExecute(r ApiTestHashicorpKeyVaultIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestHashicorpKeyVaultIntegration")
@@ -22039,8 +22177,8 @@ func (a *IntegrationsAPIService) TestHashicorpKeyVaultIntegrationExecute(r ApiTe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22050,8 +22188,8 @@ func (a *IntegrationsAPIService) TestHashicorpKeyVaultIntegrationExecute(r ApiTe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22069,9 +22207,9 @@ func (a *IntegrationsAPIService) TestHashicorpKeyVaultIntegrationExecute(r ApiTe
 }
 
 type ApiTestJiraIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestJiraIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22083,26 +22221,27 @@ TestJiraIntegration Test Jira integration.
 
 Validate the connection (VALIDATE) of a Jira integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestJiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestJiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestJiraIntegration(ctx context.Context, id string) ApiTestJiraIntegrationRequest {
 	return ApiTestJiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestJiraIntegrationExecute(r ApiTestJiraIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestJiraIntegration")
@@ -22177,8 +22316,8 @@ func (a *IntegrationsAPIService) TestJiraIntegrationExecute(r ApiTestJiraIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22188,8 +22327,8 @@ func (a *IntegrationsAPIService) TestJiraIntegrationExecute(r ApiTestJiraIntegra
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22207,9 +22346,9 @@ func (a *IntegrationsAPIService) TestJiraIntegrationExecute(r ApiTestJiraIntegra
 }
 
 type ApiTestKubernetesIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestKubernetesIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22221,26 +22360,27 @@ TestKubernetesIntegration Test Kubernetes integration.
 
 Validate the connection (VALIDATE) of a Kubernetes integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestKubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestKubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestKubernetesIntegration(ctx context.Context, id string) ApiTestKubernetesIntegrationRequest {
 	return ApiTestKubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestKubernetesIntegrationExecute(r ApiTestKubernetesIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestKubernetesIntegration")
@@ -22315,8 +22455,8 @@ func (a *IntegrationsAPIService) TestKubernetesIntegrationExecute(r ApiTestKuber
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22326,8 +22466,8 @@ func (a *IntegrationsAPIService) TestKubernetesIntegrationExecute(r ApiTestKuber
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22345,9 +22485,9 @@ func (a *IntegrationsAPIService) TestKubernetesIntegrationExecute(r ApiTestKuber
 }
 
 type ApiTestLinearIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestLinearIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22359,26 +22499,27 @@ TestLinearIntegration Test Linear integration.
 
 Validate the connection (VALIDATE) of a Linear integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestLinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestLinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestLinearIntegration(ctx context.Context, id string) ApiTestLinearIntegrationRequest {
 	return ApiTestLinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestLinearIntegrationExecute(r ApiTestLinearIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestLinearIntegration")
@@ -22453,8 +22594,8 @@ func (a *IntegrationsAPIService) TestLinearIntegrationExecute(r ApiTestLinearInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22464,8 +22605,8 @@ func (a *IntegrationsAPIService) TestLinearIntegrationExecute(r ApiTestLinearInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22483,9 +22624,9 @@ func (a *IntegrationsAPIService) TestLinearIntegrationExecute(r ApiTestLinearInt
 }
 
 type ApiTestPostmanIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestPostmanIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22497,26 +22638,27 @@ TestPostmanIntegration Test Postman integration.
 
 Validate the connection (VALIDATE) of a Postman integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestPostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestPostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestPostmanIntegration(ctx context.Context, id string) ApiTestPostmanIntegrationRequest {
 	return ApiTestPostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestPostmanIntegrationExecute(r ApiTestPostmanIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestPostmanIntegration")
@@ -22591,8 +22733,8 @@ func (a *IntegrationsAPIService) TestPostmanIntegrationExecute(r ApiTestPostmanI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22602,8 +22744,8 @@ func (a *IntegrationsAPIService) TestPostmanIntegrationExecute(r ApiTestPostmanI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22621,9 +22763,9 @@ func (a *IntegrationsAPIService) TestPostmanIntegrationExecute(r ApiTestPostmanI
 }
 
 type ApiTestServicenowIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestServicenowIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22635,26 +22777,27 @@ TestServicenowIntegration Test ServiceNow integration.
 
 Validate the connection (VALIDATE) of a ServiceNow integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestServicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestServicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestServicenowIntegration(ctx context.Context, id string) ApiTestServicenowIntegrationRequest {
 	return ApiTestServicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestServicenowIntegrationExecute(r ApiTestServicenowIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestServicenowIntegration")
@@ -22729,8 +22872,8 @@ func (a *IntegrationsAPIService) TestServicenowIntegrationExecute(r ApiTestServi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22740,8 +22883,8 @@ func (a *IntegrationsAPIService) TestServicenowIntegrationExecute(r ApiTestServi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22759,9 +22902,9 @@ func (a *IntegrationsAPIService) TestServicenowIntegrationExecute(r ApiTestServi
 }
 
 type ApiTestWizIntegrationRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *IntegrationsAPIService
-	id string
+	id         string
 }
 
 func (r ApiTestWizIntegrationRequest) Execute() (*SyncAkamaiIntegration200Response, *http.Response, error) {
@@ -22773,26 +22916,27 @@ TestWizIntegration Test Wiz integration.
 
 Validate the connection (VALIDATE) of a Wiz integration and return the created run.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiTestWizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiTestWizIntegrationRequest
 */
 func (a *IntegrationsAPIService) TestWizIntegration(ctx context.Context, id string) ApiTestWizIntegrationRequest {
 	return ApiTestWizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return SyncAkamaiIntegration200Response
+//
+//	@return SyncAkamaiIntegration200Response
 func (a *IntegrationsAPIService) TestWizIntegrationExecute(r ApiTestWizIntegrationRequest) (*SyncAkamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SyncAkamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SyncAkamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.TestWizIntegration")
@@ -22867,8 +23011,8 @@ func (a *IntegrationsAPIService) TestWizIntegrationExecute(r ApiTestWizIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -22878,8 +23022,8 @@ func (a *IntegrationsAPIService) TestWizIntegrationExecute(r ApiTestWizIntegrati
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -22897,9 +23041,9 @@ func (a *IntegrationsAPIService) TestWizIntegrationExecute(r ApiTestWizIntegrati
 }
 
 type ApiUpdateakamaiIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updateakamaiIntegrationRequest *UpdateakamaiIntegrationRequest
 }
 
@@ -22917,26 +23061,27 @@ UpdateakamaiIntegration Update Akamai integration.
 
 Update a Akamai integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateakamaiIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateakamaiIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateakamaiIntegration(ctx context.Context, id string) ApiUpdateakamaiIntegrationRequest {
 	return ApiUpdateakamaiIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateakamaiIntegrationExecute(r ApiUpdateakamaiIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateakamaiIntegration")
@@ -23013,8 +23158,8 @@ func (a *IntegrationsAPIService) UpdateakamaiIntegrationExecute(r ApiUpdateakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23024,8 +23169,8 @@ func (a *IntegrationsAPIService) UpdateakamaiIntegrationExecute(r ApiUpdateakama
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23043,9 +23188,9 @@ func (a *IntegrationsAPIService) UpdateakamaiIntegrationExecute(r ApiUpdateakama
 }
 
 type ApiUpdateawsAccountIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
+	id                                 string
 	updateawsAccountIntegrationRequest *UpdateawsAccountIntegrationRequest
 }
 
@@ -23063,26 +23208,27 @@ UpdateawsAccountIntegration Update AWS Account (Legacy) integration.
 
 Update a AWS Account (Legacy) integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateawsAccountIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateawsAccountIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateawsAccountIntegration(ctx context.Context, id string) ApiUpdateawsAccountIntegrationRequest {
 	return ApiUpdateawsAccountIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateawsAccountIntegrationExecute(r ApiUpdateawsAccountIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateawsAccountIntegration")
@@ -23159,8 +23305,8 @@ func (a *IntegrationsAPIService) UpdateawsAccountIntegrationExecute(r ApiUpdatea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23170,8 +23316,8 @@ func (a *IntegrationsAPIService) UpdateawsAccountIntegrationExecute(r ApiUpdatea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23189,9 +23335,9 @@ func (a *IntegrationsAPIService) UpdateawsAccountIntegrationExecute(r ApiUpdatea
 }
 
 type ApiUpdateawsIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
+	id                          string
 	updateawsIntegrationRequest *UpdateawsIntegrationRequest
 }
 
@@ -23209,26 +23355,27 @@ UpdateawsIntegration Update AWS integration.
 
 Update a AWS integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateawsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateawsIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateawsIntegration(ctx context.Context, id string) ApiUpdateawsIntegrationRequest {
 	return ApiUpdateawsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateawsIntegrationExecute(r ApiUpdateawsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateawsIntegration")
@@ -23305,8 +23452,8 @@ func (a *IntegrationsAPIService) UpdateawsIntegrationExecute(r ApiUpdateawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23316,8 +23463,8 @@ func (a *IntegrationsAPIService) UpdateawsIntegrationExecute(r ApiUpdateawsInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23335,9 +23482,9 @@ func (a *IntegrationsAPIService) UpdateawsIntegrationExecute(r ApiUpdateawsInteg
 }
 
 type ApiUpdateazureBoardsIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                 context.Context
+	ApiService                          *IntegrationsAPIService
+	id                                  string
 	updateazureBoardsIntegrationRequest *UpdateazureBoardsIntegrationRequest
 }
 
@@ -23355,26 +23502,27 @@ UpdateazureBoardsIntegration Update Azure Boards integration.
 
 Update a Azure Boards integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateazureBoardsIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateazureBoardsIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateazureBoardsIntegration(ctx context.Context, id string) ApiUpdateazureBoardsIntegrationRequest {
 	return ApiUpdateazureBoardsIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateazureBoardsIntegrationExecute(r ApiUpdateazureBoardsIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateazureBoardsIntegration")
@@ -23451,8 +23599,8 @@ func (a *IntegrationsAPIService) UpdateazureBoardsIntegrationExecute(r ApiUpdate
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23462,8 +23610,8 @@ func (a *IntegrationsAPIService) UpdateazureBoardsIntegrationExecute(r ApiUpdate
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23481,9 +23629,9 @@ func (a *IntegrationsAPIService) UpdateazureBoardsIntegrationExecute(r ApiUpdate
 }
 
 type ApiUpdateazureIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                           context.Context
+	ApiService                    *IntegrationsAPIService
+	id                            string
 	updateazureIntegrationRequest *UpdateazureIntegrationRequest
 }
 
@@ -23501,26 +23649,27 @@ UpdateazureIntegration Update Azure integration.
 
 Update a Azure integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateazureIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateazureIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateazureIntegration(ctx context.Context, id string) ApiUpdateazureIntegrationRequest {
 	return ApiUpdateazureIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateazureIntegrationExecute(r ApiUpdateazureIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateazureIntegration")
@@ -23597,8 +23746,8 @@ func (a *IntegrationsAPIService) UpdateazureIntegrationExecute(r ApiUpdateazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23608,8 +23757,8 @@ func (a *IntegrationsAPIService) UpdateazureIntegrationExecute(r ApiUpdateazureI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23627,9 +23776,9 @@ func (a *IntegrationsAPIService) UpdateazureIntegrationExecute(r ApiUpdateazureI
 }
 
 type ApiUpdateazureKeyVaultIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                   context.Context
+	ApiService                            *IntegrationsAPIService
+	id                                    string
 	updateazureKeyVaultIntegrationRequest *UpdateazureKeyVaultIntegrationRequest
 }
 
@@ -23647,26 +23796,27 @@ UpdateazureKeyVaultIntegration Update Azure Key Vault integration.
 
 Update a Azure Key Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateazureKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateazureKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateazureKeyVaultIntegration(ctx context.Context, id string) ApiUpdateazureKeyVaultIntegrationRequest {
 	return ApiUpdateazureKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateazureKeyVaultIntegrationExecute(r ApiUpdateazureKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateazureKeyVaultIntegration")
@@ -23743,8 +23893,8 @@ func (a *IntegrationsAPIService) UpdateazureKeyVaultIntegrationExecute(r ApiUpda
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23754,8 +23904,8 @@ func (a *IntegrationsAPIService) UpdateazureKeyVaultIntegrationExecute(r ApiUpda
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23773,9 +23923,9 @@ func (a *IntegrationsAPIService) UpdateazureKeyVaultIntegrationExecute(r ApiUpda
 }
 
 type ApiUpdatebitbucketIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                               context.Context
+	ApiService                        *IntegrationsAPIService
+	id                                string
 	updatebitbucketIntegrationRequest *UpdatebitbucketIntegrationRequest
 }
 
@@ -23793,26 +23943,27 @@ UpdatebitbucketIntegration Update Bitbucket integration.
 
 Update a Bitbucket integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatebitbucketIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatebitbucketIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatebitbucketIntegration(ctx context.Context, id string) ApiUpdatebitbucketIntegrationRequest {
 	return ApiUpdatebitbucketIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatebitbucketIntegrationExecute(r ApiUpdatebitbucketIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatebitbucketIntegration")
@@ -23889,8 +24040,8 @@ func (a *IntegrationsAPIService) UpdatebitbucketIntegrationExecute(r ApiUpdatebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -23900,8 +24051,8 @@ func (a *IntegrationsAPIService) UpdatebitbucketIntegrationExecute(r ApiUpdatebi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -23919,9 +24070,9 @@ func (a *IntegrationsAPIService) UpdatebitbucketIntegrationExecute(r ApiUpdatebi
 }
 
 type ApiUpdatecloudflareIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
+	id                                 string
 	updatecloudflareIntegrationRequest *UpdatecloudflareIntegrationRequest
 }
 
@@ -23939,26 +24090,27 @@ UpdatecloudflareIntegration Update Cloudflare integration.
 
 Update a Cloudflare integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatecloudflareIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatecloudflareIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatecloudflareIntegration(ctx context.Context, id string) ApiUpdatecloudflareIntegrationRequest {
 	return ApiUpdatecloudflareIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatecloudflareIntegrationExecute(r ApiUpdatecloudflareIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatecloudflareIntegration")
@@ -24035,8 +24187,8 @@ func (a *IntegrationsAPIService) UpdatecloudflareIntegrationExecute(r ApiUpdatec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24046,8 +24198,8 @@ func (a *IntegrationsAPIService) UpdatecloudflareIntegrationExecute(r ApiUpdatec
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24065,9 +24217,9 @@ func (a *IntegrationsAPIService) UpdatecloudflareIntegrationExecute(r ApiUpdatec
 }
 
 type ApiUpdatecustomIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updatecustomIntegrationRequest *UpdatecustomIntegrationRequest
 }
 
@@ -24085,26 +24237,27 @@ UpdatecustomIntegration Update Custom Integration integration.
 
 Update a Custom Integration integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatecustomIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatecustomIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatecustomIntegration(ctx context.Context, id string) ApiUpdatecustomIntegrationRequest {
 	return ApiUpdatecustomIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatecustomIntegrationExecute(r ApiUpdatecustomIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatecustomIntegration")
@@ -24181,8 +24334,8 @@ func (a *IntegrationsAPIService) UpdatecustomIntegrationExecute(r ApiUpdatecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24192,8 +24345,8 @@ func (a *IntegrationsAPIService) UpdatecustomIntegrationExecute(r ApiUpdatecusto
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24211,9 +24364,9 @@ func (a *IntegrationsAPIService) UpdatecustomIntegrationExecute(r ApiUpdatecusto
 }
 
 type ApiUpdategcpIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
+	id                          string
 	updategcpIntegrationRequest *UpdategcpIntegrationRequest
 }
 
@@ -24231,26 +24384,27 @@ UpdategcpIntegration Update GCP integration.
 
 Update a GCP integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdategcpIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdategcpIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdategcpIntegration(ctx context.Context, id string) ApiUpdategcpIntegrationRequest {
 	return ApiUpdategcpIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdategcpIntegrationExecute(r ApiUpdategcpIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdategcpIntegration")
@@ -24327,8 +24481,8 @@ func (a *IntegrationsAPIService) UpdategcpIntegrationExecute(r ApiUpdategcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24338,8 +24492,8 @@ func (a *IntegrationsAPIService) UpdategcpIntegrationExecute(r ApiUpdategcpInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24357,9 +24511,9 @@ func (a *IntegrationsAPIService) UpdategcpIntegrationExecute(r ApiUpdategcpInteg
 }
 
 type ApiUpdategithubIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updategithubIntegrationRequest *UpdategithubIntegrationRequest
 }
 
@@ -24377,26 +24531,27 @@ UpdategithubIntegration Update GitHub integration.
 
 Update a GitHub integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdategithubIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdategithubIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdategithubIntegration(ctx context.Context, id string) ApiUpdategithubIntegrationRequest {
 	return ApiUpdategithubIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdategithubIntegrationExecute(r ApiUpdategithubIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdategithubIntegration")
@@ -24473,8 +24628,8 @@ func (a *IntegrationsAPIService) UpdategithubIntegrationExecute(r ApiUpdategithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24484,8 +24639,8 @@ func (a *IntegrationsAPIService) UpdategithubIntegrationExecute(r ApiUpdategithu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24503,9 +24658,9 @@ func (a *IntegrationsAPIService) UpdategithubIntegrationExecute(r ApiUpdategithu
 }
 
 type ApiUpdategitlabIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updategitlabIntegrationRequest *UpdategitlabIntegrationRequest
 }
 
@@ -24523,26 +24678,27 @@ UpdategitlabIntegration Update GitLab integration.
 
 Update a GitLab integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdategitlabIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdategitlabIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdategitlabIntegration(ctx context.Context, id string) ApiUpdategitlabIntegrationRequest {
 	return ApiUpdategitlabIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdategitlabIntegrationExecute(r ApiUpdategitlabIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdategitlabIntegration")
@@ -24619,8 +24775,8 @@ func (a *IntegrationsAPIService) UpdategitlabIntegrationExecute(r ApiUpdategitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24630,8 +24786,8 @@ func (a *IntegrationsAPIService) UpdategitlabIntegrationExecute(r ApiUpdategitla
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24649,9 +24805,9 @@ func (a *IntegrationsAPIService) UpdategitlabIntegrationExecute(r ApiUpdategitla
 }
 
 type ApiUpdatehashicorpKeyVaultIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                       context.Context
+	ApiService                                *IntegrationsAPIService
+	id                                        string
 	updatehashicorpKeyVaultIntegrationRequest *UpdatehashicorpKeyVaultIntegrationRequest
 }
 
@@ -24669,26 +24825,27 @@ UpdatehashicorpKeyVaultIntegration Update HashiCorp Vault integration.
 
 Update a HashiCorp Vault integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatehashicorpKeyVaultIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatehashicorpKeyVaultIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatehashicorpKeyVaultIntegration(ctx context.Context, id string) ApiUpdatehashicorpKeyVaultIntegrationRequest {
 	return ApiUpdatehashicorpKeyVaultIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatehashicorpKeyVaultIntegrationExecute(r ApiUpdatehashicorpKeyVaultIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatehashicorpKeyVaultIntegration")
@@ -24765,8 +24922,8 @@ func (a *IntegrationsAPIService) UpdatehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24776,8 +24933,8 @@ func (a *IntegrationsAPIService) UpdatehashicorpKeyVaultIntegrationExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24795,9 +24952,9 @@ func (a *IntegrationsAPIService) UpdatehashicorpKeyVaultIntegrationExecute(r Api
 }
 
 type ApiUpdatejiraIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                          context.Context
+	ApiService                   *IntegrationsAPIService
+	id                           string
 	updatejiraIntegrationRequest *UpdatejiraIntegrationRequest
 }
 
@@ -24815,26 +24972,27 @@ UpdatejiraIntegration Update Jira integration.
 
 Update a Jira integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatejiraIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatejiraIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatejiraIntegration(ctx context.Context, id string) ApiUpdatejiraIntegrationRequest {
 	return ApiUpdatejiraIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatejiraIntegrationExecute(r ApiUpdatejiraIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatejiraIntegration")
@@ -24911,8 +25069,8 @@ func (a *IntegrationsAPIService) UpdatejiraIntegrationExecute(r ApiUpdatejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -24922,8 +25080,8 @@ func (a *IntegrationsAPIService) UpdatejiraIntegrationExecute(r ApiUpdatejiraInt
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -24941,9 +25099,9 @@ func (a *IntegrationsAPIService) UpdatejiraIntegrationExecute(r ApiUpdatejiraInt
 }
 
 type ApiUpdatekeeperIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updatekeeperIntegrationRequest *UpdatekeeperIntegrationRequest
 }
 
@@ -24961,26 +25119,27 @@ UpdatekeeperIntegration Update Keeper integration.
 
 Update a Keeper integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatekeeperIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatekeeperIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatekeeperIntegration(ctx context.Context, id string) ApiUpdatekeeperIntegrationRequest {
 	return ApiUpdatekeeperIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatekeeperIntegrationExecute(r ApiUpdatekeeperIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatekeeperIntegration")
@@ -25057,8 +25216,8 @@ func (a *IntegrationsAPIService) UpdatekeeperIntegrationExecute(r ApiUpdatekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25068,8 +25227,8 @@ func (a *IntegrationsAPIService) UpdatekeeperIntegrationExecute(r ApiUpdatekeepe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -25087,9 +25246,9 @@ func (a *IntegrationsAPIService) UpdatekeeperIntegrationExecute(r ApiUpdatekeepe
 }
 
 type ApiUpdatekubernetesIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
+	id                                 string
 	updatekubernetesIntegrationRequest *UpdatekubernetesIntegrationRequest
 }
 
@@ -25107,26 +25266,27 @@ UpdatekubernetesIntegration Update Kubernetes integration.
 
 Update a Kubernetes integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatekubernetesIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatekubernetesIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatekubernetesIntegration(ctx context.Context, id string) ApiUpdatekubernetesIntegrationRequest {
 	return ApiUpdatekubernetesIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatekubernetesIntegrationExecute(r ApiUpdatekubernetesIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatekubernetesIntegration")
@@ -25203,8 +25363,8 @@ func (a *IntegrationsAPIService) UpdatekubernetesIntegrationExecute(r ApiUpdatek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25214,8 +25374,8 @@ func (a *IntegrationsAPIService) UpdatekubernetesIntegrationExecute(r ApiUpdatek
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -25233,9 +25393,9 @@ func (a *IntegrationsAPIService) UpdatekubernetesIntegrationExecute(r ApiUpdatek
 }
 
 type ApiUpdatelinearIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                            context.Context
+	ApiService                     *IntegrationsAPIService
+	id                             string
 	updatelinearIntegrationRequest *UpdatelinearIntegrationRequest
 }
 
@@ -25253,26 +25413,27 @@ UpdatelinearIntegration Update Linear integration.
 
 Update a Linear integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatelinearIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatelinearIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatelinearIntegration(ctx context.Context, id string) ApiUpdatelinearIntegrationRequest {
 	return ApiUpdatelinearIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatelinearIntegrationExecute(r ApiUpdatelinearIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatelinearIntegration")
@@ -25349,8 +25510,8 @@ func (a *IntegrationsAPIService) UpdatelinearIntegrationExecute(r ApiUpdatelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25360,8 +25521,8 @@ func (a *IntegrationsAPIService) UpdatelinearIntegrationExecute(r ApiUpdatelinea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -25379,9 +25540,9 @@ func (a *IntegrationsAPIService) UpdatelinearIntegrationExecute(r ApiUpdatelinea
 }
 
 type ApiUpdatepostmanIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
+	id                                 string
 	updatecloudflareIntegrationRequest *UpdatecloudflareIntegrationRequest
 }
 
@@ -25399,26 +25560,27 @@ UpdatepostmanIntegration Update Postman integration.
 
 Update a Postman integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatepostmanIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatepostmanIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatepostmanIntegration(ctx context.Context, id string) ApiUpdatepostmanIntegrationRequest {
 	return ApiUpdatepostmanIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatepostmanIntegrationExecute(r ApiUpdatepostmanIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatepostmanIntegration")
@@ -25495,8 +25657,8 @@ func (a *IntegrationsAPIService) UpdatepostmanIntegrationExecute(r ApiUpdatepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25506,8 +25668,8 @@ func (a *IntegrationsAPIService) UpdatepostmanIntegrationExecute(r ApiUpdatepost
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -25525,9 +25687,9 @@ func (a *IntegrationsAPIService) UpdatepostmanIntegrationExecute(r ApiUpdatepost
 }
 
 type ApiUpdateservicenowIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                                context.Context
+	ApiService                         *IntegrationsAPIService
+	id                                 string
 	updateservicenowIntegrationRequest *UpdateservicenowIntegrationRequest
 }
 
@@ -25545,26 +25707,27 @@ UpdateservicenowIntegration Update ServiceNow integration.
 
 Update a ServiceNow integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdateservicenowIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdateservicenowIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdateservicenowIntegration(ctx context.Context, id string) ApiUpdateservicenowIntegrationRequest {
 	return ApiUpdateservicenowIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdateservicenowIntegrationExecute(r ApiUpdateservicenowIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdateservicenowIntegration")
@@ -25641,8 +25804,8 @@ func (a *IntegrationsAPIService) UpdateservicenowIntegrationExecute(r ApiUpdates
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25652,8 +25815,8 @@ func (a *IntegrationsAPIService) UpdateservicenowIntegrationExecute(r ApiUpdates
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -25671,9 +25834,9 @@ func (a *IntegrationsAPIService) UpdateservicenowIntegrationExecute(r ApiUpdates
 }
 
 type ApiUpdatewizIntegrationRequest struct {
-	ctx context.Context
-	ApiService *IntegrationsAPIService
-	id string
+	ctx                         context.Context
+	ApiService                  *IntegrationsAPIService
+	id                          string
 	updatewizIntegrationRequest *UpdatewizIntegrationRequest
 }
 
@@ -25691,26 +25854,27 @@ UpdatewizIntegration Update Wiz integration.
 
 Update a Wiz integration.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param id The integration ID
- @return ApiUpdatewizIntegrationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param id The integration ID
+	@return ApiUpdatewizIntegrationRequest
 */
 func (a *IntegrationsAPIService) UpdatewizIntegration(ctx context.Context, id string) ApiUpdatewizIntegrationRequest {
 	return ApiUpdatewizIntegrationRequest{
 		ApiService: a,
-		ctx: ctx,
-		id: id,
+		ctx:        ctx,
+		id:         id,
 	}
 }
 
 // Execute executes the request
-//  @return CreateakamaiIntegration200Response
+//
+//	@return CreateakamaiIntegration200Response
 func (a *IntegrationsAPIService) UpdatewizIntegrationExecute(r ApiUpdatewizIntegrationRequest) (*CreateakamaiIntegration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateakamaiIntegration200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateakamaiIntegration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IntegrationsAPIService.UpdatewizIntegration")
@@ -25787,8 +25951,8 @@ func (a *IntegrationsAPIService) UpdatewizIntegrationExecute(r ApiUpdatewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -25798,8 +25962,8 @@ func (a *IntegrationsAPIService) UpdatewizIntegrationExecute(r ApiUpdatewizInteg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -19,15 +19,15 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationInferenceScalarsValue{
 
 // GetProfile200ResponseConfigurationInferenceScalarsValue struct for GetProfile200ResponseConfigurationInferenceScalarsValue
 type GetProfile200ResponseConfigurationInferenceScalarsValue struct {
-	Names []string `json:"names,omitempty"`
-	IgnoredNames []string `json:"ignored_names,omitempty"`
-	Description *string `json:"description,omitempty"`
-	Pattern *string `json:"pattern,omitempty"`
-	IgnoredPattern *string `json:"ignored_pattern,omitempty"`
-	Examples []string `json:"examples,omitempty"`
-	Sensitivity *ENUMPROPERTIESCONFIGURATIONPROPERTIESINFERENCEPROPERTIESSCALARSADDITIONALPROPERTIESPROPERTIESSENSITIVITY `json:"sensitivity,omitempty"`
-	Strategy *ENUMPROPERTIESCONFIGURATIONPROPERTIESINFERENCEPROPERTIESSCALARSADDITIONALPROPERTIESPROPERTIESSTRATEGY `json:"strategy,omitempty"`
-	RaiseOnExposure *bool `json:"raise_on_exposure,omitempty"`
+	Names                []string                                                                                                  `json:"names,omitempty"`
+	IgnoredNames         []string                                                                                                  `json:"ignored_names,omitempty"`
+	Description          *string                                                                                                   `json:"description,omitempty"`
+	Pattern              *string                                                                                                   `json:"pattern,omitempty"`
+	IgnoredPattern       *string                                                                                                   `json:"ignored_pattern,omitempty"`
+	Examples             []string                                                                                                  `json:"examples,omitempty"`
+	Sensitivity          *ENUMPROPERTIESCONFIGURATIONPROPERTIESINFERENCEPROPERTIESSCALARSADDITIONALPROPERTIESPROPERTIESSENSITIVITY `json:"sensitivity,omitempty"`
+	Strategy             *ENUMPROPERTIESCONFIGURATIONPROPERTIESINFERENCEPROPERTIESSCALARSADDITIONALPROPERTIESPROPERTIESSTRATEGY    `json:"strategy,omitempty"`
+	RaiseOnExposure      *bool                                                                                                     `json:"raise_on_exposure,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -339,7 +339,7 @@ func (o *GetProfile200ResponseConfigurationInferenceScalarsValue) SetRaiseOnExpo
 }
 
 func (o GetProfile200ResponseConfigurationInferenceScalarsValue) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -447,5 +447,3 @@ func (v *NullableGetProfile200ResponseConfigurationInferenceScalarsValue) Unmars
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

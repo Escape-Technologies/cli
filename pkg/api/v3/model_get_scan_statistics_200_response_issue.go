@@ -27,7 +27,7 @@ type GetScanStatistics200ResponseIssue struct {
 	// Compliance framework coverage of the scan issues
 	Compliance []ScanStatisticsIssueCompliance `json:"compliance"`
 	// Distinct API coverage statuses recorded for the scanned specification operations
-	Coverage []ENUMPROPERTIESISSUEPROPERTIESCOVERAGEITEMS `json:"coverage"`
+	Coverage             []ENUMPROPERTIESISSUEPROPERTIESCOVERAGEITEMS `json:"coverage"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -151,7 +151,7 @@ func (o *GetScanStatistics200ResponseIssue) SetCoverage(v []ENUMPROPERTIESISSUEP
 }
 
 func (o GetScanStatistics200ResponseIssue) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,10 +188,10 @@ func (o *GetScanStatistics200ResponseIssue) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -255,5 +255,3 @@ func (v *NullableGetScanStatistics200ResponseIssue) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

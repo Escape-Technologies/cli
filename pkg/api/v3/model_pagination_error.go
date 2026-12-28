@@ -20,8 +20,8 @@ var _ MappedNullable = &PaginationError{}
 
 // PaginationError Returned when the query fails validation, when an invalid pagination cursor is supplied, or when the branch filters page limit is reached
 type PaginationError struct {
-	Message ENUMPROPERTIESMESSAGE `json:"message"`
-	Details string `json:"details"`
+	Message              ENUMPROPERTIESMESSAGE `json:"message"`
+	Details              string                `json:"details"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -95,7 +95,7 @@ func (o *PaginationError) SetDetails(v string) {
 }
 
 func (o PaginationError) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -128,10 +128,10 @@ func (o *PaginationError) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -193,5 +193,3 @@ func (v *NullablePaginationError) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

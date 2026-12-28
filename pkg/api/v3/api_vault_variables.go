@@ -16,17 +16,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // VaultVariablesAPIService VaultVariablesAPI service
 type VaultVariablesAPIService service
 
 type ApiCreateExternalVaultVariableRequest struct {
-	ctx context.Context
-	ApiService *VaultVariablesAPIService
+	ctx                                context.Context
+	ApiService                         *VaultVariablesAPIService
 	createExternalVaultVariableRequest *CreateExternalVaultVariableRequest
 }
 
@@ -45,24 +44,25 @@ CreateExternalVaultVariable Create an external vault variable
 
 Create a variable that points at an entry in a provider vault. Escape looks up the vault and the entry first and rejects the request when either is missing, then links the vault and stores the variable.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateExternalVaultVariableRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateExternalVaultVariableRequest
 */
 func (a *VaultVariablesAPIService) CreateExternalVaultVariable(ctx context.Context) ApiCreateExternalVaultVariableRequest {
 	return ApiCreateExternalVaultVariableRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreatePlaintextVaultVariable200Response
+//
+//	@return CreatePlaintextVaultVariable200Response
 func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreateExternalVaultVariableRequest) (*CreatePlaintextVaultVariable200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreatePlaintextVaultVariable200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreatePlaintextVaultVariable200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.CreateExternalVaultVariable")
@@ -138,8 +138,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -149,8 +149,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -160,8 +160,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
@@ -171,8 +171,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -182,8 +182,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -201,8 +201,8 @@ func (a *VaultVariablesAPIService) CreateExternalVaultVariableExecute(r ApiCreat
 }
 
 type ApiCreatePlaintextVaultVariableRequest struct {
-	ctx context.Context
-	ApiService *VaultVariablesAPIService
+	ctx                                 context.Context
+	ApiService                          *VaultVariablesAPIService
 	createPlaintextVaultVariableRequest *CreatePlaintextVaultVariableRequest
 }
 
@@ -221,24 +221,25 @@ CreatePlaintextVaultVariable Create a plaintext vault variable
 
 Create a vault variable for the organization. The value is write-only: it is stored but never returned.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreatePlaintextVaultVariableRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreatePlaintextVaultVariableRequest
 */
 func (a *VaultVariablesAPIService) CreatePlaintextVaultVariable(ctx context.Context) ApiCreatePlaintextVaultVariableRequest {
 	return ApiCreatePlaintextVaultVariableRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreatePlaintextVaultVariable200Response
+//
+//	@return CreatePlaintextVaultVariable200Response
 func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCreatePlaintextVaultVariableRequest) (*CreatePlaintextVaultVariable200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreatePlaintextVaultVariable200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreatePlaintextVaultVariable200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.CreatePlaintextVaultVariable")
@@ -314,8 +315,8 @@ func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCrea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -325,8 +326,8 @@ func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCrea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -336,8 +337,8 @@ func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCrea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
@@ -347,8 +348,8 @@ func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCrea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -366,8 +367,8 @@ func (a *VaultVariablesAPIService) CreatePlaintextVaultVariableExecute(r ApiCrea
 }
 
 type ApiCreateSecretVaultVariableRequest struct {
-	ctx context.Context
-	ApiService *VaultVariablesAPIService
+	ctx                              context.Context
+	ApiService                       *VaultVariablesAPIService
 	createSecretVaultVariableRequest *CreateSecretVaultVariableRequest
 }
 
@@ -386,24 +387,25 @@ CreateSecretVaultVariable Create a secret vault variable
 
 Create a vault variable for the organization. The value is write-only: it is stored but never returned.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateSecretVaultVariableRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateSecretVaultVariableRequest
 */
 func (a *VaultVariablesAPIService) CreateSecretVaultVariable(ctx context.Context) ApiCreateSecretVaultVariableRequest {
 	return ApiCreateSecretVaultVariableRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreatePlaintextVaultVariable200Response
+//
+//	@return CreatePlaintextVaultVariable200Response
 func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateSecretVaultVariableRequest) (*CreatePlaintextVaultVariable200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreatePlaintextVaultVariable200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreatePlaintextVaultVariable200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.CreateSecretVaultVariable")
@@ -479,8 +481,8 @@ func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -490,8 +492,8 @@ func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -501,8 +503,8 @@ func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
@@ -512,8 +514,8 @@ func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -531,7 +533,7 @@ func (a *VaultVariablesAPIService) CreateSecretVaultVariableExecute(r ApiCreateS
 }
 
 type ApiDeleteVaultVariableRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *VaultVariablesAPIService
 	variableId string
 }
@@ -545,26 +547,27 @@ DeleteVaultVariable Delete a vault variable
 
 Delete a vault variable from the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param variableId The ID of the vault variable
- @return ApiDeleteVaultVariableRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param variableId The ID of the vault variable
+	@return ApiDeleteVaultVariableRequest
 */
 func (a *VaultVariablesAPIService) DeleteVaultVariable(ctx context.Context, variableId string) ApiDeleteVaultVariableRequest {
 	return ApiDeleteVaultVariableRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 		variableId: variableId,
 	}
 }
 
 // Execute executes the request
-//  @return DeleteProfile200Response
+//
+//	@return DeleteProfile200Response
 func (a *VaultVariablesAPIService) DeleteVaultVariableExecute(r ApiDeleteVaultVariableRequest) (*DeleteProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeleteProfile200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DeleteProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.DeleteVaultVariable")
@@ -639,8 +642,8 @@ func (a *VaultVariablesAPIService) DeleteVaultVariableExecute(r ApiDeleteVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -650,8 +653,8 @@ func (a *VaultVariablesAPIService) DeleteVaultVariableExecute(r ApiDeleteVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -661,8 +664,8 @@ func (a *VaultVariablesAPIService) DeleteVaultVariableExecute(r ApiDeleteVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -680,12 +683,12 @@ func (a *VaultVariablesAPIService) DeleteVaultVariableExecute(r ApiDeleteVaultVa
 }
 
 type ApiListVaultVariablesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *VaultVariablesAPIService
-	cursor *string
-	size *int
-	search *string
-	types *[]string
+	cursor     *string
+	size       *int
+	search     *string
+	types      *[]string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -721,24 +724,25 @@ ListVaultVariables List vault variables
 
 List the vault variables of the organization. Values are never returned: only the id, the type and the name.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListVaultVariablesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListVaultVariablesRequest
 */
 func (a *VaultVariablesAPIService) ListVaultVariables(ctx context.Context) ApiListVaultVariablesRequest {
 	return ApiListVaultVariablesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListVaultVariables200Response
+//
+//	@return ListVaultVariables200Response
 func (a *VaultVariablesAPIService) ListVaultVariablesExecute(r ApiListVaultVariablesRequest) (*ListVaultVariables200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListVaultVariables200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListVaultVariables200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.ListVaultVariables")
@@ -832,8 +836,8 @@ func (a *VaultVariablesAPIService) ListVaultVariablesExecute(r ApiListVaultVaria
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -851,9 +855,9 @@ func (a *VaultVariablesAPIService) ListVaultVariablesExecute(r ApiListVaultVaria
 }
 
 type ApiUpdateVaultVariableRequest struct {
-	ctx context.Context
-	ApiService *VaultVariablesAPIService
-	variableId string
+	ctx                        context.Context
+	ApiService                 *VaultVariablesAPIService
+	variableId                 string
 	updateVaultVariableRequest *UpdateVaultVariableRequest
 }
 
@@ -872,26 +876,27 @@ UpdateVaultVariable Update a vault variable
 
 Replace the value of a plaintext or secret variable, or the entry name of an external variable. The name and the type stay as they are. The new value is write-only.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param variableId The ID of the vault variable
- @return ApiUpdateVaultVariableRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param variableId The ID of the vault variable
+	@return ApiUpdateVaultVariableRequest
 */
 func (a *VaultVariablesAPIService) UpdateVaultVariable(ctx context.Context, variableId string) ApiUpdateVaultVariableRequest {
 	return ApiUpdateVaultVariableRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 		variableId: variableId,
 	}
 }
 
 // Execute executes the request
-//  @return CreatePlaintextVaultVariable200Response
+//
+//	@return CreatePlaintextVaultVariable200Response
 func (a *VaultVariablesAPIService) UpdateVaultVariableExecute(r ApiUpdateVaultVariableRequest) (*CreatePlaintextVaultVariable200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreatePlaintextVaultVariable200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreatePlaintextVaultVariable200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "VaultVariablesAPIService.UpdateVaultVariable")
@@ -968,8 +973,8 @@ func (a *VaultVariablesAPIService) UpdateVaultVariableExecute(r ApiUpdateVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -979,8 +984,8 @@ func (a *VaultVariablesAPIService) UpdateVaultVariableExecute(r ApiUpdateVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -990,8 +995,8 @@ func (a *VaultVariablesAPIService) UpdateVaultVariableExecute(r ApiUpdateVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 502 {
@@ -1001,8 +1006,8 @@ func (a *VaultVariablesAPIService) UpdateVaultVariableExecute(r ApiUpdateVaultVa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

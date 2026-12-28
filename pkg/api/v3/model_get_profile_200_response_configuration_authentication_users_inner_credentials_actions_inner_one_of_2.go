@@ -21,11 +21,11 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationUsersInn
 
 // GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf2 struct for GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf2
 type GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf2 struct {
-	Action ENUMFILLTOTP `json:"action"`
-	AllowFailure *bool `json:"allow_failure,omitempty"`
-	Locator string `json:"locator"`
-	Secret string `json:"secret"`
-	AutoSubmit *bool `json:"auto_submit,omitempty"`
+	Action               ENUMFILLTOTP `json:"action"`
+	AllowFailure         *bool        `json:"allow_failure,omitempty"`
+	Locator              string       `json:"locator"`
+	Secret               string       `json:"secret"`
+	AutoSubmit           *bool        `json:"auto_submit,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -210,7 +210,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAc
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsActionsInnerOneOf2) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -254,7 +254,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAc
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -268,7 +268,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationUsersInnerCredentialsAc
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -333,5 +333,3 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationUsersInnerCrede
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

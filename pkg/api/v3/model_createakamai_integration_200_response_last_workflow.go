@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"time"
 	"fmt"
+	"time"
 )
 
 // checks if the CreateakamaiIntegration200ResponseLastWorkflow type satisfies the MappedNullable interface at compile time
@@ -24,7 +24,7 @@ type CreateakamaiIntegration200ResponseLastWorkflow struct {
 	// The id of the workflow
 	Id string `json:"id"`
 	// The date and time the workflow was executed
-	CreatedAt time.Time `json:"createdAt"`
+	CreatedAt            time.Time `json:"createdAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -98,7 +98,7 @@ func (o *CreateakamaiIntegration200ResponseLastWorkflow) SetCreatedAt(v time.Tim
 }
 
 func (o CreateakamaiIntegration200ResponseLastWorkflow) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -131,10 +131,10 @@ func (o *CreateakamaiIntegration200ResponseLastWorkflow) UnmarshalJSON(data []by
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -196,5 +196,3 @@ func (v *NullableCreateakamaiIntegration200ResponseLastWorkflow) UnmarshalJSON(s
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

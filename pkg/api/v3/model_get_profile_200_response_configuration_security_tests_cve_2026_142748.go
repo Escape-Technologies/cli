@@ -19,8 +19,8 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationSecurityTestsCve202614
 
 // GetProfile200ResponseConfigurationSecurityTestsCve2026142748 struct for GetProfile200ResponseConfigurationSecurityTestsCve2026142748
 type GetProfile200ResponseConfigurationSecurityTestsCve2026142748 struct {
-	Skip *bool `json:"skip,omitempty"`
-	Asm *bool `json:"asm,omitempty"`
+	Skip                 *bool `json:"skip,omitempty"`
+	Asm                  *bool `json:"asm,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,7 +108,7 @@ func (o *GetProfile200ResponseConfigurationSecurityTestsCve2026142748) SetAsm(v 
 }
 
 func (o GetProfile200ResponseConfigurationSecurityTestsCve2026142748) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,5 +188,3 @@ func (v *NullableGetProfile200ResponseConfigurationSecurityTestsCve2026142748) U
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

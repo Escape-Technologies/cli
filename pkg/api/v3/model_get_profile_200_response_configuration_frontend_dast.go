@@ -19,19 +19,19 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationFrontendDast{}
 
 // GetProfile200ResponseConfigurationFrontendDast struct for GetProfile200ResponseConfigurationFrontendDast
 type GetProfile200ResponseConfigurationFrontendDast struct {
-	Hotstart []string `json:"hotstart,omitempty"`
+	Hotstart              []string                                                                                `json:"hotstart,omitempty"`
 	SecurityChecksEnabled []ENUMPROPERTIESCONFIGURATIONPROPERTIESFRONTENDDASTPROPERTIESSECURITYCHECKSENABLEDITEMS `json:"security_checks_enabled,omitempty"`
-	SinglePageWorker *bool `json:"single_page_worker,omitempty"`
-	ParallelWorkers *float32 `json:"parallel_workers,omitempty"`
-	CrawlingTuning *GetProfile200ResponseConfigurationFrontendDastCrawlingTuning `json:"crawling_tuning,omitempty"`
-	StaticCrawling *GetProfile200ResponseConfigurationFrontendDastStaticCrawling `json:"static_crawling,omitempty"`
-	LogoutDetection *GetProfile200ResponseConfigurationFrontendDastLogoutDetection `json:"logout_detection,omitempty"`
-	Scope *GetProfile200ResponseConfigurationFrontendDastScope `json:"scope,omitempty"`
-	InScopeOnly *bool `json:"in_scope_only,omitempty"`
-	AgenticCrawling *GetProfile200ResponseConfigurationFrontendDastAgenticCrawling `json:"agentic_crawling,omitempty"`
+	SinglePageWorker      *bool                                                                                   `json:"single_page_worker,omitempty"`
+	ParallelWorkers       *float32                                                                                `json:"parallel_workers,omitempty"`
+	CrawlingTuning        *GetProfile200ResponseConfigurationFrontendDastCrawlingTuning                           `json:"crawling_tuning,omitempty"`
+	StaticCrawling        *GetProfile200ResponseConfigurationFrontendDastStaticCrawling                           `json:"static_crawling,omitempty"`
+	LogoutDetection       *GetProfile200ResponseConfigurationFrontendDastLogoutDetection                          `json:"logout_detection,omitempty"`
+	Scope                 *GetProfile200ResponseConfigurationFrontendDastScope                                    `json:"scope,omitempty"`
+	InScopeOnly           *bool                                                                                   `json:"in_scope_only,omitempty"`
+	AgenticCrawling       *GetProfile200ResponseConfigurationFrontendDastAgenticCrawling                          `json:"agentic_crawling,omitempty"`
 	// Deprecated: use `maxDurationMinutes` on the profile instead.
 	// Deprecated
-	MaxDuration *float32 `json:"max_duration,omitempty"`
+	MaxDuration          *float32 `json:"max_duration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -410,7 +410,7 @@ func (o *GetProfile200ResponseConfigurationFrontendDast) SetMaxDuration(v float3
 }
 
 func (o GetProfile200ResponseConfigurationFrontendDast) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -526,5 +526,3 @@ func (v *NullableGetProfile200ResponseConfigurationFrontendDast) UnmarshalJSON(s
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

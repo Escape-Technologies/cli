@@ -21,11 +21,11 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationPresetsI
 
 // GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 struct for GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7
 type GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 struct {
-	Type ENUMCOGNITOUSERPASS `json:"type"`
-	Users []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf1UsersInner `json:"users"`
-	Region ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPRESETSITEMS7PROPERTIESREGION `json:"region"`
-	ClientId string `json:"client_id"`
-	ClientSecret *string `json:"client_secret,omitempty"`
+	Type                 ENUMCOGNITOUSERPASS                                                                        `json:"type"`
+	Users                []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf1UsersInner             `json:"users"`
+	Region               ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPRESETSITEMS7PROPERTIESREGION `json:"region"`
+	ClientId             string                                                                                     `json:"client_id"`
+	ClientSecret         *string                                                                                    `json:"client_secret,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 GetProf
 
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		Type json.RawMessage `json:"type"`
+		Type   json.RawMessage `json:"type"`
 		Region json.RawMessage `json:"region"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
@@ -216,7 +216,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) Set
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -259,7 +259,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) Unm
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -273,7 +273,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) Unm
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -338,5 +338,3 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationPresetsInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -23,7 +23,7 @@ type ProfileScheduleCreateInput struct {
 	// Recurring cron expression
 	Cron *string `json:"cron,omitempty"`
 	// When the schedule becomes active (ISO 8601)
-	StartAt *time.Time `json:"startAt,omitempty"`
+	StartAt              *time.Time `json:"startAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -111,7 +111,7 @@ func (o *ProfileScheduleCreateInput) SetStartAt(v time.Time) {
 }
 
 func (o ProfileScheduleCreateInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -191,5 +191,3 @@ func (v *NullableProfileScheduleCreateInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,7 +20,7 @@ type ListWorkflowExecutionsSortType string
 
 // List of ListWorkflowExecutionsSortType
 const (
-	LISTWORKFLOWEXECUTIONSSORTTYPE_CREATED_AT ListWorkflowExecutionsSortType = "CREATED_AT"
+	LISTWORKFLOWEXECUTIONSSORTTYPE_CREATED_AT   ListWorkflowExecutionsSortType = "CREATED_AT"
 	LISTWORKFLOWEXECUTIONSSORTTYPE_SCHEDULED_AT ListWorkflowExecutionsSortType = "SCHEDULED_AT"
 )
 
@@ -108,4 +108,3 @@ func (v *NullableListWorkflowExecutionsSortType) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

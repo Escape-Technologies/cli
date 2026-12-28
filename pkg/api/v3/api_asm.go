@@ -18,16 +18,15 @@ import (
 	"net/url"
 )
 
-
 // AsmAPIService AsmAPI service
 type AsmAPIService service
 
 type ApiListAsmScansRequest struct {
-	ctx context.Context
-	ApiService *AsmAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *AsmAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -64,24 +63,25 @@ ListAsmScans List ASM scans
 
 List Attack Surface Management scans of the organization, most recent first. Each entry exposes the scan status. Note that POST /asm/scans only acknowledges the request: the resulting scans are scheduled in the background and may not appear immediately.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListAsmScansRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListAsmScansRequest
 */
 func (a *AsmAPIService) ListAsmScans(ctx context.Context) ApiListAsmScansRequest {
 	return ApiListAsmScansRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListScans200Response
+//
+//	@return ListScans200Response
 func (a *AsmAPIService) ListAsmScansExecute(r ApiListAsmScansRequest) (*ListScans200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListScans200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListScans200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AsmAPIService.ListAsmScans")
@@ -167,8 +167,8 @@ func (a *AsmAPIService) ListAsmScansExecute(r ApiListAsmScansRequest) (*ListScan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -186,8 +186,8 @@ func (a *AsmAPIService) ListAsmScansExecute(r ApiListAsmScansRequest) (*ListScan
 }
 
 type ApiTriggerAsmScansRequest struct {
-	ctx context.Context
-	ApiService *AsmAPIService
+	ctx                    context.Context
+	ApiService             *AsmAPIService
 	triggerAsmScansRequest *TriggerAsmScansRequest
 }
 
@@ -205,24 +205,25 @@ TriggerAsmScans Trigger ASM scans
 
 Trigger Attack Surface Management scans on assets matching the given filter. If no filter is provided, scans all monitored assets.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiTriggerAsmScansRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiTriggerAsmScansRequest
 */
 func (a *AsmAPIService) TriggerAsmScans(ctx context.Context) ApiTriggerAsmScansRequest {
 	return ApiTriggerAsmScansRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return TriggerAsmScans200Response
+//
+//	@return TriggerAsmScans200Response
 func (a *AsmAPIService) TriggerAsmScansExecute(r ApiTriggerAsmScansRequest) (*TriggerAsmScans200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *TriggerAsmScans200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TriggerAsmScans200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AsmAPIService.TriggerAsmScans")
@@ -298,8 +299,8 @@ func (a *AsmAPIService) TriggerAsmScansExecute(r ApiTriggerAsmScansRequest) (*Tr
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

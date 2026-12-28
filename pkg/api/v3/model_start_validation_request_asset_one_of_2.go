@@ -21,21 +21,21 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf2{}
 
 // StartValidationRequestAssetOneOf2 struct for StartValidationRequestAssetOneOf2
 type StartValidationRequestAssetOneOf2 struct {
-	AssetClass ENUMHOST `json:"asset_class"`
-	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
-	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
-	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
-	AssetType ENUMIPV6 `json:"asset_type"`
-	Address string `json:"address"`
-	Favicon *string `json:"favicon,omitempty"`
-	OpenPorts []CreateAssetDNSRequestOpenPortsInner `json:"open_ports,omitempty"`
-	PortsInsights []float32 `json:"ports_insights,omitempty"`
-	PathsInsights []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
-	Private *bool `json:"private,omitempty"`
-	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
-	Organization *string `json:"organization,omitempty"`
-	Country *string `json:"country,omitempty"`
+	AssetClass           ENUMHOST                                  `json:"asset_class"`
+	ExtraMetadata        map[string]*interface{}                   `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key      *string                                   `json:"screenshot_s3_key,omitempty"`
+	Parents              []CreateAssetDNSRequestParentsInner       `json:"parents,omitempty"`
+	Childrens            []CreateAssetDNSRequestParentsInner       `json:"childrens,omitempty"`
+	AssetType            ENUMIPV6                                  `json:"asset_type"`
+	Address              string                                    `json:"address"`
+	Favicon              *string                                   `json:"favicon,omitempty"`
+	OpenPorts            []CreateAssetDNSRequestOpenPortsInner     `json:"open_ports,omitempty"`
+	PortsInsights        []float32                                 `json:"ports_insights,omitempty"`
+	PathsInsights        []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
+	Private              *bool                                     `json:"private,omitempty"`
+	ThirdParty           *ENUMPROPERTIESTHIRDPARTY                 `json:"third_party,omitempty"`
+	Organization         *string                                   `json:"organization,omitempty"`
+	Country              *string                                   `json:"country,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,7 +44,7 @@ type _StartValidationRequestAssetOneOf2 StartValidationRequestAssetOneOf2
 func (o *StartValidationRequestAssetOneOf2) validateStringEnumValues(data []byte) error {
 	var fields struct {
 		AssetClass json.RawMessage `json:"asset_class"`
-		AssetType json.RawMessage `json:"asset_type"`
+		AssetType  json.RawMessage `json:"asset_type"`
 		ThirdParty json.RawMessage `json:"third_party,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
@@ -566,7 +566,7 @@ func (o *StartValidationRequestAssetOneOf2) SetCountry(v string) {
 }
 
 func (o StartValidationRequestAssetOneOf2) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -640,7 +640,7 @@ func (o *StartValidationRequestAssetOneOf2) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -654,7 +654,7 @@ func (o *StartValidationRequestAssetOneOf2) UnmarshalJSON(data []byte) (err erro
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -729,5 +729,3 @@ func (v *NullableStartValidationRequestAssetOneOf2) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

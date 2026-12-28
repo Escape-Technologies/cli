@@ -15,10 +15,9 @@ import (
 	"fmt"
 )
 
-
 // WorkflowFilter Custom filter matching the workflow trigger target.
 type WorkflowFilter struct {
-	WorkflowFilterAnyOf *WorkflowFilterAnyOf
+	WorkflowFilterAnyOf  *WorkflowFilterAnyOf
 	WorkflowFilterAnyOf1 *WorkflowFilterAnyOf1
 	WorkflowFilterAnyOf2 *WorkflowFilterAnyOf2
 	WorkflowFilterAnyOf3 *WorkflowFilterAnyOf3
@@ -35,7 +34,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf)
 	if err == nil {
 		jsonWorkflowFilterAnyOf, _ := json.Marshal(dst.WorkflowFilterAnyOf)
 		if string(jsonWorkflowFilterAnyOf) == "{}" { // empty struct
@@ -48,7 +47,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf1
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf1);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf1)
 	if err == nil {
 		jsonWorkflowFilterAnyOf1, _ := json.Marshal(dst.WorkflowFilterAnyOf1)
 		if string(jsonWorkflowFilterAnyOf1) == "{}" { // empty struct
@@ -61,7 +60,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf2
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf2);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf2)
 	if err == nil {
 		jsonWorkflowFilterAnyOf2, _ := json.Marshal(dst.WorkflowFilterAnyOf2)
 		if string(jsonWorkflowFilterAnyOf2) == "{}" { // empty struct
@@ -74,7 +73,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf3
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf3);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf3)
 	if err == nil {
 		jsonWorkflowFilterAnyOf3, _ := json.Marshal(dst.WorkflowFilterAnyOf3)
 		if string(jsonWorkflowFilterAnyOf3) == "{}" { // empty struct
@@ -87,7 +86,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf4
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf4);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf4)
 	if err == nil {
 		jsonWorkflowFilterAnyOf4, _ := json.Marshal(dst.WorkflowFilterAnyOf4)
 		if string(jsonWorkflowFilterAnyOf4) == "{}" { // empty struct
@@ -100,7 +99,7 @@ func (dst *WorkflowFilter) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into WorkflowFilterAnyOf5
-	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf5);
+	err = json.Unmarshal(data, &dst.WorkflowFilterAnyOf5)
 	if err == nil {
 		jsonWorkflowFilterAnyOf5, _ := json.Marshal(dst.WorkflowFilterAnyOf5)
 		if string(jsonWorkflowFilterAnyOf5) == "{}" { // empty struct
@@ -144,7 +143,6 @@ func (src WorkflowFilter) MarshalJSON() ([]byte, error) {
 	return nil, nil // no data in anyOf schemas
 }
 
-
 type NullableWorkflowFilter struct {
 	value *WorkflowFilter
 	isSet bool
@@ -180,5 +178,3 @@ func (v *NullableWorkflowFilter) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

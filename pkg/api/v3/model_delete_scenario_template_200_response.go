@@ -20,7 +20,7 @@ var _ MappedNullable = &DeleteScenarioTemplate200Response{}
 
 // DeleteScenarioTemplate200Response struct for DeleteScenarioTemplate200Response
 type DeleteScenarioTemplate200Response struct {
-	Deleted ENUMTRUE `json:"deleted"`
+	Deleted              ENUMTRUE `json:"deleted"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -69,7 +69,7 @@ func (o *DeleteScenarioTemplate200Response) SetDeleted(v ENUMTRUE) {
 }
 
 func (o DeleteScenarioTemplate200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -100,10 +100,10 @@ func (o *DeleteScenarioTemplate200Response) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -164,5 +164,3 @@ func (v *NullableDeleteScenarioTemplate200Response) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"time"
 	"fmt"
+	"time"
 )
 
 // checks if the GetMe200ResponseOrganization type satisfies the MappedNullable interface at compile time
@@ -32,7 +32,7 @@ type GetMe200ResponseOrganization struct {
 	// The date and time the current subscription or trial expires
 	ExpiresAt time.Time `json:"expiresAt"`
 	// Whether Escape collects product analytics for the organization. Only Escape can turn it off, on request.
-	Analytics bool `json:"analytics"`
+	Analytics            bool `json:"analytics"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -206,7 +206,7 @@ func (o *GetMe200ResponseOrganization) SetAnalytics(v bool) {
 }
 
 func (o GetMe200ResponseOrganization) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -247,10 +247,10 @@ func (o *GetMe200ResponseOrganization) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -316,5 +316,3 @@ func (v *NullableGetMe200ResponseOrganization) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

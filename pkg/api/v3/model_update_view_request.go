@@ -28,9 +28,9 @@ type UpdateViewRequest struct {
 	// The new column IDs of the view. Pass null to clear them.
 	Columns []string `json:"columns,omitempty"`
 	// The new group-by keys of the view. Pass null to clear them.
-	GroupBy []string `json:"groupBy,omitempty"`
-	Sort *ViewSortInput `json:"sort,omitempty"`
-	GroupSort *ViewSortInput `json:"groupSort,omitempty"`
+	GroupBy              []string       `json:"groupBy,omitempty"`
+	Sort                 *ViewSortInput `json:"sort,omitempty"`
+	GroupSort            *ViewSortInput `json:"groupSort,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -278,7 +278,7 @@ func (o *UpdateViewRequest) SetGroupSort(v ViewSortInput) {
 }
 
 func (o UpdateViewRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -378,5 +378,3 @@ func (v *NullableUpdateViewRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

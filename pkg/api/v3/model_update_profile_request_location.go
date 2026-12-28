@@ -15,10 +15,9 @@ import (
 	"fmt"
 )
 
-
 // UpdateProfileRequestLocation Location for the pentest: either a proxy UUID or a region shortcut (AI pentest profiles only)
 type UpdateProfileRequestLocation struct {
-	UpdateProfileRequestLocationAnyOf *UpdateProfileRequestLocationAnyOf
+	UpdateProfileRequestLocationAnyOf  *UpdateProfileRequestLocationAnyOf
 	UpdateProfileRequestLocationAnyOf1 *UpdateProfileRequestLocationAnyOf1
 }
 
@@ -26,7 +25,7 @@ type UpdateProfileRequestLocation struct {
 func (dst *UpdateProfileRequestLocation) UnmarshalJSON(data []byte) error {
 	var err error
 	// try to unmarshal JSON data into UpdateProfileRequestLocationAnyOf
-	err = json.Unmarshal(data, &dst.UpdateProfileRequestLocationAnyOf);
+	err = json.Unmarshal(data, &dst.UpdateProfileRequestLocationAnyOf)
 	if err == nil {
 		jsonUpdateProfileRequestLocationAnyOf, _ := json.Marshal(dst.UpdateProfileRequestLocationAnyOf)
 		if string(jsonUpdateProfileRequestLocationAnyOf) == "{}" { // empty struct
@@ -39,7 +38,7 @@ func (dst *UpdateProfileRequestLocation) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into UpdateProfileRequestLocationAnyOf1
-	err = json.Unmarshal(data, &dst.UpdateProfileRequestLocationAnyOf1);
+	err = json.Unmarshal(data, &dst.UpdateProfileRequestLocationAnyOf1)
 	if err == nil {
 		jsonUpdateProfileRequestLocationAnyOf1, _ := json.Marshal(dst.UpdateProfileRequestLocationAnyOf1)
 		if string(jsonUpdateProfileRequestLocationAnyOf1) == "{}" { // empty struct
@@ -66,7 +65,6 @@ func (src UpdateProfileRequestLocation) MarshalJSON() ([]byte, error) {
 
 	return nil, nil // no data in anyOf schemas
 }
-
 
 type NullableUpdateProfileRequestLocation struct {
 	value *UpdateProfileRequestLocation
@@ -103,5 +101,3 @@ func (v *NullableUpdateProfileRequestLocation) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

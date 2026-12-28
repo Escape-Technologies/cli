@@ -19,8 +19,8 @@ var _ MappedNullable = &CreatekeeperIntegrationRequestParameters{}
 
 // CreatekeeperIntegrationRequestParameters The parameters of the integration
 type CreatekeeperIntegrationRequestParameters struct {
-	Config *string `json:"config,omitempty"`
-	OneTimeToken *string `json:"one_time_token,omitempty"`
+	Config               *string `json:"config,omitempty"`
+	OneTimeToken         *string `json:"one_time_token,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,7 +108,7 @@ func (o *CreatekeeperIntegrationRequestParameters) SetOneTimeToken(v string) {
 }
 
 func (o CreatekeeperIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,5 +188,3 @@ func (v *NullableCreatekeeperIntegrationRequestParameters) UnmarshalJSON(src []b
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

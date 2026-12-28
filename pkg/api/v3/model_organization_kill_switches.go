@@ -27,7 +27,7 @@ type OrganizationKillSwitches struct {
 	// Read-only: whether Network Pentesting scans are disabled for the organization
 	NetworkPentest bool `json:"networkPentest"`
 	// Read-only: whether ASM scans are disabled for the organization
-	Asm bool `json:"asm"`
+	Asm                  bool `json:"asm"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -151,7 +151,7 @@ func (o *OrganizationKillSwitches) SetAsm(v bool) {
 }
 
 func (o OrganizationKillSwitches) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,10 +188,10 @@ func (o *OrganizationKillSwitches) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -255,5 +255,3 @@ func (v *NullableOrganizationKillSwitches) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

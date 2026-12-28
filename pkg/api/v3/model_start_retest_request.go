@@ -23,11 +23,11 @@ type StartRetestRequest struct {
 	// The profile ID to retest
 	ProfileId string `json:"profileId"`
 	// Explicit issue IDs to retest. Provide this or filter, not both.
-	IssueIds []string `json:"issueIds,omitempty"`
-	Filter *StartRetestRequestFilter `json:"filter,omitempty"`
+	IssueIds []string                  `json:"issueIds,omitempty"`
+	Filter   *StartRetestRequestFilter `json:"filter,omitempty"`
 	// Optional operator context for the retest agents
-	Context *string `json:"context,omitempty"`
-	Initiator *ENUMPROPERTIESINITIATOR `json:"initiator,omitempty"`
+	Context              *string                  `json:"context,omitempty"`
+	Initiator            *ENUMPROPERTIESINITIATOR `json:"initiator,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -204,7 +204,7 @@ func (o *StartRetestRequest) SetInitiator(v ENUMPROPERTIESINITIATOR) {
 }
 
 func (o StartRetestRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -247,10 +247,10 @@ func (o *StartRetestRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -315,5 +315,3 @@ func (v *NullableStartRetestRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

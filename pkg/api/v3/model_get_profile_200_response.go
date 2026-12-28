@@ -31,8 +31,8 @@ type GetProfile200Response struct {
 	// The date and time the profile was created
 	CreatedAt string `json:"createdAt"`
 	// The date and time the profile was updated
-	UpdatedAt string `json:"updatedAt"`
-	Schedule *ProfileSchedule `json:"schedule,omitempty"`
+	UpdatedAt string           `json:"updatedAt"`
+	Schedule  *ProfileSchedule `json:"schedule,omitempty"`
 	// Deprecated: use `schedule.cron` instead.
 	// Deprecated
 	Cron *string `json:"cron,omitempty"`
@@ -43,28 +43,28 @@ type GetProfile200Response struct {
 	// The coverage of the profile
 	Coverage *float32 `json:"coverage,omitempty"`
 	// Maximum scan duration in minutes.
-	MaxDurationMinutes *int `json:"maxDurationMinutes,omitempty"`
-	Configuration GetProfile200ResponseConfiguration `json:"configuration"`
+	MaxDurationMinutes *int                               `json:"maxDurationMinutes,omitempty"`
+	Configuration      GetProfile200ResponseConfiguration `json:"configuration"`
 	// Schema asset id derived from the first `extraAssets` entry with class SCHEMA, a request hint when the link is not yet visible in `extraAssets` (e.g. immediately after a mutation), or the legacy `assetSchemaId` while migration/backfill is incomplete.
 	SchemaAssetId *string `json:"schemaAssetId,omitempty"`
 	// Assets linked to the profile, including API schemas (`class === \"SCHEMA\"`). A profile can reference multiple schema assets; every schema is used by scans.
 	ExtraAssets []ProfileExtraAsset `json:"extraAssets"`
-	Asset AssetDetailed `json:"asset"`
+	Asset       AssetDetailed       `json:"asset"`
 	// The ID of the last scan of the profile
 	LastScanId *string `json:"lastScanId,omitempty"`
 	// The ID of the last successful scan of the profile
-	LastSuccessfulScanId *string `json:"lastSuccessfulScanId,omitempty"`
-	LastScan *ScanDetailed `json:"lastScan,omitempty"`
-	LastSuccessfulScan *ScanDetailed `json:"lastSuccessfulScan,omitempty"`
+	LastSuccessfulScanId *string       `json:"lastSuccessfulScanId,omitempty"`
+	LastScan             *ScanDetailed `json:"lastScan,omitempty"`
+	LastSuccessfulScan   *ScanDetailed `json:"lastSuccessfulScan,omitempty"`
 	// Deprecated
 	LastResourceScan *ScanDetailed1 `json:"lastResourceScan,omitempty"`
 	// Deprecated
 	LastSuccessfulResourceScan *ScanDetailed1 `json:"lastSuccessfulResourceScan,omitempty"`
 	// The risks of the profile
-	Risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks"`
-	Statistics StatisticsDetailed `json:"statistics"`
-	Pentest *ProfilePentest `json:"pentest,omitempty"`
-	Links ProfileSummarizedLinks `json:"links"`
+	Risks                []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks"`
+	Statistics           StatisticsDetailed                                           `json:"statistics"`
+	Pentest              *ProfilePentest                                              `json:"pentest,omitempty"`
+	Links                ProfileSummarizedLinks                                       `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -845,7 +845,7 @@ func (o *GetProfile200Response) SetLinks(v ProfileSummarizedLinks) {
 }
 
 func (o GetProfile200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -940,10 +940,10 @@ func (o *GetProfile200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -1029,5 +1029,3 @@ func (v *NullableGetProfile200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

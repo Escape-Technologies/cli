@@ -19,11 +19,11 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingServiceNow1Parameters{}
 
 // CreateExportWorkflowActionUsingServiceNow1Parameters struct for CreateExportWorkflowActionUsingServiceNow1Parameters
 type CreateExportWorkflowActionUsingServiceNow1Parameters struct {
-	PropertiesMapping []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInner `json:"propertiesMapping,omitempty"`
+	PropertiesMapping       []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInner       `json:"propertiesMapping,omitempty"`
 	StaticPropertiesMapping []CreateExportWorkflowActionUsingServiceNowParametersStaticPropertiesMappingInner `json:"staticPropertiesMapping,omitempty"`
-	StatusMapping *CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping `json:"statusMapping,omitempty"`
-	Resolution *CreateExportWorkflowActionUsingServiceNow1ParametersResolution `json:"resolution,omitempty"`
-	AdditionalProperties map[string]interface{}
+	StatusMapping           *CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping                `json:"statusMapping,omitempty"`
+	Resolution              *CreateExportWorkflowActionUsingServiceNow1ParametersResolution                   `json:"resolution,omitempty"`
+	AdditionalProperties    map[string]interface{}
 }
 
 type _CreateExportWorkflowActionUsingServiceNow1Parameters CreateExportWorkflowActionUsingServiceNow1Parameters
@@ -174,7 +174,7 @@ func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) SetResolution(v C
 }
 
 func (o CreateExportWorkflowActionUsingServiceNow1Parameters) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -262,5 +262,3 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNow1Parameters) Unmarshal
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

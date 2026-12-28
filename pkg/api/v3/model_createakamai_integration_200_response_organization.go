@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateakamaiIntegration200ResponseOrganization{}
 
 // CreateakamaiIntegration200ResponseOrganization Deprecated. Use `organizationId` instead.
 type CreateakamaiIntegration200ResponseOrganization struct {
-	Id string `json:"id"`
+	Id                   string `json:"id"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -69,7 +69,7 @@ func (o *CreateakamaiIntegration200ResponseOrganization) SetId(v string) {
 }
 
 func (o CreateakamaiIntegration200ResponseOrganization) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -100,10 +100,10 @@ func (o *CreateakamaiIntegration200ResponseOrganization) UnmarshalJSON(data []by
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -164,5 +164,3 @@ func (v *NullableCreateakamaiIntegration200ResponseOrganization) UnmarshalJSON(s
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

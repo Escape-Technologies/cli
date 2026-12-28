@@ -20,10 +20,10 @@ type ListScanTargetsSortType string
 
 // List of ListScanTargetsSortType
 const (
-	LISTSCANTARGETSSORTTYPE_CREATED_AT ListScanTargetsSortType = "CREATED_AT"
+	LISTSCANTARGETSSORTTYPE_CREATED_AT   ListScanTargetsSortType = "CREATED_AT"
 	LISTSCANTARGETSSORTTYPE_ISSUES_COUNT ListScanTargetsSortType = "ISSUES_COUNT"
-	LISTSCANTARGETSSORTTYPE_NAME ListScanTargetsSortType = "NAME"
-	LISTSCANTARGETSSORTTYPE_TYPE ListScanTargetsSortType = "TYPE"
+	LISTSCANTARGETSSORTTYPE_NAME         ListScanTargetsSortType = "NAME"
+	LISTSCANTARGETSSORTTYPE_TYPE         ListScanTargetsSortType = "TYPE"
 )
 
 // All allowed values of ListScanTargetsSortType enum
@@ -112,4 +112,3 @@ func (v *NullableListScanTargetsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

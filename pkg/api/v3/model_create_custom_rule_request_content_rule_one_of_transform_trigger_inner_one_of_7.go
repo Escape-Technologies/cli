@@ -21,10 +21,10 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfTransformTriggerI
 
 // CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7 struct for CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7
 type CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7 struct {
-	Type *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Type `json:"type,omitempty"`
-	Name *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Name `json:"name,omitempty"`
-	Value *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Name `json:"value,omitempty"`
-	If ENUMREQUESTOBJECT `json:"if"`
+	Type                 *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Type `json:"type,omitempty"`
+	Name                 *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Name `json:"name,omitempty"`
+	Value                *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7Name `json:"value,omitempty"`
+	If                   ENUMREQUESTOBJECT                                                       `json:"if"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -191,7 +191,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7) Set
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -234,7 +234,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7) Unm
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -248,7 +248,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf7) Unm
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -312,5 +312,3 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

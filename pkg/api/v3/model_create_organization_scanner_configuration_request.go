@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateOrganizationScannerConfigurationRequest{}
 // CreateOrganizationScannerConfigurationRequest struct for CreateOrganizationScannerConfigurationRequest
 type CreateOrganizationScannerConfigurationRequest struct {
 	// The organization-wide scanner configuration content. Defaults to an empty object.
-	Content map[string]*interface{} `json:"content,omitempty"`
+	Content              map[string]*interface{} `json:"content,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -76,7 +76,7 @@ func (o *CreateOrganizationScannerConfigurationRequest) SetContent(v map[string]
 }
 
 func (o CreateOrganizationScannerConfigurationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -152,5 +152,3 @@ func (v *NullableCreateOrganizationScannerConfigurationRequest) UnmarshalJSON(sr
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

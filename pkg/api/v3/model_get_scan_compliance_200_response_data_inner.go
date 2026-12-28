@@ -24,7 +24,7 @@ type GetScanCompliance200ResponseDataInner struct {
 	// Whether this framework is enabled for the organization
 	Enabled bool `json:"enabled"`
 	// List of failed compliance item identifiers
-	FailedItems []string `json:"failedItems"`
+	FailedItems          []string `json:"failedItems"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -123,7 +123,7 @@ func (o *GetScanCompliance200ResponseDataInner) SetFailedItems(v []string) {
 }
 
 func (o GetScanCompliance200ResponseDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -158,10 +158,10 @@ func (o *GetScanCompliance200ResponseDataInner) UnmarshalJSON(data []byte) (err 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -224,5 +224,3 @@ func (v *NullableGetScanCompliance200ResponseDataInner) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

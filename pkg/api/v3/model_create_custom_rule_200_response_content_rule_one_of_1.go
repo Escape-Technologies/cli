@@ -21,12 +21,12 @@ var _ MappedNullable = &CreateCustomRule200ResponseContentRuleOneOf1{}
 
 // CreateCustomRule200ResponseContentRuleOneOf1 struct for CreateCustomRule200ResponseContentRuleOneOf1
 type CreateCustomRule200ResponseContentRuleOneOf1 struct {
-	Id string `json:"id"`
-	Alert CreateCustomRuleRequestContentRuleOneOfAlert `json:"alert"`
-	Type ENUMWEBAPP `json:"type"`
-	Seed []CreateCustomRuleRequestContentRuleOneOf1SeedInner `json:"seed"`
-	Detect []CreateCustomRuleRequestContentRuleOneOf1DetectInner `json:"detect"`
-	Extractors []interface{} `json:"extractors,omitempty"`
+	Id                   string                                                `json:"id"`
+	Alert                CreateCustomRuleRequestContentRuleOneOfAlert          `json:"alert"`
+	Type                 ENUMWEBAPP                                            `json:"type"`
+	Seed                 []CreateCustomRuleRequestContentRuleOneOf1SeedInner   `json:"seed"`
+	Detect               []CreateCustomRuleRequestContentRuleOneOf1DetectInner `json:"detect"`
+	Extractors           []interface{}                                         `json:"extractors,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -229,7 +229,7 @@ func (o *CreateCustomRule200ResponseContentRuleOneOf1) SetExtractors(v []interfa
 }
 
 func (o CreateCustomRule200ResponseContentRuleOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -274,7 +274,7 @@ func (o *CreateCustomRule200ResponseContentRuleOneOf1) UnmarshalJSON(data []byte
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -288,7 +288,7 @@ func (o *CreateCustomRule200ResponseContentRuleOneOf1) UnmarshalJSON(data []byte
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -354,5 +354,3 @@ func (v *NullableCreateCustomRule200ResponseContentRuleOneOf1) UnmarshalJSON(src
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

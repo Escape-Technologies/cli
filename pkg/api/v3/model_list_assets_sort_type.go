@@ -20,15 +20,15 @@ type ListAssetsSortType string
 
 // List of ListAssetsSortType
 const (
-	LISTASSETSSORTTYPE_DOMAIN ListAssetsSortType = "DOMAIN"
+	LISTASSETSSORTTYPE_DOMAIN          ListAssetsSortType = "DOMAIN"
 	LISTASSETSSORTTYPE_ENDPOINTS_COUNT ListAssetsSortType = "ENDPOINTS_COUNT"
-	LISTASSETSSORTTYPE_FIRST_SEEN ListAssetsSortType = "FIRST_SEEN"
-	LISTASSETSSORTTYPE_LAST_SEEN ListAssetsSortType = "LAST_SEEN"
-	LISTASSETSSORTTYPE_NAME ListAssetsSortType = "NAME"
-	LISTASSETSSORTTYPE_PORTS ListAssetsSortType = "PORTS"
-	LISTASSETSSORTTYPE_SEVERITY ListAssetsSortType = "SEVERITY"
-	LISTASSETSSORTTYPE_TYPE ListAssetsSortType = "TYPE"
-	LISTASSETSSORTTYPE_USED_BY_COUNT ListAssetsSortType = "USED_BY_COUNT"
+	LISTASSETSSORTTYPE_FIRST_SEEN      ListAssetsSortType = "FIRST_SEEN"
+	LISTASSETSSORTTYPE_LAST_SEEN       ListAssetsSortType = "LAST_SEEN"
+	LISTASSETSSORTTYPE_NAME            ListAssetsSortType = "NAME"
+	LISTASSETSSORTTYPE_PORTS           ListAssetsSortType = "PORTS"
+	LISTASSETSSORTTYPE_SEVERITY        ListAssetsSortType = "SEVERITY"
+	LISTASSETSSORTTYPE_TYPE            ListAssetsSortType = "TYPE"
+	LISTASSETSSORTTYPE_USED_BY_COUNT   ListAssetsSortType = "USED_BY_COUNT"
 )
 
 // All allowed values of ListAssetsSortType enum
@@ -122,4 +122,3 @@ func (v *NullableListAssetsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

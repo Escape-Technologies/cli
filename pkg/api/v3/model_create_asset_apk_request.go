@@ -21,19 +21,19 @@ var _ MappedNullable = &CreateAssetAPKRequest{}
 // CreateAssetAPKRequest struct for CreateAssetAPKRequest
 type CreateAssetAPKRequest struct {
 	// The list of project IDs bind the asset on.
-	ProjectIds []string `json:"projectIds,omitempty"`
-	Name string `json:"name"`
-	AssetClass ENUMMOBILEAPP `json:"asset_class"`
-	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
-	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
-	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
-	AssetType ENUMAPK `json:"asset_type"`
-	Key string `json:"key"`
-	S3Key string `json:"s3_key"`
-	Filename *string `json:"filename,omitempty"`
-	Hash *string `json:"hash,omitempty"`
-	BundleId *string `json:"bundle_id,omitempty"`
+	ProjectIds           []string                            `json:"projectIds,omitempty"`
+	Name                 string                              `json:"name"`
+	AssetClass           ENUMMOBILEAPP                       `json:"asset_class"`
+	ExtraMetadata        map[string]*interface{}             `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key      *string                             `json:"screenshot_s3_key,omitempty"`
+	Parents              []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens            []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType            ENUMAPK                             `json:"asset_type"`
+	Key                  string                              `json:"key"`
+	S3Key                string                              `json:"s3_key"`
+	Filename             *string                             `json:"filename,omitempty"`
+	Hash                 *string                             `json:"hash,omitempty"`
+	BundleId             *string                             `json:"bundle_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -438,7 +438,7 @@ func (o *CreateAssetAPKRequest) SetBundleId(v string) {
 }
 
 func (o CreateAssetAPKRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -501,10 +501,10 @@ func (o *CreateAssetAPKRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -577,5 +577,3 @@ func (v *NullableCreateAssetAPKRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

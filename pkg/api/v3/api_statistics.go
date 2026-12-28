@@ -18,12 +18,11 @@ import (
 	"net/url"
 )
 
-
 // StatisticsAPIService StatisticsAPI service
 type StatisticsAPIService service
 
 type ApiGetStatisticsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *StatisticsAPIService
 }
 
@@ -36,24 +35,25 @@ GetStatistics Get organization statistics
 
 Get a high-level overview of the organization security posture: application count, asset count, and open issue counts by severity.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetStatisticsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetStatisticsRequest
 */
 func (a *StatisticsAPIService) GetStatistics(ctx context.Context) ApiGetStatisticsRequest {
 	return ApiGetStatisticsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetStatistics200Response
+//
+//	@return GetStatistics200Response
 func (a *StatisticsAPIService) GetStatisticsExecute(r ApiGetStatisticsRequest) (*GetStatistics200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetStatistics200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetStatistics200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticsAPIService.GetStatistics")
@@ -136,10 +136,10 @@ func (a *StatisticsAPIService) GetStatisticsExecute(r ApiGetStatisticsRequest) (
 }
 
 type ApiGetStatisticsEndpointsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *StatisticsAPIService
-	source *string
-	projectId *string
+	source     *string
+	projectId  *string
 }
 
 // Product line to scope the statistics to
@@ -163,24 +163,25 @@ GetStatisticsEndpoints Get endpoint coverage statistics
 
 Get endpoint coverage statistics for the organization: the number of covered API routes, GraphQL resolvers, and web pages. Scope by product line (source) and optionally by project.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetStatisticsEndpointsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetStatisticsEndpointsRequest
 */
 func (a *StatisticsAPIService) GetStatisticsEndpoints(ctx context.Context) ApiGetStatisticsEndpointsRequest {
 	return ApiGetStatisticsEndpointsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetStatisticsEndpoints200Response
+//
+//	@return GetStatisticsEndpoints200Response
 func (a *StatisticsAPIService) GetStatisticsEndpointsExecute(r ApiGetStatisticsEndpointsRequest) (*GetStatisticsEndpoints200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetStatisticsEndpoints200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetStatisticsEndpoints200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticsAPIService.GetStatisticsEndpoints")
@@ -269,10 +270,10 @@ func (a *StatisticsAPIService) GetStatisticsEndpointsExecute(r ApiGetStatisticsE
 }
 
 type ApiGetStatisticsIssuesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *StatisticsAPIService
-	source *string
-	projectId *string
+	source     *string
+	projectId  *string
 }
 
 // Product line to scope the statistics to
@@ -296,24 +297,25 @@ GetStatisticsIssues Get issue security KPIs
 
 Get issue security KPIs for the organization: open count, remediated count (last 30 days), average time to resolve (MTTR in days), and grouped counts by status and severity. Scope by product line (source) and optionally by project.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetStatisticsIssuesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetStatisticsIssuesRequest
 */
 func (a *StatisticsAPIService) GetStatisticsIssues(ctx context.Context) ApiGetStatisticsIssuesRequest {
 	return ApiGetStatisticsIssuesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetStatisticsIssues200Response
+//
+//	@return GetStatisticsIssues200Response
 func (a *StatisticsAPIService) GetStatisticsIssuesExecute(r ApiGetStatisticsIssuesRequest) (*GetStatisticsIssues200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetStatisticsIssues200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetStatisticsIssues200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticsAPIService.GetStatisticsIssues")
@@ -402,11 +404,11 @@ func (a *StatisticsAPIService) GetStatisticsIssuesExecute(r ApiGetStatisticsIssu
 }
 
 type ApiGetStatisticsTrendsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *StatisticsAPIService
-	start *string
-	end *string
-	interval *string
+	start      *string
+	end        *string
+	interval   *string
 	projectIds *GetIssueFunnelProjectIdsParameter
 }
 
@@ -443,24 +445,25 @@ GetStatisticsTrends Get security trend time series
 
 Get time-bucketed security trends for the organization over the half-open window [start, end): open vs resolved issue counts, and average API health scores. Both series share the same ordered bucket grid, so index i refers to the same bucket x. Filter by project IDs.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetStatisticsTrendsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetStatisticsTrendsRequest
 */
 func (a *StatisticsAPIService) GetStatisticsTrends(ctx context.Context) ApiGetStatisticsTrendsRequest {
 	return ApiGetStatisticsTrendsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetStatisticsTrends200Response
+//
+//	@return GetStatisticsTrends200Response
 func (a *StatisticsAPIService) GetStatisticsTrendsExecute(r ApiGetStatisticsTrendsRequest) (*GetStatisticsTrends200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetStatisticsTrends200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetStatisticsTrends200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "StatisticsAPIService.GetStatisticsTrends")

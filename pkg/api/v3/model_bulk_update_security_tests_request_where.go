@@ -34,7 +34,7 @@ type BulkUpdateSecurityTestsRequestWhere struct {
 	// Filter by compliance frameworks
 	Compliances []ENUMPROPERTIESISSUEPROPERTIESCOMPLIANCEITEMSPROPERTIESCOMPLIANCE `json:"compliances,omitempty"`
 	// Filter by compliance items
-	ComplianceItems []string `json:"complianceItems,omitempty"`
+	ComplianceItems      []string `json:"complianceItems,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -314,7 +314,7 @@ func (o *BulkUpdateSecurityTestsRequestWhere) SetComplianceItems(v []string) {
 }
 
 func (o BulkUpdateSecurityTestsRequestWhere) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -418,5 +418,3 @@ func (v *NullableBulkUpdateSecurityTestsRequestWhere) UnmarshalJSON(src []byte) 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

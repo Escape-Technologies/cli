@@ -25,10 +25,10 @@ type ViewDetail struct {
 	// The name of the view.
 	Name string `json:"name"`
 	// The managed view key, or null for user-created views.
-	Key *string `json:"key,omitempty"`
+	Key    *string                                               `json:"key,omitempty"`
 	Target ENUMPROPERTIESDATAITEMSPROPERTIESVIEWPROPERTIESTARGET `json:"target"`
 	// The position of the view in the list.
-	Order int `json:"order"`
+	Order   int                `json:"order"`
 	Project *ViewDetailProject `json:"project,omitempty"`
 	// The stored filters of the view.
 	Filters map[string]*interface{} `json:"filters,omitempty"`
@@ -37,9 +37,9 @@ type ViewDetail struct {
 	// The stored column IDs.
 	Columns []string `json:"columns"`
 	// The stored group-by keys.
-	GroupBy []string `json:"groupBy"`
-	Sort *ViewSort `json:"sort,omitempty"`
-	GroupSort *ViewSort `json:"groupSort,omitempty"`
+	GroupBy              []string  `json:"groupBy"`
+	Sort                 *ViewSort `json:"sort,omitempty"`
+	GroupSort            *ViewSort `json:"groupSort,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -398,7 +398,7 @@ func (o *ViewDetail) SetGroupSort(v ViewSort) {
 }
 
 func (o ViewDetail) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -456,10 +456,10 @@ func (o *ViewDetail) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -531,5 +531,3 @@ func (v *NullableViewDetail) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

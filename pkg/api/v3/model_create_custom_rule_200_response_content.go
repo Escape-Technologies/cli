@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateCustomRule200ResponseContent{}
 
 // CreateCustomRule200ResponseContent Detailed information about a custom rule
 type CreateCustomRule200ResponseContent struct {
-	Rule CreateCustomRule200ResponseContentRule `json:"rule"`
+	Rule                 CreateCustomRule200ResponseContentRule `json:"rule"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -69,7 +69,7 @@ func (o *CreateCustomRule200ResponseContent) SetRule(v CreateCustomRule200Respon
 }
 
 func (o CreateCustomRule200ResponseContent) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -100,10 +100,10 @@ func (o *CreateCustomRule200ResponseContent) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -164,5 +164,3 @@ func (v *NullableCreateCustomRule200ResponseContent) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

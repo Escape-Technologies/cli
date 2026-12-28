@@ -21,9 +21,9 @@ type ProblemsSortType string
 // List of ProblemsSortType
 const (
 	PROBLEMSSORTTYPE_LAST_SCAN ProblemsSortType = "LAST_SCAN"
-	PROBLEMSSORTTYPE_NAME ProblemsSortType = "NAME"
-	PROBLEMSSORTTYPE_SCORE ProblemsSortType = "SCORE"
-	PROBLEMSSORTTYPE_SEVERITY ProblemsSortType = "SEVERITY"
+	PROBLEMSSORTTYPE_NAME      ProblemsSortType = "NAME"
+	PROBLEMSSORTTYPE_SCORE     ProblemsSortType = "SCORE"
+	PROBLEMSSORTTYPE_SEVERITY  ProblemsSortType = "SEVERITY"
 )
 
 // All allowed values of ProblemsSortType enum
@@ -112,4 +112,3 @@ func (v *NullableProblemsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

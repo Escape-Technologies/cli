@@ -21,8 +21,8 @@ var _ MappedNullable = &CreateAIChatMessageRequest{}
 // CreateAIChatMessageRequest struct for CreateAIChatMessageRequest
 type CreateAIChatMessageRequest struct {
 	// The content of the user message
-	Content string `json:"content"`
-	Template *ENUMPROPERTIESTEMPLATE `json:"template,omitempty"`
+	Content              string                  `json:"content"`
+	Template             *ENUMPROPERTIESTEMPLATE `json:"template,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -103,7 +103,7 @@ func (o *CreateAIChatMessageRequest) SetTemplate(v ENUMPROPERTIESTEMPLATE) {
 }
 
 func (o CreateAIChatMessageRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -137,10 +137,10 @@ func (o *CreateAIChatMessageRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -202,5 +202,3 @@ func (v *NullableCreateAIChatMessageRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

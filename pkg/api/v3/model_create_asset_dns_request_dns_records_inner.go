@@ -20,12 +20,12 @@ var _ MappedNullable = &CreateAssetDNSRequestDnsRecordsInner{}
 
 // CreateAssetDNSRequestDnsRecordsInner struct for CreateAssetDNSRequestDnsRecordsInner
 type CreateAssetDNSRequestDnsRecordsInner struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
-	Ttl float32 `json:"ttl"`
-	Data string `json:"data"`
-	FoundUsingPrivateLocation *bool `json:"found_using_private_location,omitempty"`
-	AdditionalProperties map[string]interface{}
+	Name                      string  `json:"name"`
+	Type                      string  `json:"type"`
+	Ttl                       float32 `json:"ttl"`
+	Data                      string  `json:"data"`
+	FoundUsingPrivateLocation *bool   `json:"found_using_private_location,omitempty"`
+	AdditionalProperties      map[string]interface{}
 }
 
 type _CreateAssetDNSRequestDnsRecordsInner CreateAssetDNSRequestDnsRecordsInner
@@ -180,7 +180,7 @@ func (o *CreateAssetDNSRequestDnsRecordsInner) SetFoundUsingPrivateLocation(v bo
 }
 
 func (o CreateAssetDNSRequestDnsRecordsInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -220,10 +220,10 @@ func (o *CreateAssetDNSRequestDnsRecordsInner) UnmarshalJSON(data []byte) (err e
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -288,5 +288,3 @@ func (v *NullableCreateAssetDNSRequestDnsRecordsInner) UnmarshalJSON(src []byte)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

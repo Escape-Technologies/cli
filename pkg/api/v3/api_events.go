@@ -16,19 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // EventsAPIService EventsAPI service
 type EventsAPIService service
 
 type ApiGetEventRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *EventsAPIService
-	eventId string
-	owner *string
+	eventId    string
+	owner      *string
 }
 
 // Scan or validation id. Prefer this when browsing a stream.
@@ -46,26 +45,27 @@ GetEvent Get an event
 
 Get an event by ID (including attachments). Pass owner (scan or validation id) to prune HOT partitions; the API resolves ownerDate via Streams.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param eventId The event ID
- @return ApiGetEventRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param eventId The event ID
+	@return ApiGetEventRequest
 */
 func (a *EventsAPIService) GetEvent(ctx context.Context, eventId string) ApiGetEventRequest {
 	return ApiGetEventRequest{
 		ApiService: a,
-		ctx: ctx,
-		eventId: eventId,
+		ctx:        ctx,
+		eventId:    eventId,
 	}
 }
 
 // Execute executes the request
-//  @return GetEvent200Response
+//
+//	@return GetEvent200Response
 func (a *EventsAPIService) GetEventExecute(r ApiGetEventRequest) (*GetEvent200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetEvent200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetEvent200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventsAPIService.GetEvent")
@@ -143,8 +143,8 @@ func (a *EventsAPIService) GetEventExecute(r ApiGetEventRequest) (*GetEvent200Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -162,33 +162,33 @@ func (a *EventsAPIService) GetEventExecute(r ApiGetEventRequest) (*GetEvent200Re
 }
 
 type ApiListEventsRequest struct {
-	ctx context.Context
-	ApiService *EventsAPIService
-	cursor *string
-	size *int
-	sortType *string
-	sortDirection *string
-	search *string
-	after *string
-	before *string
-	scanIds *string
-	profileIds *string
-	assetIds *string
-	issueIds *string
-	eventIds *ListEventsEventIdsParameter
-	targetIds *ListEventsTargetIdsParameter
-	workflowIds *ListEventsWorkflowIdsParameter
-	groups *ListEventsGroupsParameter
-	levels *[]string
-	stages *[]string
-	severities *[]string
-	risks *[]string
-	scanProblemCodes *[]string
+	ctx                 context.Context
+	ApiService          *EventsAPIService
+	cursor              *string
+	size                *int
+	sortType            *string
+	sortDirection       *string
+	search              *string
+	after               *string
+	before              *string
+	scanIds             *string
+	profileIds          *string
+	assetIds            *string
+	issueIds            *string
+	eventIds            *ListEventsEventIdsParameter
+	targetIds           *ListEventsTargetIdsParameter
+	workflowIds         *ListEventsWorkflowIdsParameter
+	groups              *ListEventsGroupsParameter
+	levels              *[]string
+	stages              *[]string
+	severities          *[]string
+	risks               *[]string
+	scanProblemCodes    *[]string
 	responseStatusCodes *ListEventsResponseStatusCodesParameter
-	hasAttachments *string
-	attachments *[]string
-	public *string
-	dnf *string
+	hasAttachments      *string
+	attachments         *[]string
+	public              *string
+	dnf                 *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -350,24 +350,25 @@ ListEvents List events
 
 List and search events. Pass a single scanId or workflowId to read that stream; otherwise lists the organization HOT window (default last 7 days). Multiple stream ids are rejected.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListEventsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListEventsRequest
 */
 func (a *EventsAPIService) ListEvents(ctx context.Context) ApiListEventsRequest {
 	return ApiListEventsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListEvents200Response
+//
+//	@return ListEvents200Response
 func (a *EventsAPIService) ListEventsExecute(r ApiListEventsRequest) (*ListEvents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListEvents200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListEvents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EventsAPIService.ListEvents")
@@ -564,8 +565,8 @@ func (a *EventsAPIService) ListEventsExecute(r ApiListEventsRequest) (*ListEvent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -575,8 +576,8 @@ func (a *EventsAPIService) ListEventsExecute(r ApiListEventsRequest) (*ListEvent
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

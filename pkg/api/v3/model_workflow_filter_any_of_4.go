@@ -19,12 +19,12 @@ var _ MappedNullable = &WorkflowFilterAnyOf4{}
 
 // WorkflowFilterAnyOf4 struct for WorkflowFilterAnyOf4
 type WorkflowFilterAnyOf4 struct {
-	Search *string `json:"search,omitempty"`
-	Kinds []ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kinds,omitempty"`
-	ProjectIds []string `json:"projectIds,omitempty"`
-	Ids []string `json:"ids,omitempty"`
-	LocationIds []string `json:"locationIds,omitempty"`
-	Github *WorkflowFilterAnyOf4Github `json:"github,omitempty"`
+	Search               *string                                 `json:"search,omitempty"`
+	Kinds                []ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kinds,omitempty"`
+	ProjectIds           []string                                `json:"projectIds,omitempty"`
+	Ids                  []string                                `json:"ids,omitempty"`
+	LocationIds          []string                                `json:"locationIds,omitempty"`
+	Github               *WorkflowFilterAnyOf4Github             `json:"github,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -240,7 +240,7 @@ func (o *WorkflowFilterAnyOf4) SetGithub(v WorkflowFilterAnyOf4Github) {
 }
 
 func (o WorkflowFilterAnyOf4) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -336,5 +336,3 @@ func (v *NullableWorkflowFilterAnyOf4) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

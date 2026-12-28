@@ -19,15 +19,15 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationProcedur
 
 // GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides struct for GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides
 type GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides struct {
-	Environment *string `json:"environment,omitempty"`
-	BaseUrl *string `json:"base_url,omitempty"`
-	AsUrl *string `json:"as_url,omitempty"`
-	RsUrl *string `json:"rs_url,omitempty"`
-	ClientId *string `json:"client_id,omitempty"`
-	RedirectUri *string `json:"redirect_uri,omitempty"`
-	State *string `json:"state,omitempty"`
-	Enseigne *string `json:"enseigne,omitempty"`
-	TypSrv *string `json:"typ_srv,omitempty"`
+	Environment          *string `json:"environment,omitempty"`
+	BaseUrl              *string `json:"base_url,omitempty"`
+	AsUrl                *string `json:"as_url,omitempty"`
+	RsUrl                *string `json:"rs_url,omitempty"`
+	ClientId             *string `json:"client_id,omitempty"`
+	RedirectUri          *string `json:"redirect_uri,omitempty"`
+	State                *string `json:"state,omitempty"`
+	Enseigne             *string `json:"enseigne,omitempty"`
+	TypSrv               *string `json:"typ_srv,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -339,7 +339,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperatio
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -447,5 +447,3 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationProceduresInner
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

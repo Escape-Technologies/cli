@@ -25,7 +25,7 @@ type ProfileScheduleUpdateInput struct {
 	// When the schedule becomes active (ISO 8601)
 	StartAt *time.Time `json:"startAt,omitempty"`
 	// When true, removes the profile schedule
-	Delete *bool `json:"delete,omitempty"`
+	Delete               *bool `json:"delete,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -145,7 +145,7 @@ func (o *ProfileScheduleUpdateInput) SetDelete(v bool) {
 }
 
 func (o ProfileScheduleUpdateInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -229,5 +229,3 @@ func (v *NullableProfileScheduleUpdateInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -23,14 +23,14 @@ type AttachmentDetailed struct {
 	// The id of the attachment
 	Id string `json:"id"`
 	// The date and time the attachment was created
-	CreatedAt string `json:"createdAt"`
-	AgentToolCall *AgentToolCallDetailed `json:"agentToolCall,omitempty"`
-	Exchange *ExchangeDetailed `json:"exchange,omitempty"`
+	CreatedAt            string                        `json:"createdAt"`
+	AgentToolCall        *AgentToolCallDetailed        `json:"agentToolCall,omitempty"`
+	Exchange             *ExchangeDetailed             `json:"exchange,omitempty"`
 	GeneratedOpenapiSpec *GeneratedOpenapiSpecDetailed `json:"generatedOpenapiSpec,omitempty"`
-	Graph *GraphDetailed `json:"graph,omitempty"`
-	Screenshot *ScreenshotDetailed `json:"screenshot,omitempty"`
-	Snippet *SnippetDetailed `json:"snippet,omitempty"`
-	Target *TargetDetailed1 `json:"target,omitempty"`
+	Graph                *GraphDetailed                `json:"graph,omitempty"`
+	Screenshot           *ScreenshotDetailed           `json:"screenshot,omitempty"`
+	Snippet              *SnippetDetailed              `json:"snippet,omitempty"`
+	Target               *TargetDetailed1              `json:"target,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -328,7 +328,7 @@ func (o *AttachmentDetailed) SetTarget(v TargetDetailed1) {
 }
 
 func (o AttachmentDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -382,10 +382,10 @@ func (o *AttachmentDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -454,5 +454,3 @@ func (v *NullableAttachmentDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

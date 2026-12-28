@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"time"
 	"fmt"
+	"time"
 )
 
 // checks if the KnowledgeFileSummary type satisfies the MappedNullable interface at compile time
@@ -24,8 +24,8 @@ type KnowledgeFileSummary struct {
 	// The id of the knowledge file
 	Id string `json:"id"`
 	// The name of the knowledge file
-	Name string `json:"name"`
-	Kind ENUMPROPERTIESPENTESTPROPERTIESFILESITEMSPROPERTIESKIND `json:"kind"`
+	Name   string                                                    `json:"name"`
+	Kind   ENUMPROPERTIESPENTESTPROPERTIESFILESITEMSPROPERTIESKIND   `json:"kind"`
 	Status ENUMPROPERTIESPENTESTPROPERTIESFILESITEMSPROPERTIESSTATUS `json:"status"`
 	// The size of the knowledge file in bytes, known once processing has run
 	SizeInBytes *int `json:"sizeInBytes,omitempty"`
@@ -34,7 +34,7 @@ type KnowledgeFileSummary struct {
 	// The date and time the last processing of the knowledge file started
 	LastProcessingStartAt *time.Time `json:"lastProcessingStartAt,omitempty"`
 	// The date and time the last processing of the knowledge file ended
-	LastProcessingEndAt *time.Time `json:"lastProcessingEndAt,omitempty"`
+	LastProcessingEndAt  *time.Time `json:"lastProcessingEndAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -279,7 +279,7 @@ func (o *KnowledgeFileSummary) SetLastProcessingEndAt(v time.Time) {
 }
 
 func (o KnowledgeFileSummary) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -327,10 +327,10 @@ func (o *KnowledgeFileSummary) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -398,5 +398,3 @@ func (v *NullableKnowledgeFileSummary) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

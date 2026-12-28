@@ -18,7 +18,7 @@ import (
 
 // UpdateProfileRequestRulesInner - struct for UpdateProfileRequestRulesInner
 type UpdateProfileRequestRulesInner struct {
-	UpdateProfileRequestRulesInnerOneOf *UpdateProfileRequestRulesInnerOneOf
+	UpdateProfileRequestRulesInnerOneOf  *UpdateProfileRequestRulesInnerOneOf
 	UpdateProfileRequestRulesInnerOneOf1 *UpdateProfileRequestRulesInnerOneOf1
 }
 
@@ -35,7 +35,6 @@ func UpdateProfileRequestRulesInnerOneOf1AsUpdateProfileRequestRulesInner(v *Upd
 		UpdateProfileRequestRulesInnerOneOf1: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *UpdateProfileRequestRulesInner) UnmarshalJSON(data []byte) error {
@@ -106,7 +105,7 @@ func (src UpdateProfileRequestRulesInner) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *UpdateProfileRequestRulesInner) GetActualInstance() (interface{}) {
+func (obj *UpdateProfileRequestRulesInner) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -123,7 +122,7 @@ func (obj *UpdateProfileRequestRulesInner) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj UpdateProfileRequestRulesInner) GetActualInstanceValue() (interface{}) {
+func (obj UpdateProfileRequestRulesInner) GetActualInstanceValue() interface{} {
 	if obj.UpdateProfileRequestRulesInnerOneOf != nil {
 		return *obj.UpdateProfileRequestRulesInnerOneOf
 	}
@@ -171,5 +170,3 @@ func (v *NullableUpdateProfileRequestRulesInner) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -21,9 +21,9 @@ var _ MappedNullable = &CreateservicenowIntegrationRequestParametersCredentialsO
 
 // CreateservicenowIntegrationRequestParametersCredentialsOneOf struct for CreateservicenowIntegrationRequestParametersCredentialsOneOf
 type CreateservicenowIntegrationRequestParametersCredentialsOneOf struct {
-	AuthMethod ENUMBASIC `json:"auth_method"`
-	Username string `json:"username"`
-	Password string `json:"password"`
+	AuthMethod           ENUMBASIC `json:"auth_method"`
+	Username             string    `json:"username"`
+	Password             string    `json:"password"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -144,7 +144,7 @@ func (o *CreateservicenowIntegrationRequestParametersCredentialsOneOf) SetPasswo
 }
 
 func (o CreateservicenowIntegrationRequestParametersCredentialsOneOf) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -182,7 +182,7 @@ func (o *CreateservicenowIntegrationRequestParametersCredentialsOneOf) Unmarshal
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -196,7 +196,7 @@ func (o *CreateservicenowIntegrationRequestParametersCredentialsOneOf) Unmarshal
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -259,5 +259,3 @@ func (v *NullableCreateservicenowIntegrationRequestParametersCredentialsOneOf) U
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -21,13 +21,13 @@ var _ MappedNullable = &CreateazureBoardsIntegrationRequestParametersCredentials
 
 // CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1 struct for CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1
 type CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1 struct {
-	AuthMethod ENUMENTRA `json:"auth_method"`
-	TenantId string `json:"tenant_id"`
-	ClientId string `json:"client_id"`
-	ClientSecret string `json:"client_secret"`
-	AccessToken *string `json:"access_token,omitempty"`
-	RefreshToken *string `json:"refresh_token,omitempty"`
-	TokenExpiresAt *string `json:"token_expires_at,omitempty"`
+	AuthMethod           ENUMENTRA `json:"auth_method"`
+	TenantId             string    `json:"tenant_id"`
+	ClientId             string    `json:"client_id"`
+	ClientSecret         string    `json:"client_secret"`
+	AccessToken          *string   `json:"access_token,omitempty"`
+	RefreshToken         *string   `json:"refresh_token,omitempty"`
+	TokenExpiresAt       *string   `json:"token_expires_at,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -269,7 +269,7 @@ func (o *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1) SetToke
 }
 
 func (o CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -318,7 +318,7 @@ func (o *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1) Unmarsh
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -332,7 +332,7 @@ func (o *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1) Unmarsh
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -399,5 +399,3 @@ func (v *NullableCreateazureBoardsIntegrationRequestParametersCredentialsOneOf1)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

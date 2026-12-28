@@ -18,7 +18,7 @@ import (
 
 // CreateazureBoardsIntegrationRequestParametersCredentials - struct for CreateazureBoardsIntegrationRequestParametersCredentials
 type CreateazureBoardsIntegrationRequestParametersCredentials struct {
-	CreateazureBoardsIntegrationRequestParametersCredentialsOneOf *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf
+	CreateazureBoardsIntegrationRequestParametersCredentialsOneOf  *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf
 	CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1 *CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1
 }
 
@@ -35,7 +35,6 @@ func CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1AsCreateazure
 		CreateazureBoardsIntegrationRequestParametersCredentialsOneOf1: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CreateazureBoardsIntegrationRequestParametersCredentials) UnmarshalJSON(data []byte) error {
@@ -106,7 +105,7 @@ func (src CreateazureBoardsIntegrationRequestParametersCredentials) MarshalJSON(
 }
 
 // Get the actual instance
-func (obj *CreateazureBoardsIntegrationRequestParametersCredentials) GetActualInstance() (interface{}) {
+func (obj *CreateazureBoardsIntegrationRequestParametersCredentials) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -123,7 +122,7 @@ func (obj *CreateazureBoardsIntegrationRequestParametersCredentials) GetActualIn
 }
 
 // Get the actual instance value
-func (obj CreateazureBoardsIntegrationRequestParametersCredentials) GetActualInstanceValue() (interface{}) {
+func (obj CreateazureBoardsIntegrationRequestParametersCredentials) GetActualInstanceValue() interface{} {
 	if obj.CreateazureBoardsIntegrationRequestParametersCredentialsOneOf != nil {
 		return *obj.CreateazureBoardsIntegrationRequestParametersCredentialsOneOf
 	}
@@ -171,5 +170,3 @@ func (v *NullableCreateazureBoardsIntegrationRequestParametersCredentials) Unmar
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

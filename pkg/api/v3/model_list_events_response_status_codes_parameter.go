@@ -15,18 +15,17 @@ import (
 	"fmt"
 )
 
-
 // ListEventsResponseStatusCodesParameter Filter by response status codes
 type ListEventsResponseStatusCodesParameter struct {
 	ArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner *[]BulkUpdateAssetsRequestWherePortsAnyOfInner
-	String *string
+	String                                             *string
 }
 
 // Unmarshal JSON data into any of the pointers in the struct
 func (dst *ListEventsResponseStatusCodesParameter) UnmarshalJSON(data []byte) error {
 	var err error
 	// try to unmarshal JSON data into ArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner
-	err = json.Unmarshal(data, &dst.ArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner);
+	err = json.Unmarshal(data, &dst.ArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner)
 	if err == nil {
 		jsonArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner, _ := json.Marshal(dst.ArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner)
 		if string(jsonArrayOfBulkUpdateAssetsRequestWherePortsAnyOfInner) == "{}" { // empty struct
@@ -39,7 +38,7 @@ func (dst *ListEventsResponseStatusCodesParameter) UnmarshalJSON(data []byte) er
 	}
 
 	// try to unmarshal JSON data into String
-	err = json.Unmarshal(data, &dst.String);
+	err = json.Unmarshal(data, &dst.String)
 	if err == nil {
 		jsonString, _ := json.Marshal(dst.String)
 		if string(jsonString) == "{}" { // empty struct
@@ -66,7 +65,6 @@ func (src ListEventsResponseStatusCodesParameter) MarshalJSON() ([]byte, error) 
 
 	return nil, nil // no data in anyOf schemas
 }
-
 
 type NullableListEventsResponseStatusCodesParameter struct {
 	value *ListEventsResponseStatusCodesParameter
@@ -103,5 +101,3 @@ func (v *NullableListEventsResponseStatusCodesParameter) UnmarshalJSON(src []byt
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

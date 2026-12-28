@@ -19,10 +19,10 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingLinear1ParametersStatusMa
 
 // CreateExportWorkflowActionUsingLinear1ParametersStatusMapping Linear workflow state to move the issue to for each Escape issue status. A status with no entry uses the default: OPEN moves the issue to the first unstarted state (backlog when the team has none), RESOLVED to the first completed state, FALSE_POSITIVE and IGNORED to the first canceled state, and MANUAL_REVIEW leaves the issue unchanged.
 type CreateExportWorkflowActionUsingLinear1ParametersStatusMapping struct {
-	OPEN *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"OPEN,omitempty"`
-	RESOLVED *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
-	MANUAL_REVIEW *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
-	IGNORED *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
+	OPEN           *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"OPEN,omitempty"`
+	RESOLVED       *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
+	MANUAL_REVIEW  *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
+	IGNORED        *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
 	FALSE_POSITIVE *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
 }
 
@@ -204,7 +204,7 @@ func (o *CreateExportWorkflowActionUsingLinear1ParametersStatusMapping) SetFALSE
 }
 
 func (o CreateExportWorkflowActionUsingLinear1ParametersStatusMapping) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -266,5 +266,3 @@ func (v *NullableCreateExportWorkflowActionUsingLinear1ParametersStatusMapping) 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

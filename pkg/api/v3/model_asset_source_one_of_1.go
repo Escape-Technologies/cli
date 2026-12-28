@@ -25,7 +25,7 @@ type AssetSourceOneOf1 struct {
 	// The id of the source integration
 	IntegrationId string `json:"integrationId"`
 	// The name of the source integration
-	Name *string `json:"name,omitempty"`
+	Name                 *string `json:"name,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -153,7 +153,7 @@ func (o *AssetSourceOneOf1) SetName(v string) {
 }
 
 func (o AssetSourceOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -192,7 +192,7 @@ func (o *AssetSourceOneOf1) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -206,7 +206,7 @@ func (o *AssetSourceOneOf1) UnmarshalJSON(data []byte) (err error) {
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -269,5 +269,3 @@ func (v *NullableAssetSourceOneOf1) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

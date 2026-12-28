@@ -22,7 +22,7 @@ type StartContinuousScanRequestContinuous struct {
 	// Tip commit SHA for the associated watched repository. Other watched repos keep HEAD. Omit to leave every tip as HEAD for Cartograph.
 	CommitHash *string `json:"commitHash,omitempty"`
 	// Watched repository this continuous tip belongs to. Required with continuous.commitHash when more than one repository is watched; optional when there is only one.
-	RepositoryUrl *string `json:"repositoryUrl,omitempty"`
+	RepositoryUrl        *string `json:"repositoryUrl,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *StartContinuousScanRequestContinuous) SetRepositoryUrl(v string) {
 }
 
 func (o StartContinuousScanRequestContinuous) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,5 +190,3 @@ func (v *NullableStartContinuousScanRequestContinuous) UnmarshalJSON(src []byte)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -23,7 +23,7 @@ type GetCompliancePerApplication200ResponseDataInnerApplication struct {
 	// The application ID
 	Id string `json:"id"`
 	// The application name
-	Name string `json:"name"`
+	Name                 string `json:"name"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,7 +97,7 @@ func (o *GetCompliancePerApplication200ResponseDataInnerApplication) SetName(v s
 }
 
 func (o GetCompliancePerApplication200ResponseDataInnerApplication) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -130,10 +130,10 @@ func (o *GetCompliancePerApplication200ResponseDataInnerApplication) UnmarshalJS
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -195,5 +195,3 @@ func (v *NullableGetCompliancePerApplication200ResponseDataInnerApplication) Unm
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

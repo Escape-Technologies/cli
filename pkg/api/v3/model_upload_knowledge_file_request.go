@@ -21,10 +21,10 @@ var _ MappedNullable = &UploadKnowledgeFileRequest{}
 // UploadKnowledgeFileRequest struct for UploadKnowledgeFileRequest
 type UploadKnowledgeFileRequest struct {
 	// The name of the file, including its extension
-	Name string `json:"name"`
+	Name string                                                  `json:"name"`
 	Kind ENUMPROPERTIESPENTESTPROPERTIESFILESITEMSPROPERTIESKIND `json:"kind"`
 	// The id returned by POST /v3/upload/signed-url after the file content was uploaded to it
-	TemporaryObjectKey string `json:"temporaryObjectKey"`
+	TemporaryObjectKey   string `json:"temporaryObjectKey"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -123,7 +123,7 @@ func (o *UploadKnowledgeFileRequest) SetTemporaryObjectKey(v string) {
 }
 
 func (o UploadKnowledgeFileRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -158,10 +158,10 @@ func (o *UploadKnowledgeFileRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -224,5 +224,3 @@ func (v *NullableUploadKnowledgeFileRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -30,7 +30,7 @@ type BulkTriggerIssueWorkflowsRequestWhere struct {
 	// Filter by tag IDs
 	TagIds []string `json:"tagIds,omitempty"`
 	// Filter by scanner kinds
-	ScannerKinds []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS `json:"scannerKinds,omitempty"`
+	ScannerKinds         []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS `json:"scannerKinds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -246,7 +246,7 @@ func (o *BulkTriggerIssueWorkflowsRequestWhere) SetScannerKinds(v []ENUMPROPERTI
 }
 
 func (o BulkTriggerIssueWorkflowsRequestWhere) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -342,5 +342,3 @@ func (v *NullableBulkTriggerIssueWorkflowsRequestWhere) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

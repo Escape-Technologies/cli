@@ -20,25 +20,25 @@ var _ MappedNullable = &WorkflowFilterAnyOf2{}
 
 // WorkflowFilterAnyOf2 struct for WorkflowFilterAnyOf2
 type WorkflowFilterAnyOf2 struct {
-	ApplicationIds []string `json:"applicationIds,omitempty"`
-	AssetIds []string `json:"assetIds,omitempty"`
-	Status []ENUMPROPERTIESSTATUS `json:"status,omitempty"`
-	Initiator []ENUMPROPERTIESDATAITEMSPROPERTIESINITIATORSITEMS `json:"initiator,omitempty"`
-	Kinds []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS `json:"kinds,omitempty"`
-	Modes []ENUMPROPERTIESDATAITEMSPROPERTIESFILTER2PROPERTIESMODESITEMS `json:"modes,omitempty"`
-	WithoutModes []ENUMPROPERTIESDATAITEMSPROPERTIESFILTER2PROPERTIESMODESITEMS `json:"withoutModes,omitempty"`
-	ProjectIds []string `json:"projectIds,omitempty"`
+	ApplicationIds    []string                                                          `json:"applicationIds,omitempty"`
+	AssetIds          []string                                                          `json:"assetIds,omitempty"`
+	Status            []ENUMPROPERTIESSTATUS                                            `json:"status,omitempty"`
+	Initiator         []ENUMPROPERTIESDATAITEMSPROPERTIESINITIATORSITEMS                `json:"initiator,omitempty"`
+	Kinds             []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS                 `json:"kinds,omitempty"`
+	Modes             []ENUMPROPERTIESDATAITEMSPROPERTIESFILTER2PROPERTIESMODESITEMS    `json:"modes,omitempty"`
+	WithoutModes      []ENUMPROPERTIESDATAITEMSPROPERTIESFILTER2PROPERTIESMODESITEMS    `json:"withoutModes,omitempty"`
+	ProjectIds        []string                                                          `json:"projectIds,omitempty"`
 	ProblemSeverities []ENUMPROPERTIESLASTSCANPROPERTIESPROBLEMSITEMSPROPERTIESSEVERITY `json:"problemSeverities,omitempty"`
-	ProblemCodes []ENUMPROPERTIESLASTSCANPROPERTIESPROBLEMSITEMSPROPERTIESCODE `json:"problemCodes,omitempty"`
-	TagIds []string `json:"tagIds,omitempty"`
-	NoTags *bool `json:"noTags,omitempty"`
-	Search *string `json:"search,omitempty"`
-	AssetTypes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"assetTypes,omitempty"`
-	Before *time.Time `json:"before,omitempty"`
-	After *time.Time `json:"after,omitempty"`
-	Ignored *bool `json:"ignored,omitempty"`
+	ProblemCodes      []ENUMPROPERTIESLASTSCANPROPERTIESPROBLEMSITEMSPROPERTIESCODE     `json:"problemCodes,omitempty"`
+	TagIds            []string                                                          `json:"tagIds,omitempty"`
+	NoTags            *bool                                                             `json:"noTags,omitempty"`
+	Search            *string                                                           `json:"search,omitempty"`
+	AssetTypes        []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"assetTypes,omitempty"`
+	Before            *time.Time                                                        `json:"before,omitempty"`
+	After             *time.Time                                                        `json:"after,omitempty"`
+	Ignored           *bool                                                             `json:"ignored,omitempty"`
 	// DNF filter clauses.
-	Dnf interface{} `json:"dnf,omitempty"`
+	Dnf                  interface{} `json:"dnf,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -639,7 +639,7 @@ func (o *WorkflowFilterAnyOf2) SetDnf(v interface{}) {
 }
 
 func (o WorkflowFilterAnyOf2) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -783,5 +783,3 @@ func (v *NullableWorkflowFilterAnyOf2) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -20,12 +20,12 @@ var _ MappedNullable = &CreategithubIntegrationRequestParametersInstallation{}
 
 // CreategithubIntegrationRequestParametersInstallation struct for CreategithubIntegrationRequestParametersInstallation
 type CreategithubIntegrationRequestParametersInstallation struct {
-	InstallationId string `json:"installation_id"`
-	AccountLogin string `json:"account_login"`
-	Permissions map[string]string `json:"permissions"`
-	SuspendedAt *string `json:"suspended_at,omitempty"`
-	LastSyncedAt string `json:"last_synced_at"`
-	App *CreategithubIntegrationRequestParametersInstallationApp `json:"app,omitempty"`
+	InstallationId       string                                                   `json:"installation_id"`
+	AccountLogin         string                                                   `json:"account_login"`
+	Permissions          map[string]string                                        `json:"permissions"`
+	SuspendedAt          *string                                                  `json:"suspended_at,omitempty"`
+	LastSyncedAt         string                                                   `json:"last_synced_at"`
+	App                  *CreategithubIntegrationRequestParametersInstallationApp `json:"app,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -213,7 +213,7 @@ func (o *CreategithubIntegrationRequestParametersInstallation) SetApp(v Creategi
 }
 
 func (o CreategithubIntegrationRequestParametersInstallation) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -256,10 +256,10 @@ func (o *CreategithubIntegrationRequestParametersInstallation) UnmarshalJSON(dat
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -325,5 +325,3 @@ func (v *NullableCreategithubIntegrationRequestParametersInstallation) Unmarshal
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // OrganizationSettingsAPIService OrganizationSettingsAPI service
 type OrganizationSettingsAPIService service
 
 type ApiCreateOrganizationScannerConfigurationRequest struct {
-	ctx context.Context
-	ApiService *OrganizationSettingsAPIService
+	ctx                                           context.Context
+	ApiService                                    *OrganizationSettingsAPIService
 	createOrganizationScannerConfigurationRequest *CreateOrganizationScannerConfigurationRequest
 }
 
@@ -45,24 +44,25 @@ Create a new organization-wide scanner configuration version. Requires organizat
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateOrganizationScannerConfigurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateOrganizationScannerConfigurationRequest
 */
 func (a *OrganizationSettingsAPIService) CreateOrganizationScannerConfiguration(ctx context.Context) ApiCreateOrganizationScannerConfigurationRequest {
 	return ApiCreateOrganizationScannerConfigurationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateOrganizationScannerConfiguration200Response
+//
+//	@return CreateOrganizationScannerConfiguration200Response
 func (a *OrganizationSettingsAPIService) CreateOrganizationScannerConfigurationExecute(r ApiCreateOrganizationScannerConfigurationRequest) (*CreateOrganizationScannerConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateOrganizationScannerConfiguration200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateOrganizationScannerConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationSettingsAPIService.CreateOrganizationScannerConfiguration")
@@ -138,8 +138,8 @@ func (a *OrganizationSettingsAPIService) CreateOrganizationScannerConfigurationE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -149,8 +149,8 @@ func (a *OrganizationSettingsAPIService) CreateOrganizationScannerConfigurationE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -168,7 +168,7 @@ func (a *OrganizationSettingsAPIService) CreateOrganizationScannerConfigurationE
 }
 
 type ApiGetOrganizationSettingsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *OrganizationSettingsAPIService
 }
 
@@ -181,24 +181,25 @@ GetOrganizationSettings Get organization settings
 
 Get the organization issue SLA policy, the organization-wide AI system prompt, the organization settings, the read-only scan kill switches, and the latest scanner configuration metadata. Scanner configuration content and credentials are never returned. Requires organization admin rights.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiGetOrganizationSettingsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetOrganizationSettingsRequest
 */
 func (a *OrganizationSettingsAPIService) GetOrganizationSettings(ctx context.Context) ApiGetOrganizationSettingsRequest {
 	return ApiGetOrganizationSettingsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetOrganizationSettings200Response
+//
+//	@return GetOrganizationSettings200Response
 func (a *OrganizationSettingsAPIService) GetOrganizationSettingsExecute(r ApiGetOrganizationSettingsRequest) (*GetOrganizationSettings200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetOrganizationSettings200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetOrganizationSettings200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationSettingsAPIService.GetOrganizationSettings")
@@ -272,8 +273,8 @@ func (a *OrganizationSettingsAPIService) GetOrganizationSettingsExecute(r ApiGet
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -291,8 +292,8 @@ func (a *OrganizationSettingsAPIService) GetOrganizationSettingsExecute(r ApiGet
 }
 
 type ApiUpdateOrganizationSettingsRequest struct {
-	ctx context.Context
-	ApiService *OrganizationSettingsAPIService
+	ctx                               context.Context
+	ApiService                        *OrganizationSettingsAPIService
 	updateOrganizationSettingsRequest *UpdateOrganizationSettingsRequest
 }
 
@@ -313,24 +314,25 @@ Update the organization issue SLA policy and the organization-wide AI system pro
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiUpdateOrganizationSettingsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiUpdateOrganizationSettingsRequest
 */
 func (a *OrganizationSettingsAPIService) UpdateOrganizationSettings(ctx context.Context) ApiUpdateOrganizationSettingsRequest {
 	return ApiUpdateOrganizationSettingsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetOrganizationSettings200Response
+//
+//	@return GetOrganizationSettings200Response
 func (a *OrganizationSettingsAPIService) UpdateOrganizationSettingsExecute(r ApiUpdateOrganizationSettingsRequest) (*GetOrganizationSettings200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetOrganizationSettings200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetOrganizationSettings200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OrganizationSettingsAPIService.UpdateOrganizationSettings")
@@ -409,8 +411,8 @@ func (a *OrganizationSettingsAPIService) UpdateOrganizationSettingsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -420,8 +422,8 @@ func (a *OrganizationSettingsAPIService) UpdateOrganizationSettingsExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

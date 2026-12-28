@@ -16,17 +16,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // ProfilesAPIService ProfilesAPI service
 type ProfilesAPIService service
 
 type ApiBulkUpdateProfilesRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                       context.Context
+	ApiService                *ProfilesAPIService
 	bulkUpdateProfilesRequest *BulkUpdateProfilesRequest
 }
 
@@ -44,24 +43,25 @@ BulkUpdateProfiles Bulk update profiles
 
 Update the schedule, tags, or projects of multiple profiles at once. At least one of tagIds, projectIds or schedule is required. A recurring schedule is rejected when the batch contains an AI pentest profile.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiBulkUpdateProfilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiBulkUpdateProfilesRequest
 */
 func (a *ProfilesAPIService) BulkUpdateProfiles(ctx context.Context) ApiBulkUpdateProfilesRequest {
 	return ApiBulkUpdateProfilesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return BulkUpdateProfiles200Response
+//
+//	@return BulkUpdateProfiles200Response
 func (a *ProfilesAPIService) BulkUpdateProfilesExecute(r ApiBulkUpdateProfilesRequest) (*BulkUpdateProfiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BulkUpdateProfiles200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BulkUpdateProfiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.BulkUpdateProfiles")
@@ -137,8 +137,8 @@ func (a *ProfilesAPIService) BulkUpdateProfilesExecute(r ApiBulkUpdateProfilesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -156,8 +156,8 @@ func (a *ProfilesAPIService) BulkUpdateProfilesExecute(r ApiBulkUpdateProfilesRe
 }
 
 type ApiCreateAiPentestProfileRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                           context.Context
+	ApiService                    *ProfilesAPIService
 	createAiPentestProfileRequest *CreateAiPentestProfileRequest
 }
 
@@ -178,24 +178,25 @@ Create an AI Pentest profile.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateAiPentestProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateAiPentestProfileRequest
 */
 func (a *ProfilesAPIService) CreateAiPentestProfile(ctx context.Context) ApiCreateAiPentestProfileRequest {
 	return ApiCreateAiPentestProfileRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) CreateAiPentestProfileExecute(r ApiCreateAiPentestProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateAiPentestProfile")
@@ -271,8 +272,8 @@ func (a *ProfilesAPIService) CreateAiPentestProfileExecute(r ApiCreateAiPentestP
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -290,9 +291,9 @@ func (a *ProfilesAPIService) CreateAiPentestProfileExecute(r ApiCreateAiPentestP
 }
 
 type ApiCreateContinuousPentestRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
+	profileId                    string
 	continuousPentestCreateInput *ContinuousPentestCreateInput
 }
 
@@ -312,26 +313,27 @@ Set up continuous pentesting on an AI Pentest profile: watch repositories on bra
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The AI Pentest profile ID
- @return ApiCreateContinuousPentestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The AI Pentest profile ID
+	@return ApiCreateContinuousPentestRequest
 */
 func (a *ProfilesAPIService) CreateContinuousPentest(ctx context.Context, profileId string) ApiCreateContinuousPentestRequest {
 	return ApiCreateContinuousPentestRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return UpdateContinuousPentest200Response
+//
+//	@return UpdateContinuousPentest200Response
 func (a *ProfilesAPIService) CreateContinuousPentestExecute(r ApiCreateContinuousPentestRequest) (*UpdateContinuousPentest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UpdateContinuousPentest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UpdateContinuousPentest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateContinuousPentest")
@@ -408,8 +410,8 @@ func (a *ProfilesAPIService) CreateContinuousPentestExecute(r ApiCreateContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -419,8 +421,8 @@ func (a *ProfilesAPIService) CreateContinuousPentestExecute(r ApiCreateContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -438,8 +440,8 @@ func (a *ProfilesAPIService) CreateContinuousPentestExecute(r ApiCreateContinuou
 }
 
 type ApiCreateDastGraphqlProfileRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
 	createDastRestProfileRequest *CreateDastRestProfileRequest
 }
 
@@ -458,24 +460,25 @@ CreateDastGraphqlProfile Create a DAST GraphQL profile
 
 Create a DAST GraphQL profile.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateDastGraphqlProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateDastGraphqlProfileRequest
 */
 func (a *ProfilesAPIService) CreateDastGraphqlProfile(ctx context.Context) ApiCreateDastGraphqlProfileRequest {
 	return ApiCreateDastGraphqlProfileRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) CreateDastGraphqlProfileExecute(r ApiCreateDastGraphqlProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateDastGraphqlProfile")
@@ -551,8 +554,8 @@ func (a *ProfilesAPIService) CreateDastGraphqlProfileExecute(r ApiCreateDastGrap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -570,8 +573,8 @@ func (a *ProfilesAPIService) CreateDastGraphqlProfileExecute(r ApiCreateDastGrap
 }
 
 type ApiCreateDastRestProfileRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
 	createDastRestProfileRequest *CreateDastRestProfileRequest
 }
 
@@ -590,24 +593,25 @@ CreateDastRestProfile Create a DAST REST profile
 
 Create a DAST REST profile.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateDastRestProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateDastRestProfileRequest
 */
 func (a *ProfilesAPIService) CreateDastRestProfile(ctx context.Context) ApiCreateDastRestProfileRequest {
 	return ApiCreateDastRestProfileRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) CreateDastRestProfileExecute(r ApiCreateDastRestProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateDastRestProfile")
@@ -683,8 +687,8 @@ func (a *ProfilesAPIService) CreateDastRestProfileExecute(r ApiCreateDastRestPro
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -702,8 +706,8 @@ func (a *ProfilesAPIService) CreateDastRestProfileExecute(r ApiCreateDastRestPro
 }
 
 type ApiCreateDastWebAppProfileRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
 	createDastRestProfileRequest *CreateDastRestProfileRequest
 }
 
@@ -722,24 +726,25 @@ CreateDastWebAppProfile Create a DAST WebApp profile
 
 Create a DAST WebApp profile.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateDastWebAppProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateDastWebAppProfileRequest
 */
 func (a *ProfilesAPIService) CreateDastWebAppProfile(ctx context.Context) ApiCreateDastWebAppProfileRequest {
 	return ApiCreateDastWebAppProfileRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) CreateDastWebAppProfileExecute(r ApiCreateDastWebAppProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.CreateDastWebAppProfile")
@@ -815,8 +820,8 @@ func (a *ProfilesAPIService) CreateDastWebAppProfileExecute(r ApiCreateDastWebAp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -834,9 +839,9 @@ func (a *ProfilesAPIService) CreateDastWebAppProfileExecute(r ApiCreateDastWebAp
 }
 
 type ApiDeleteProfileRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ProfilesAPIService
-	profileId string
+	profileId  string
 }
 
 func (r ApiDeleteProfileRequest) Execute() (*DeleteProfile200Response, *http.Response, error) {
@@ -848,26 +853,27 @@ DeleteProfile Delete a profile
 
 Delete a profile by ID
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The profile ID
- @return ApiDeleteProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The profile ID
+	@return ApiDeleteProfileRequest
 */
 func (a *ProfilesAPIService) DeleteProfile(ctx context.Context, profileId string) ApiDeleteProfileRequest {
 	return ApiDeleteProfileRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return DeleteProfile200Response
+//
+//	@return DeleteProfile200Response
 func (a *ProfilesAPIService) DeleteProfileExecute(r ApiDeleteProfileRequest) (*DeleteProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeleteProfile200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DeleteProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.DeleteProfile")
@@ -942,8 +948,8 @@ func (a *ProfilesAPIService) DeleteProfileExecute(r ApiDeleteProfileRequest) (*D
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -953,8 +959,8 @@ func (a *ProfilesAPIService) DeleteProfileExecute(r ApiDeleteProfileRequest) (*D
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -972,9 +978,9 @@ func (a *ProfilesAPIService) DeleteProfileExecute(r ApiDeleteProfileRequest) (*D
 }
 
 type ApiDisableContinuousPentestRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ProfilesAPIService
-	profileId string
+	profileId  string
 }
 
 func (r ApiDisableContinuousPentestRequest) Execute() (*UpdateContinuousPentest200Response, *http.Response, error) {
@@ -988,26 +994,27 @@ Stop the timer and keep the repositories. A run in flight still finishes.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The AI Pentest profile ID
- @return ApiDisableContinuousPentestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The AI Pentest profile ID
+	@return ApiDisableContinuousPentestRequest
 */
 func (a *ProfilesAPIService) DisableContinuousPentest(ctx context.Context, profileId string) ApiDisableContinuousPentestRequest {
 	return ApiDisableContinuousPentestRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return UpdateContinuousPentest200Response
+//
+//	@return UpdateContinuousPentest200Response
 func (a *ProfilesAPIService) DisableContinuousPentestExecute(r ApiDisableContinuousPentestRequest) (*UpdateContinuousPentest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UpdateContinuousPentest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UpdateContinuousPentest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.DisableContinuousPentest")
@@ -1082,8 +1089,8 @@ func (a *ProfilesAPIService) DisableContinuousPentestExecute(r ApiDisableContinu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1093,8 +1100,8 @@ func (a *ProfilesAPIService) DisableContinuousPentestExecute(r ApiDisableContinu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1112,9 +1119,9 @@ func (a *ProfilesAPIService) DisableContinuousPentestExecute(r ApiDisableContinu
 }
 
 type ApiEnableContinuousPentestRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
+	profileId                    string
 	continuousPentestEnableInput *ContinuousPentestEnableInput
 }
 
@@ -1134,26 +1141,27 @@ Turn a continuous pentest back on, optionally replacing the watched repositories
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The AI Pentest profile ID
- @return ApiEnableContinuousPentestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The AI Pentest profile ID
+	@return ApiEnableContinuousPentestRequest
 */
 func (a *ProfilesAPIService) EnableContinuousPentest(ctx context.Context, profileId string) ApiEnableContinuousPentestRequest {
 	return ApiEnableContinuousPentestRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return UpdateContinuousPentest200Response
+//
+//	@return UpdateContinuousPentest200Response
 func (a *ProfilesAPIService) EnableContinuousPentestExecute(r ApiEnableContinuousPentestRequest) (*UpdateContinuousPentest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UpdateContinuousPentest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UpdateContinuousPentest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.EnableContinuousPentest")
@@ -1230,8 +1238,8 @@ func (a *ProfilesAPIService) EnableContinuousPentestExecute(r ApiEnableContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1241,8 +1249,8 @@ func (a *ProfilesAPIService) EnableContinuousPentestExecute(r ApiEnableContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1260,8 +1268,8 @@ func (a *ProfilesAPIService) EnableContinuousPentestExecute(r ApiEnableContinuou
 }
 
 type ApiGetAuthenticationRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx              context.Context
+	ApiService       *ProfilesAPIService
 	authenticationId string
 }
 
@@ -1274,26 +1282,27 @@ GetAuthentication Get authentication configuration check status
 
 Returns the current status, chronological log messages, and (when finished) structured authentication results for a check started via `POST /authentications`.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param authenticationId Identifier returned by the start endpoint
- @return ApiGetAuthenticationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param authenticationId Identifier returned by the start endpoint
+	@return ApiGetAuthenticationRequest
 */
 func (a *ProfilesAPIService) GetAuthentication(ctx context.Context, authenticationId string) ApiGetAuthenticationRequest {
 	return ApiGetAuthenticationRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		authenticationId: authenticationId,
 	}
 }
 
 // Execute executes the request
-//  @return GetAuthentication200Response
+//
+//	@return GetAuthentication200Response
 func (a *ProfilesAPIService) GetAuthenticationExecute(r ApiGetAuthenticationRequest) (*GetAuthentication200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetAuthentication200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetAuthentication200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.GetAuthentication")
@@ -1368,8 +1377,8 @@ func (a *ProfilesAPIService) GetAuthenticationExecute(r ApiGetAuthenticationRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1387,9 +1396,9 @@ func (a *ProfilesAPIService) GetAuthenticationExecute(r ApiGetAuthenticationRequ
 }
 
 type ApiGetProfileRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ProfilesAPIService
-	profileId string
+	profileId  string
 }
 
 func (r ApiGetProfileRequest) Execute() (*GetProfile200Response, *http.Response, error) {
@@ -1401,26 +1410,27 @@ GetProfile Get a profile
 
 Get a profile by ID
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The profile ID
- @return ApiGetProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The profile ID
+	@return ApiGetProfileRequest
 */
 func (a *ProfilesAPIService) GetProfile(ctx context.Context, profileId string) ApiGetProfileRequest {
 	return ApiGetProfileRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) GetProfileExecute(r ApiGetProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.GetProfile")
@@ -1495,8 +1505,8 @@ func (a *ProfilesAPIService) GetProfileExecute(r ApiGetProfileRequest) (*GetProf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1514,32 +1524,32 @@ func (a *ProfilesAPIService) GetProfileExecute(r ApiGetProfileRequest) (*GetProf
 }
 
 type ApiListProfilesRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	cursor *string
-	size *int
-	sortType *string
-	sortDirection *string
-	search *string
-	assetIds *string
-	assetSchemaIds *ListProfilesAssetSchemaIdsParameter
-	assetTypes *[]string
-	assetStatuses *[]string
-	domains *string
-	ids *string
-	issueIds *string
-	tagIds *string
-	projectIds *ListProfilesProjectIdsParameter
-	scanIds *string
-	initiators *[]string
-	kinds *[]string
-	lastScanStatuses *[]string
-	risks *[]string
-	problemCodes *[]string
+	ctx               context.Context
+	ApiService        *ProfilesAPIService
+	cursor            *string
+	size              *int
+	sortType          *string
+	sortDirection     *string
+	search            *string
+	assetIds          *string
+	assetSchemaIds    *ListProfilesAssetSchemaIdsParameter
+	assetTypes        *[]string
+	assetStatuses     *[]string
+	domains           *string
+	ids               *string
+	issueIds          *string
+	tagIds            *string
+	projectIds        *ListProfilesProjectIdsParameter
+	scanIds           *string
+	initiators        *[]string
+	kinds             *[]string
+	lastScanStatuses  *[]string
+	risks             *[]string
+	problemCodes      *[]string
 	problemSeverities *[]string
-	noProjects *string
-	noTags *string
-	dnf *string
+	noProjects        *string
+	noTags            *string
+	dnf               *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1695,24 +1705,25 @@ ListProfiles List profiles
 
 List and search profiles of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListProfilesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListProfilesRequest
 */
 func (a *ProfilesAPIService) ListProfiles(ctx context.Context) ApiListProfilesRequest {
 	return ApiListProfilesRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListProfiles200Response
+//
+//	@return ListProfiles200Response
 func (a *ProfilesAPIService) ListProfilesExecute(r ApiListProfilesRequest) (*ListProfiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListProfiles200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListProfiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.ListProfiles")
@@ -1922,8 +1933,8 @@ func (a *ProfilesAPIService) ListProfilesExecute(r ApiListProfilesRequest) (*Lis
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1941,21 +1952,21 @@ func (a *ProfilesAPIService) ListProfilesExecute(r ApiListProfilesRequest) (*Lis
 }
 
 type ApiProblemsRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	cursor *string
-	size *int
-	sortType *string
-	sortDirection *string
-	assetIds *string
-	domains *string
-	issueIds *string
-	tagIds *string
-	search *string
-	initiators *[]string
-	kinds *[]string
-	risks *[]string
-	problemCodes *[]string
+	ctx               context.Context
+	ApiService        *ProfilesAPIService
+	cursor            *string
+	size              *int
+	sortType          *string
+	sortDirection     *string
+	assetIds          *string
+	domains           *string
+	issueIds          *string
+	tagIds            *string
+	search            *string
+	initiators        *[]string
+	kinds             *[]string
+	risks             *[]string
+	problemCodes      *[]string
 	problemSeverities *[]string
 }
 
@@ -2052,24 +2063,25 @@ Problems List all scan statuses and problems
 
 List all scan statuses and problems
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiProblemsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiProblemsRequest
 */
 func (a *ProfilesAPIService) Problems(ctx context.Context) ApiProblemsRequest {
 	return ApiProblemsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return Problems200Response
+//
+//	@return Problems200Response
 func (a *ProfilesAPIService) ProblemsExecute(r ApiProblemsRequest) (*Problems200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *Problems200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Problems200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.Problems")
@@ -2225,8 +2237,8 @@ func (a *ProfilesAPIService) ProblemsExecute(r ApiProblemsRequest) (*Problems200
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2244,8 +2256,8 @@ func (a *ProfilesAPIService) ProblemsExecute(r ApiProblemsRequest) (*Problems200
 }
 
 type ApiStartAuthenticationRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
+	ctx                        context.Context
+	ApiService                 *ProfilesAPIService
 	startAuthenticationRequest *StartAuthenticationRequest
 }
 
@@ -2263,24 +2275,25 @@ StartAuthentication Start an authentication configuration check
 
 Validates authentication credentials without running a full scan. Provide `authentication` directly, or pass a `profileId` to reuse its saved authentication (optionally overriding it). Poll `GET /authentications/{id}` until `status` is FINISHED, FAILED, or CANCELED.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiStartAuthenticationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiStartAuthenticationRequest
 */
 func (a *ProfilesAPIService) StartAuthentication(ctx context.Context) ApiStartAuthenticationRequest {
 	return ApiStartAuthenticationRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return StartAuthentication200Response
+//
+//	@return StartAuthentication200Response
 func (a *ProfilesAPIService) StartAuthenticationExecute(r ApiStartAuthenticationRequest) (*StartAuthentication200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *StartAuthentication200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *StartAuthentication200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.StartAuthentication")
@@ -2356,8 +2369,8 @@ func (a *ProfilesAPIService) StartAuthenticationExecute(r ApiStartAuthentication
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2375,9 +2388,9 @@ func (a *ProfilesAPIService) StartAuthenticationExecute(r ApiStartAuthentication
 }
 
 type ApiUpdateContinuousPentestRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                          context.Context
+	ApiService                   *ProfilesAPIService
+	profileId                    string
 	continuousPentestUpdateInput *ContinuousPentestUpdateInput
 }
 
@@ -2397,26 +2410,27 @@ Edit the watched repositories and the cadence of an enabled continuous pentest. 
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The AI Pentest profile ID
- @return ApiUpdateContinuousPentestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The AI Pentest profile ID
+	@return ApiUpdateContinuousPentestRequest
 */
 func (a *ProfilesAPIService) UpdateContinuousPentest(ctx context.Context, profileId string) ApiUpdateContinuousPentestRequest {
 	return ApiUpdateContinuousPentestRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return UpdateContinuousPentest200Response
+//
+//	@return UpdateContinuousPentest200Response
 func (a *ProfilesAPIService) UpdateContinuousPentestExecute(r ApiUpdateContinuousPentestRequest) (*UpdateContinuousPentest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *UpdateContinuousPentest200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *UpdateContinuousPentest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.UpdateContinuousPentest")
@@ -2493,8 +2507,8 @@ func (a *ProfilesAPIService) UpdateContinuousPentestExecute(r ApiUpdateContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2504,8 +2518,8 @@ func (a *ProfilesAPIService) UpdateContinuousPentestExecute(r ApiUpdateContinuou
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2523,9 +2537,9 @@ func (a *ProfilesAPIService) UpdateContinuousPentestExecute(r ApiUpdateContinuou
 }
 
 type ApiUpdateProfileRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                  context.Context
+	ApiService           *ProfilesAPIService
+	profileId            string
 	updateProfileRequest *UpdateProfileRequest
 }
 
@@ -2544,26 +2558,27 @@ UpdateProfile Update a profile
 
 Update a profile of a given scanner kind
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The profile ID
- @return ApiUpdateProfileRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The profile ID
+	@return ApiUpdateProfileRequest
 */
 func (a *ProfilesAPIService) UpdateProfile(ctx context.Context, profileId string) ApiUpdateProfileRequest {
 	return ApiUpdateProfileRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
 func (a *ProfilesAPIService) UpdateProfileExecute(r ApiUpdateProfileRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.UpdateProfile")
@@ -2640,8 +2655,8 @@ func (a *ProfilesAPIService) UpdateProfileExecute(r ApiUpdateProfileRequest) (*G
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2651,8 +2666,8 @@ func (a *ProfilesAPIService) UpdateProfileExecute(r ApiUpdateProfileRequest) (*G
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2670,9 +2685,9 @@ func (a *ProfilesAPIService) UpdateProfileExecute(r ApiUpdateProfileRequest) (*G
 }
 
 type ApiUpdateProfileConfigurationRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                               context.Context
+	ApiService                        *ProfilesAPIService
+	profileId                         string
 	updateProfileConfigurationRequest *UpdateProfileConfigurationRequest
 }
 
@@ -2691,26 +2706,27 @@ UpdateProfileConfiguration Update profile configuration
 
 Update the configuration of a profile. A deprecated `max_duration` in the configuration sets the profile's maximum scan duration when it is a whole number of minutes in the profile kind's range: 60 to 600 for DAST profiles, 360 to 1440 for AI pentest profiles. Any other value is ignored and leaves the duration unchanged.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The profile ID
- @return ApiUpdateProfileConfigurationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The profile ID
+	@return ApiUpdateProfileConfigurationRequest
 */
 func (a *ProfilesAPIService) UpdateProfileConfiguration(ctx context.Context, profileId string) ApiUpdateProfileConfigurationRequest {
 	return ApiUpdateProfileConfigurationRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]*interface{}
+//
+//	@return map[string]*interface{}
 func (a *ProfilesAPIService) UpdateProfileConfigurationExecute(r ApiUpdateProfileConfigurationRequest) (map[string]*interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  map[string]*interface{}
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue map[string]*interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.UpdateProfileConfiguration")
@@ -2787,8 +2803,8 @@ func (a *ProfilesAPIService) UpdateProfileConfigurationExecute(r ApiUpdateProfil
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2798,8 +2814,8 @@ func (a *ProfilesAPIService) UpdateProfileConfigurationExecute(r ApiUpdateProfil
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2817,9 +2833,9 @@ func (a *ProfilesAPIService) UpdateProfileConfigurationExecute(r ApiUpdateProfil
 }
 
 type ApiUpdateProfileSchemaRequest struct {
-	ctx context.Context
-	ApiService *ProfilesAPIService
-	profileId string
+	ctx                        context.Context
+	ApiService                 *ProfilesAPIService
+	profileId                  string
 	updateProfileSchemaRequest *UpdateProfileSchemaRequest
 }
 
@@ -2836,7 +2852,6 @@ func (r ApiUpdateProfileSchemaRequest) Execute() (*GetProfile200Response, *http.
 /*
 UpdateProfileSchema Update profile schema
 
-
 *This route is deprecated. Use [PUT /profiles/:profileId](#tag/profiles/PUT/profiles/:profileId) with `extraAssetIds` instead.*
 
 Update the schema used to scan this profile.
@@ -2844,31 +2859,31 @@ The schema ID is the ID of a schema uploaded to the Escape Platform using the [P
 
 **Migration:** send `extraAssetIds` on `PUT /profiles/:profileId` with every schema asset ID to link (one or more). Example: `{ "extraAssetIds": ["<schema-asset-id-1>", "<schema-asset-id-2>"] }`.
 
-
-
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param profileId The profile ID
- @return ApiUpdateProfileSchemaRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param profileId The profile ID
+	@return ApiUpdateProfileSchemaRequest
 
 Deprecated
 */
 func (a *ProfilesAPIService) UpdateProfileSchema(ctx context.Context, profileId string) ApiUpdateProfileSchemaRequest {
 	return ApiUpdateProfileSchemaRequest{
 		ApiService: a,
-		ctx: ctx,
-		profileId: profileId,
+		ctx:        ctx,
+		profileId:  profileId,
 	}
 }
 
 // Execute executes the request
-//  @return GetProfile200Response
+//
+//	@return GetProfile200Response
+//
 // Deprecated
 func (a *ProfilesAPIService) UpdateProfileSchemaExecute(r ApiUpdateProfileSchemaRequest) (*GetProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetProfile200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ProfilesAPIService.UpdateProfileSchema")
@@ -2945,8 +2960,8 @@ func (a *ProfilesAPIService) UpdateProfileSchemaExecute(r ApiUpdateProfileSchema
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2956,8 +2971,8 @@ func (a *ProfilesAPIService) UpdateProfileSchemaExecute(r ApiUpdateProfileSchema
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

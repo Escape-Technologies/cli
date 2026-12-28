@@ -31,7 +31,7 @@ type IssueTrendsInner struct {
 	// Number of LOW severity issues
 	LOW float32 `json:"LOW"`
 	// Number of INFO severity issues
-	INFO float32 `json:"INFO"`
+	INFO                 float32 `json:"INFO"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -205,7 +205,7 @@ func (o *IssueTrendsInner) SetINFO(v float32) {
 }
 
 func (o IssueTrendsInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -246,10 +246,10 @@ func (o *IssueTrendsInner) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -315,5 +315,3 @@ func (v *NullableIssueTrendsInner) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

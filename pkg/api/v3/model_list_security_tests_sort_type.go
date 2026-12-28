@@ -21,7 +21,7 @@ type ListSecurityTestsSortType string
 // List of ListSecurityTestsSortType
 const (
 	LISTSECURITYTESTSSORTTYPE_ISSUES_COUNT ListSecurityTestsSortType = "ISSUES_COUNT"
-	LISTSECURITYTESTSSORTTYPE_SEVERITY ListSecurityTestsSortType = "SEVERITY"
+	LISTSECURITYTESTSSORTTYPE_SEVERITY     ListSecurityTestsSortType = "SEVERITY"
 )
 
 // All allowed values of ListSecurityTestsSortType enum
@@ -108,4 +108,3 @@ func (v *NullableListSecurityTestsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

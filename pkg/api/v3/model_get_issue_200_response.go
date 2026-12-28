@@ -25,12 +25,12 @@ type GetIssue200Response struct {
 	// The name of the issue
 	Name string `json:"name"`
 	// The full name of the issue
-	FullName string `json:"fullName"`
-	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY `json:"category"`
+	FullName string                                                                                             `json:"fullName"`
+	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY                                     `json:"category"`
 	Severity ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity"`
 	// Whether the severity has been manually overridden
-	ManualSeverity bool `json:"manualSeverity"`
-	Status ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status"`
+	ManualSeverity bool                                      `json:"manualSeverity"`
+	Status         ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status"`
 	// AI-generated contextual overview for the issue
 	Context *string `json:"context,omitempty"`
 	// Array of risk types associated with the issue
@@ -38,15 +38,15 @@ type GetIssue200Response struct {
 	// Unique identifier for the alert
 	AlertUid string `json:"alertUid"`
 	// When the issue was first created
-	CreatedAt string `json:"createdAt"`
-	Asset AssetDetailed `json:"asset"`
+	CreatedAt string        `json:"createdAt"`
+	Asset     AssetDetailed `json:"asset"`
 	// ID of the last scan where this issue was seen
-	LastSeenScanId *string `json:"lastSeenScanId,omitempty"`
-	LastSeenScan *ScanSummarized `json:"lastSeenScan,omitempty"`
+	LastSeenScanId *string         `json:"lastSeenScanId,omitempty"`
+	LastSeenScan   *ScanSummarized `json:"lastSeenScan,omitempty"`
 	// ID of the first scan where this issue was seen
 	FirstSeenScanId *string `json:"firstSeenScanId,omitempty"`
 	// ID of the custom rule if this is a custom issue
-	CustomRuleId *string `json:"customRuleId,omitempty"`
+	CustomRuleId *string                         `json:"customRuleId,omitempty"`
 	SecurityTest GetIssue200ResponseSecurityTest `json:"securityTest"`
 	// Framework used for AI remediation
 	AiRemediationFramework string `json:"aiRemediationFramework"`
@@ -57,11 +57,11 @@ type GetIssue200Response struct {
 	// Short AI-generated remediation summary shown in the issue overview. Session credentials are redacted.
 	AiRemediationSummary *string `json:"aiRemediationSummary,omitempty"`
 	// Whether the AI remediation summary (`aiRemediationSummary`) was rated useful. Null when no feedback was given
-	AiRemediationSummaryFeedback *bool `json:"aiRemediationSummaryFeedback,omitempty"`
-	Cvss *GetIssue200ResponseCvss `json:"cvss,omitempty"`
+	AiRemediationSummaryFeedback *bool                    `json:"aiRemediationSummaryFeedback,omitempty"`
+	Cvss                         *GetIssue200ResponseCvss `json:"cvss,omitempty"`
 	// Compliances associated with the issue
 	Compliances []GetIssue200ResponseCompliancesInner `json:"compliances,omitempty"`
-	Links IssueSummarizedLinks `json:"links"`
+	Links       IssueSummarizedLinks                  `json:"links"`
 	// IDs of up to 5 events from the issue's last-seen scan, newest-first. Hydrate with GET /v3/events/:id for full payload (Exchange, etc.). Only populated by GET /v3/issues/:issueId. IDs are opaque strings (GraphQL `ID` scalars), not guaranteed UUIDs.
 	LatestEventIds []string `json:"latestEventIds,omitempty"`
 	// True when the last-seen scan has more than 5 events. Use GET /v3/events?issueIds=<id>&scanIds=<lastSeenScanId> for the full list.
@@ -81,13 +81,13 @@ type GetIssue200Response struct {
 	// Root causes of the finding, in order
 	Causes []IssueCause `json:"causes"`
 	// Attack chain steps (AI pentest findings), in order
-	AttackChain []IssueAttackChainStep `json:"attackChain"`
+	AttackChain     []IssueAttackChainStep             `json:"attackChain"`
 	AiFalsePositive GetIssue200ResponseAiFalsePositive `json:"aiFalsePositive"`
-	Ticket *IssueTicket `json:"ticket,omitempty"`
+	Ticket          *IssueTicket                       `json:"ticket,omitempty"`
 	// Ready-to-use prompt that asks a coding agent to fix this finding
 	FixPrompt string `json:"fixPrompt"`
 	// ID of the retest validation tied to this issue, if any
-	RetestValidationId *string `json:"retestValidationId,omitempty"`
+	RetestValidationId   *string `json:"retestValidationId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1205,7 +1205,7 @@ func (o *GetIssue200Response) SetRetestValidationId(v string) {
 }
 
 func (o GetIssue200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1329,10 +1329,10 @@ func (o *GetIssue200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -1431,5 +1431,3 @@ func (v *NullableGetIssue200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

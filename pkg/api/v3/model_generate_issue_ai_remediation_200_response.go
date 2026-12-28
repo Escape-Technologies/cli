@@ -24,7 +24,7 @@ type GenerateIssueAiRemediation200Response struct {
 	// Whether the generation request was accepted. False when an identical request is already in flight.
 	Generated bool `json:"generated"`
 	// Whether this trigger synchronously cleared an existing full remediation (and its feedback). Always false for the `summary` kind, which is replaced asynchronously once the generation job succeeds.
-	Cleared bool `json:"cleared"`
+	Cleared              bool `json:"cleared"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -123,7 +123,7 @@ func (o *GenerateIssueAiRemediation200Response) SetCleared(v bool) {
 }
 
 func (o GenerateIssueAiRemediation200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -158,10 +158,10 @@ func (o *GenerateIssueAiRemediation200Response) UnmarshalJSON(data []byte) (err 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -224,5 +224,3 @@ func (v *NullableGenerateIssueAiRemediation200Response) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

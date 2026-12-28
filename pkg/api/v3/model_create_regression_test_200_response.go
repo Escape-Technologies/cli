@@ -27,9 +27,9 @@ type CreateRegressionTest200Response struct {
 	// Free-form context given to the agent alongside the source report
 	AdditionalContext string `json:"additionalContext"`
 	// The name of the uploaded source report file
-	InputFilename string `json:"inputFilename"`
-	InputFormat ENUMPROPERTIESDATAITEMSPROPERTIESINPUTFORMAT `json:"inputFormat"`
-	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
+	InputFilename string                                       `json:"inputFilename"`
+	InputFormat   ENUMPROPERTIESDATAITEMSPROPERTIESINPUTFORMAT `json:"inputFormat"`
+	Status        ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS      `json:"status"`
 	// A signed URL to download the source report. It expires after a short period.
 	SignedUrl string `json:"signedUrl"`
 	// When the regression test was created
@@ -39,7 +39,7 @@ type CreateRegressionTest200Response struct {
 	// The most recent runs of the regression test, most recent first. Capped; page through all runs with GET /v3/regression-tests/{regressionTestId}/history.
 	Runs []RegressionTestRun `json:"runs"`
 	// Whether more runs exist beyond the embedded `runs`. Page through all runs with GET /v3/regression-tests/{regressionTestId}/history.
-	HasMoreRuns bool `json:"hasMoreRuns"`
+	HasMoreRuns          bool `json:"hasMoreRuns"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -338,7 +338,7 @@ func (o *CreateRegressionTest200Response) SetHasMoreRuns(v bool) {
 }
 
 func (o CreateRegressionTest200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -389,10 +389,10 @@ func (o *CreateRegressionTest200Response) UnmarshalJSON(data []byte) (err error)
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -463,5 +463,3 @@ func (v *NullableCreateRegressionTest200Response) UnmarshalJSON(src []byte) erro
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

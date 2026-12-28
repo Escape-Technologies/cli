@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"time"
 	"fmt"
+	"time"
 )
 
 // checks if the ScenarioTemplateSummary type satisfies the MappedNullable interface at compile time
@@ -26,14 +26,14 @@ type ScenarioTemplateSummary struct {
 	// The name of the scenario template
 	Name string `json:"name"`
 	// What the scenario template tests
-	Description string `json:"description"`
-	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
+	Description string                                  `json:"description"`
+	Status      ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
 	// Attack vector of the scenario template, when generation assigned one
 	Type *string `json:"type,omitempty"`
 	// When the scenario template was created
 	CreatedAt time.Time `json:"createdAt"`
 	// When the scenario template was last updated
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt            time.Time `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -239,7 +239,7 @@ func (o *ScenarioTemplateSummary) SetUpdatedAt(v time.Time) {
 }
 
 func (o ScenarioTemplateSummary) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -283,10 +283,10 @@ func (o *ScenarioTemplateSummary) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -353,5 +353,3 @@ func (v *NullableScenarioTemplateSummary) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -23,7 +23,7 @@ var _ MappedNullable = &UpdateProfileRequestRulesInnerOneOf1{}
 type UpdateProfileRequestRulesInnerOneOf1 struct {
 	Type ENUMGRAPHQL `json:"type"`
 	// GraphQL operation with wildcards (e.g. mutation.deleteAccount or mutation.delete*)
-	Target string `json:"target"`
+	Target               string `json:"target"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -119,7 +119,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf1) SetTarget(v string) {
 }
 
 func (o UpdateProfileRequestRulesInnerOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -155,7 +155,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf1) UnmarshalJSON(data []byte) (err e
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -169,7 +169,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf1) UnmarshalJSON(data []byte) (err e
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -231,5 +231,3 @@ func (v *NullableUpdateProfileRequestRulesInnerOneOf1) UnmarshalJSON(src []byte)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

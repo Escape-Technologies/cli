@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"time"
 	"fmt"
+	"time"
 )
 
 // checks if the CreateWorkflow200Response type satisfies the MappedNullable interface at compile time
@@ -26,14 +26,14 @@ type CreateWorkflow200Response struct {
 	// The name of the workflow.
 	Name *string `json:"name,omitempty"`
 	// The description of the workflow. Null when the workflow has no description.
-	Description *string `json:"description,omitempty"`
-	Trigger ENUMPROPERTIESDATAITEMSPROPERTIESTRIGGER `json:"trigger"`
+	Description *string                                  `json:"description,omitempty"`
+	Trigger     ENUMPROPERTIESDATAITEMSPROPERTIESTRIGGER `json:"trigger"`
 	// Whether the workflow is paused.
 	Paused bool `json:"paused"`
 	// The throttle in milliseconds for the workflow.
-	ThrottleMs *float32 `json:"throttleMs,omitempty"`
-	Filter NullableWorkflowFilter `json:"filter"`
-	View *WorkflowView `json:"view,omitempty"`
+	ThrottleMs *float32               `json:"throttleMs,omitempty"`
+	Filter     NullableWorkflowFilter `json:"filter"`
+	View       *WorkflowView          `json:"view,omitempty"`
 	// Projects the workflow applies to. Empty when the workflow is organization-wide.
 	Projects []WorkflowProject `json:"projects"`
 	// The date and time the workflow was created.
@@ -42,8 +42,8 @@ type CreateWorkflow200Response struct {
 	UpdatedAt time.Time `json:"updatedAt"`
 	// Deprecated. Always empty. Use `filter` and `view` instead.
 	// Deprecated
-	Filters []WorkflowLegacyFilter `json:"filters"`
-	Actions []WorkflowSummarizedActionsInner `json:"actions"`
+	Filters              []WorkflowLegacyFilter           `json:"filters"`
+	Actions              []WorkflowSummarizedActionsInner `json:"actions"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -440,7 +440,7 @@ func (o *CreateWorkflow200Response) SetActions(v []WorkflowSummarizedActionsInne
 }
 
 func (o CreateWorkflow200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -500,10 +500,10 @@ func (o *CreateWorkflow200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -576,5 +576,3 @@ func (v *NullableCreateWorkflow200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

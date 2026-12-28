@@ -19,13 +19,12 @@ import (
 	"strings"
 )
 
-
 // RegressionTestsAPIService RegressionTestsAPI service
 type RegressionTestsAPIService service
 
 type ApiCreateRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx                       context.Context
+	ApiService                *RegressionTestsAPIService
 	createRegressionTestInput *CreateRegressionTestInput
 }
 
@@ -45,24 +44,25 @@ Create a regression test from a source report. Upload the report first with POST
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) CreateRegressionTest(ctx context.Context) ApiCreateRegressionTestRequest {
 	return ApiCreateRegressionTestRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateRegressionTest200Response
+//
+//	@return CreateRegressionTest200Response
 func (a *RegressionTestsAPIService) CreateRegressionTestExecute(r ApiCreateRegressionTestRequest) (*CreateRegressionTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateRegressionTest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateRegressionTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.CreateRegressionTest")
@@ -138,8 +138,8 @@ func (a *RegressionTestsAPIService) CreateRegressionTestExecute(r ApiCreateRegre
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -157,8 +157,8 @@ func (a *RegressionTestsAPIService) CreateRegressionTestExecute(r ApiCreateRegre
 }
 
 type ApiDeleteRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx              context.Context
+	ApiService       *RegressionTestsAPIService
 	regressionTestId string
 }
 
@@ -173,26 +173,27 @@ Delete a regression test and its source report. This is a destructive operation.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiDeleteRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiDeleteRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) DeleteRegressionTest(ctx context.Context, regressionTestId string) ApiDeleteRegressionTestRequest {
 	return ApiDeleteRegressionTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return DeleteProfile200Response
+//
+//	@return DeleteProfile200Response
 func (a *RegressionTestsAPIService) DeleteRegressionTestExecute(r ApiDeleteRegressionTestRequest) (*DeleteProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeleteProfile200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DeleteProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.DeleteRegressionTest")
@@ -267,8 +268,8 @@ func (a *RegressionTestsAPIService) DeleteRegressionTestExecute(r ApiDeleteRegre
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -278,8 +279,8 @@ func (a *RegressionTestsAPIService) DeleteRegressionTestExecute(r ApiDeleteRegre
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -297,8 +298,8 @@ func (a *RegressionTestsAPIService) DeleteRegressionTestExecute(r ApiDeleteRegre
 }
 
 type ApiGetRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx              context.Context
+	ApiService       *RegressionTestsAPIService
 	regressionTestId string
 }
 
@@ -313,26 +314,27 @@ Get a regression test by ID, including its runs. When the test does not exist (o
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiGetRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiGetRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) GetRegressionTest(ctx context.Context, regressionTestId string) ApiGetRegressionTestRequest {
 	return ApiGetRegressionTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateRegressionTest200Response
+//
+//	@return CreateRegressionTest200Response
 func (a *RegressionTestsAPIService) GetRegressionTestExecute(r ApiGetRegressionTestRequest) (*CreateRegressionTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateRegressionTest200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateRegressionTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.GetRegressionTest")
@@ -407,8 +409,8 @@ func (a *RegressionTestsAPIService) GetRegressionTestExecute(r ApiGetRegressionT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -418,8 +420,8 @@ func (a *RegressionTestsAPIService) GetRegressionTestExecute(r ApiGetRegressionT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -437,11 +439,11 @@ func (a *RegressionTestsAPIService) GetRegressionTestExecute(r ApiGetRegressionT
 }
 
 type ApiListRegressionTestHistoryRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx              context.Context
+	ApiService       *RegressionTestsAPIService
 	regressionTestId string
-	cursor *string
-	size *int
+	cursor           *string
+	size             *int
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -467,26 +469,27 @@ List the runs of a regression test, most recent first. When the test does not ex
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiListRegressionTestHistoryRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiListRegressionTestHistoryRequest
 */
 func (a *RegressionTestsAPIService) ListRegressionTestHistory(ctx context.Context, regressionTestId string) ApiListRegressionTestHistoryRequest {
 	return ApiListRegressionTestHistoryRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return ListRegressionTestHistory200Response
+//
+//	@return ListRegressionTestHistory200Response
 func (a *RegressionTestsAPIService) ListRegressionTestHistoryExecute(r ApiListRegressionTestHistoryRequest) (*ListRegressionTestHistory200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListRegressionTestHistory200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListRegressionTestHistory200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.ListRegressionTestHistory")
@@ -567,8 +570,8 @@ func (a *RegressionTestsAPIService) ListRegressionTestHistoryExecute(r ApiListRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -578,8 +581,8 @@ func (a *RegressionTestsAPIService) ListRegressionTestHistoryExecute(r ApiListRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -597,11 +600,11 @@ func (a *RegressionTestsAPIService) ListRegressionTestHistoryExecute(r ApiListRe
 }
 
 type ApiListRegressionTestsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *RegressionTestsAPIService
-	cursor *string
-	size *int
-	search *string
+	cursor     *string
+	size       *int
+	search     *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -633,24 +636,25 @@ List the regression tests of the organization, most recent first.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListRegressionTestsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListRegressionTestsRequest
 */
 func (a *RegressionTestsAPIService) ListRegressionTests(ctx context.Context) ApiListRegressionTestsRequest {
 	return ApiListRegressionTestsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListRegressionTests200Response
+//
+//	@return ListRegressionTests200Response
 func (a *RegressionTestsAPIService) ListRegressionTestsExecute(r ApiListRegressionTestsRequest) (*ListRegressionTests200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListRegressionTests200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListRegressionTests200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.ListRegressionTests")
@@ -733,8 +737,8 @@ func (a *RegressionTestsAPIService) ListRegressionTestsExecute(r ApiListRegressi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -752,10 +756,10 @@ func (a *RegressionTestsAPIService) ListRegressionTestsExecute(r ApiListRegressi
 }
 
 type ApiReplyRegressionTestClarificationRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
-	regressionTestId string
-	runId string
+	ctx                                   context.Context
+	ApiService                            *RegressionTestsAPIService
+	regressionTestId                      string
+	runId                                 string
 	replyRegressionTestClarificationInput *ReplyRegressionTestClarificationInput
 }
 
@@ -775,28 +779,29 @@ Answer the clarification question asked by the agent during a run. The run must 
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @param runId The regression test run ID
- @return ApiReplyRegressionTestClarificationRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@param runId The regression test run ID
+	@return ApiReplyRegressionTestClarificationRequest
 */
 func (a *RegressionTestsAPIService) ReplyRegressionTestClarification(ctx context.Context, regressionTestId string, runId string) ApiReplyRegressionTestClarificationRequest {
 	return ApiReplyRegressionTestClarificationRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
-		runId: runId,
+		runId:            runId,
 	}
 }
 
 // Execute executes the request
-//  @return ReplyRegressionTestClarification200Response
+//
+//	@return ReplyRegressionTestClarification200Response
 func (a *RegressionTestsAPIService) ReplyRegressionTestClarificationExecute(r ApiReplyRegressionTestClarificationRequest) (*ReplyRegressionTestClarification200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ReplyRegressionTestClarification200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ReplyRegressionTestClarification200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.ReplyRegressionTestClarification")
@@ -874,8 +879,8 @@ func (a *RegressionTestsAPIService) ReplyRegressionTestClarificationExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -885,8 +890,8 @@ func (a *RegressionTestsAPIService) ReplyRegressionTestClarificationExecute(r Ap
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -904,8 +909,8 @@ func (a *RegressionTestsAPIService) ReplyRegressionTestClarificationExecute(r Ap
 }
 
 type ApiRunRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx              context.Context
+	ApiService       *RegressionTestsAPIService
 	regressionTestId string
 }
 
@@ -920,26 +925,27 @@ Start a run of the regression test. The run is asynchronous: poll the test or it
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiRunRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiRunRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) RunRegressionTest(ctx context.Context, regressionTestId string) ApiRunRegressionTestRequest {
 	return ApiRunRegressionTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateRegressionTest200Response
+//
+//	@return CreateRegressionTest200Response
 func (a *RegressionTestsAPIService) RunRegressionTestExecute(r ApiRunRegressionTestRequest) (*CreateRegressionTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateRegressionTest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateRegressionTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.RunRegressionTest")
@@ -1014,8 +1020,8 @@ func (a *RegressionTestsAPIService) RunRegressionTestExecute(r ApiRunRegressionT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1025,8 +1031,8 @@ func (a *RegressionTestsAPIService) RunRegressionTestExecute(r ApiRunRegressionT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1044,8 +1050,8 @@ func (a *RegressionTestsAPIService) RunRegressionTestExecute(r ApiRunRegressionT
 }
 
 type ApiStopRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
+	ctx              context.Context
+	ApiService       *RegressionTestsAPIService
 	regressionTestId string
 }
 
@@ -1060,26 +1066,27 @@ Stop the run in progress for a regression test. A run that already finished is l
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiStopRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiStopRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) StopRegressionTest(ctx context.Context, regressionTestId string) ApiStopRegressionTestRequest {
 	return ApiStopRegressionTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateRegressionTest200Response
+//
+//	@return CreateRegressionTest200Response
 func (a *RegressionTestsAPIService) StopRegressionTestExecute(r ApiStopRegressionTestRequest) (*CreateRegressionTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateRegressionTest200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateRegressionTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.StopRegressionTest")
@@ -1154,8 +1161,8 @@ func (a *RegressionTestsAPIService) StopRegressionTestExecute(r ApiStopRegressio
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1165,8 +1172,8 @@ func (a *RegressionTestsAPIService) StopRegressionTestExecute(r ApiStopRegressio
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1184,9 +1191,9 @@ func (a *RegressionTestsAPIService) StopRegressionTestExecute(r ApiStopRegressio
 }
 
 type ApiUpdateRegressionTestRequest struct {
-	ctx context.Context
-	ApiService *RegressionTestsAPIService
-	regressionTestId string
+	ctx                         context.Context
+	ApiService                  *RegressionTestsAPIService
+	regressionTestId            string
 	updateRegressionTestRequest *UpdateRegressionTestRequest
 }
 
@@ -1206,26 +1213,27 @@ Update the name and/or the additional context of a regression test.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param regressionTestId The regression test ID
- @return ApiUpdateRegressionTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param regressionTestId The regression test ID
+	@return ApiUpdateRegressionTestRequest
 */
 func (a *RegressionTestsAPIService) UpdateRegressionTest(ctx context.Context, regressionTestId string) ApiUpdateRegressionTestRequest {
 	return ApiUpdateRegressionTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:       a,
+		ctx:              ctx,
 		regressionTestId: regressionTestId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateRegressionTest200Response
+//
+//	@return CreateRegressionTest200Response
 func (a *RegressionTestsAPIService) UpdateRegressionTestExecute(r ApiUpdateRegressionTestRequest) (*CreateRegressionTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateRegressionTest200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateRegressionTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RegressionTestsAPIService.UpdateRegressionTest")
@@ -1302,8 +1310,8 @@ func (a *RegressionTestsAPIService) UpdateRegressionTestExecute(r ApiUpdateRegre
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1313,8 +1321,8 @@ func (a *RegressionTestsAPIService) UpdateRegressionTestExecute(r ApiUpdateRegre
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

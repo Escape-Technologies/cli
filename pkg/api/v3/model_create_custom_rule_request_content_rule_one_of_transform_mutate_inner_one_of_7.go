@@ -21,9 +21,9 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfTransformMutateIn
 
 // CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7 struct for CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7
 type CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7 struct {
-	Key ENUMREQUESTMETHOD `json:"key"`
-	Value *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"value,omitempty"`
-	Values []ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"values,omitempty"`
+	Key                  ENUMREQUESTMETHOD                                                                     `json:"key"`
+	Value                *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD  `json:"value,omitempty"`
+	Values               []ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"values,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -31,7 +31,7 @@ type _CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7 CreateCu
 
 func (o *CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		Key json.RawMessage `json:"key"`
+		Key   json.RawMessage `json:"key"`
 		Value json.RawMessage `json:"value,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
@@ -171,7 +171,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7) SetV
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -211,7 +211,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7) Unma
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -225,7 +225,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneOf7) Unma
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -288,5 +288,3 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfTransformMutateInnerOneO
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

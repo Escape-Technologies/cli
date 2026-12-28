@@ -18,7 +18,7 @@ import (
 
 // CreateCustomRule200ResponseContentRule - struct for CreateCustomRule200ResponseContentRule
 type CreateCustomRule200ResponseContentRule struct {
-	CreateCustomRule200ResponseContentRuleOneOf *CreateCustomRule200ResponseContentRuleOneOf
+	CreateCustomRule200ResponseContentRuleOneOf  *CreateCustomRule200ResponseContentRuleOneOf
 	CreateCustomRule200ResponseContentRuleOneOf1 *CreateCustomRule200ResponseContentRuleOneOf1
 }
 
@@ -35,7 +35,6 @@ func CreateCustomRule200ResponseContentRuleOneOf1AsCreateCustomRule200ResponseCo
 		CreateCustomRule200ResponseContentRuleOneOf1: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CreateCustomRule200ResponseContentRule) UnmarshalJSON(data []byte) error {
@@ -106,7 +105,7 @@ func (src CreateCustomRule200ResponseContentRule) MarshalJSON() ([]byte, error) 
 }
 
 // Get the actual instance
-func (obj *CreateCustomRule200ResponseContentRule) GetActualInstance() (interface{}) {
+func (obj *CreateCustomRule200ResponseContentRule) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -123,7 +122,7 @@ func (obj *CreateCustomRule200ResponseContentRule) GetActualInstance() (interfac
 }
 
 // Get the actual instance value
-func (obj CreateCustomRule200ResponseContentRule) GetActualInstanceValue() (interface{}) {
+func (obj CreateCustomRule200ResponseContentRule) GetActualInstanceValue() interface{} {
 	if obj.CreateCustomRule200ResponseContentRuleOneOf != nil {
 		return *obj.CreateCustomRule200ResponseContentRuleOneOf
 	}
@@ -171,5 +170,3 @@ func (v *NullableCreateCustomRule200ResponseContentRule) UnmarshalJSON(src []byt
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

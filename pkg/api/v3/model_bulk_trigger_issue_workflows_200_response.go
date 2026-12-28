@@ -27,7 +27,7 @@ type BulkTriggerIssueWorkflows200Response struct {
 	// Whether this was a preview with no workflow triggered
 	DryRun bool `json:"dryRun"`
 	// Unique workflows triggered across every batch
-	Workflows []BulkTriggerIssueWorkflows200ResponseWorkflowsInner `json:"workflows"`
+	Workflows            []BulkTriggerIssueWorkflows200ResponseWorkflowsInner `json:"workflows"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -151,7 +151,7 @@ func (o *BulkTriggerIssueWorkflows200Response) SetWorkflows(v []BulkTriggerIssue
 }
 
 func (o BulkTriggerIssueWorkflows200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,10 +188,10 @@ func (o *BulkTriggerIssueWorkflows200Response) UnmarshalJSON(data []byte) (err e
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -255,5 +255,3 @@ func (v *NullableBulkTriggerIssueWorkflows200Response) UnmarshalJSON(src []byte)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

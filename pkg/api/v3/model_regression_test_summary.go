@@ -25,13 +25,13 @@ type RegressionTestSummary struct {
 	// The name of the regression test
 	Name string `json:"name"`
 	// The name of the uploaded source report file
-	InputFilename string `json:"inputFilename"`
-	InputFormat ENUMPROPERTIESDATAITEMSPROPERTIESINPUTFORMAT `json:"inputFormat"`
-	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
+	InputFilename string                                       `json:"inputFilename"`
+	InputFormat   ENUMPROPERTIESDATAITEMSPROPERTIESINPUTFORMAT `json:"inputFormat"`
+	Status        ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS      `json:"status"`
 	// When the regression test was created
 	CreatedAt string `json:"createdAt"`
 	// When the regression test was last updated
-	UpdatedAt string `json:"updatedAt"`
+	UpdatedAt            string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -230,7 +230,7 @@ func (o *RegressionTestSummary) SetUpdatedAt(v string) {
 }
 
 func (o RegressionTestSummary) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -273,10 +273,10 @@ func (o *RegressionTestSummary) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -343,5 +343,3 @@ func (v *NullableRegressionTestSummary) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

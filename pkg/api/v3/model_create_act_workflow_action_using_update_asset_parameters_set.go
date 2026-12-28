@@ -19,9 +19,9 @@ var _ MappedNullable = &CreateActWorkflowActionUsingUpdateAssetParametersSet{}
 
 // CreateActWorkflowActionUsingUpdateAssetParametersSet struct for CreateActWorkflowActionUsingUpdateAssetParametersSet
 type CreateActWorkflowActionUsingUpdateAssetParametersSet struct {
-	Status *ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status,omitempty"`
-	Tags []string `json:"tags,omitempty"`
-	ProjectIds []string `json:"projectIds,omitempty"`
+	Status               *ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status,omitempty"`
+	Tags                 []string                                                           `json:"tags,omitempty"`
+	ProjectIds           []string                                                           `json:"projectIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -141,7 +141,7 @@ func (o *CreateActWorkflowActionUsingUpdateAssetParametersSet) SetProjectIds(v [
 }
 
 func (o CreateActWorkflowActionUsingUpdateAssetParametersSet) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -225,5 +225,3 @@ func (v *NullableCreateActWorkflowActionUsingUpdateAssetParametersSet) Unmarshal
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

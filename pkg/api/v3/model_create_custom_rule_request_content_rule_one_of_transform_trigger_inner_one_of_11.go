@@ -21,12 +21,12 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfTransformTriggerI
 
 // CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11 struct for CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11
 type CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11 struct {
-	UseExtraction *bool `json:"use_extraction,omitempty"`
-	Is interface{} `json:"is,omitempty"`
-	IsNot interface{} `json:"is_not,omitempty"`
-	In []interface{} `json:"in,omitempty"`
-	Jq *string `json:"jq,omitempty"`
-	If ENUMREQUESTBODYJSON `json:"if"`
+	UseExtraction        *bool               `json:"use_extraction,omitempty"`
+	Is                   interface{}         `json:"is,omitempty"`
+	IsNot                interface{}         `json:"is_not,omitempty"`
+	In                   []interface{}       `json:"in,omitempty"`
+	Jq                   *string             `json:"jq,omitempty"`
+	If                   ENUMREQUESTBODYJSON `json:"if"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -259,7 +259,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11) Se
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -308,7 +308,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11) Un
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -322,7 +322,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf11) Un
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -388,5 +388,3 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

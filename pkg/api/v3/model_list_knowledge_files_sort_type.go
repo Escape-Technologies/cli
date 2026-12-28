@@ -21,9 +21,9 @@ type ListKnowledgeFilesSortType string
 // List of ListKnowledgeFilesSortType
 const (
 	LISTKNOWLEDGEFILESSORTTYPE_CREATED_AT ListKnowledgeFilesSortType = "CREATED_AT"
-	LISTKNOWLEDGEFILESSORTTYPE_KIND ListKnowledgeFilesSortType = "KIND"
-	LISTKNOWLEDGEFILESSORTTYPE_NAME ListKnowledgeFilesSortType = "NAME"
-	LISTKNOWLEDGEFILESSORTTYPE_STATUS ListKnowledgeFilesSortType = "STATUS"
+	LISTKNOWLEDGEFILESSORTTYPE_KIND       ListKnowledgeFilesSortType = "KIND"
+	LISTKNOWLEDGEFILESSORTTYPE_NAME       ListKnowledgeFilesSortType = "NAME"
+	LISTKNOWLEDGEFILESSORTTYPE_STATUS     ListKnowledgeFilesSortType = "STATUS"
 )
 
 // All allowed values of ListKnowledgeFilesSortType enum
@@ -112,4 +112,3 @@ func (v *NullableListKnowledgeFilesSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

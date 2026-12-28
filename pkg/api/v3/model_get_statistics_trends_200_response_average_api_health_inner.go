@@ -23,7 +23,7 @@ type GetStatisticsTrends200ResponseAverageApiHealthInner struct {
 	// Time bucket start date (ISO 8601). The bucket covers [x, x + interval), except the final bucket, which ends at `end`.
 	X string `json:"x"`
 	// Average API health score for the bucket, weighting each application equally. Each application contributes its last known finished-scan score, which is carried forward for buckets after its most recent scan, so a value can repeat across buckets; null when no application has scan data for the bucket.
-	Y *float32 `json:"y,omitempty"`
+	Y                    *float32 `json:"y,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -104,7 +104,7 @@ func (o *GetStatisticsTrends200ResponseAverageApiHealthInner) SetY(v float32) {
 }
 
 func (o GetStatisticsTrends200ResponseAverageApiHealthInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -138,10 +138,10 @@ func (o *GetStatisticsTrends200ResponseAverageApiHealthInner) UnmarshalJSON(data
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -203,5 +203,3 @@ func (v *NullableGetStatisticsTrends200ResponseAverageApiHealthInner) UnmarshalJ
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

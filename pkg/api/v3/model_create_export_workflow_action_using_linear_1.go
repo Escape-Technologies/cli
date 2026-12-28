@@ -20,10 +20,10 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingLinear1{}
 
 // CreateExportWorkflowActionUsingLinear1 struct for CreateExportWorkflowActionUsingLinear1
 type CreateExportWorkflowActionUsingLinear1 struct {
-	Type ENUMEXPORT `json:"type"`
-	Parameters CreateExportWorkflowActionUsingLinear1Parameters `json:"parameters"`
-	IntegrationKind ENUMLINEAR `json:"integrationKind"`
-	IntegrationId string `json:"integrationId"`
+	Type                 ENUMEXPORT                                       `json:"type"`
+	Parameters           CreateExportWorkflowActionUsingLinear1Parameters `json:"parameters"`
+	IntegrationKind      ENUMLINEAR                                       `json:"integrationKind"`
+	IntegrationId        string                                           `json:"integrationId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -147,7 +147,7 @@ func (o *CreateExportWorkflowActionUsingLinear1) SetIntegrationId(v string) {
 }
 
 func (o CreateExportWorkflowActionUsingLinear1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -184,10 +184,10 @@ func (o *CreateExportWorkflowActionUsingLinear1) UnmarshalJSON(data []byte) (err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -251,5 +251,3 @@ func (v *NullableCreateExportWorkflowActionUsingLinear1) UnmarshalJSON(src []byt
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

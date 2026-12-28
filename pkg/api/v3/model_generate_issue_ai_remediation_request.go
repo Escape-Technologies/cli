@@ -19,7 +19,7 @@ var _ MappedNullable = &GenerateIssueAiRemediationRequest{}
 
 // GenerateIssueAiRemediationRequest struct for GenerateIssueAiRemediationRequest
 type GenerateIssueAiRemediationRequest struct {
-	Kind *ENUMPROPERTIESKIND `json:"kind,omitempty"`
+	Kind                 *ENUMPROPERTIESKIND `json:"kind,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -75,7 +75,7 @@ func (o *GenerateIssueAiRemediationRequest) SetKind(v ENUMPROPERTIESKIND) {
 }
 
 func (o GenerateIssueAiRemediationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -151,5 +151,3 @@ func (v *NullableGenerateIssueAiRemediationRequest) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

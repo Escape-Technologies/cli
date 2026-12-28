@@ -23,7 +23,7 @@ type GetScanConfiguration200Response struct {
 	// The id of the scan
 	ScanId string `json:"scanId"`
 	// The effective scanner configuration the scan actually ran with. Credentials, tokens, cookies, passwords and other secret values are replaced with \"[REDACTED]\"; vault variable references (e.g. \"${API_KEY}\") are never resolved to their secret value.
-	Configuration map[string]*interface{} `json:"configuration"`
+	Configuration        map[string]*interface{} `json:"configuration"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,7 +97,7 @@ func (o *GetScanConfiguration200Response) SetConfiguration(v map[string]*interfa
 }
 
 func (o GetScanConfiguration200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -130,10 +130,10 @@ func (o *GetScanConfiguration200Response) UnmarshalJSON(data []byte) (err error)
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -195,5 +195,3 @@ func (v *NullableGetScanConfiguration200Response) UnmarshalJSON(src []byte) erro
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -25,8 +25,8 @@ type AgentToolCallDetailed struct {
 	// The key of the agent tool call
 	Key string `json:"key"`
 	// The name of the agent tool call
-	Name string `json:"name"`
-	Kind ENUMPROPERTIESATTACHMENTSITEMSPROPERTIESAGENTTOOLCALLPROPERTIESKIND `json:"kind"`
+	Name   string                                                                `json:"name"`
+	Kind   ENUMPROPERTIESATTACHMENTSITEMSPROPERTIESAGENTTOOLCALLPROPERTIESKIND   `json:"kind"`
 	Status ENUMPROPERTIESATTACHMENTSITEMSPROPERTIESAGENTTOOLCALLPROPERTIESSTATUS `json:"status"`
 	// The duration of the agent tool call in milliseconds
 	DurationMs *float32 `json:"durationMs,omitempty"`
@@ -35,7 +35,7 @@ type AgentToolCallDetailed struct {
 	// The text result of the agent tool call
 	ResultText *string `json:"resultText,omitempty"`
 	// The JSON result of the agent tool call
-	ResultJson interface{} `json:"resultJson,omitempty"`
+	ResultJson           interface{} `json:"resultJson,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -314,7 +314,7 @@ func (o *AgentToolCallDetailed) SetResultJson(v interface{}) {
 }
 
 func (o AgentToolCallDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -365,10 +365,10 @@ func (o *AgentToolCallDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -437,5 +437,3 @@ func (v *NullableAgentToolCallDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -23,7 +23,7 @@ var _ MappedNullable = &AssetSourceOneOf2{}
 type AssetSourceOneOf2 struct {
 	Type ENUMMANUALLYCREATED `json:"type"`
 	// Whether the asset was manually created
-	ManuallyCreated bool `json:"manuallyCreated"`
+	ManuallyCreated      bool `json:"manuallyCreated"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -119,7 +119,7 @@ func (o *AssetSourceOneOf2) SetManuallyCreated(v bool) {
 }
 
 func (o AssetSourceOneOf2) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -155,7 +155,7 @@ func (o *AssetSourceOneOf2) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -169,7 +169,7 @@ func (o *AssetSourceOneOf2) UnmarshalJSON(data []byte) (err error) {
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -231,5 +231,3 @@ func (v *NullableAssetSourceOneOf2) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

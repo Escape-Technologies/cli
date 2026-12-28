@@ -21,9 +21,9 @@ var _ MappedNullable = &WorkflowExecution{}
 // WorkflowExecution A workflow execution (asynchronous job) and its status.
 type WorkflowExecution struct {
 	// The execution ID.
-	Id string `json:"id"`
+	Id     string                                  `json:"id"`
 	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
-	Kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
+	Kind   ENUMPROPERTIESDATAITEMSPROPERTIESKIND   `json:"kind"`
 	// The date and time the execution was created.
 	CreatedAt string `json:"createdAt"`
 	// The date and time the execution was scheduled for.
@@ -31,7 +31,7 @@ type WorkflowExecution struct {
 	// The date and time the execution started.
 	TriggeredAt *string `json:"triggeredAt,omitempty"`
 	// The date and time the execution completed.
-	CompletedAt *string `json:"completedAt,omitempty"`
+	CompletedAt          *string `json:"completedAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -251,7 +251,7 @@ func (o *WorkflowExecution) SetCompletedAt(v string) {
 }
 
 func (o WorkflowExecution) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -297,10 +297,10 @@ func (o *WorkflowExecution) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -367,5 +367,3 @@ func (v *NullableWorkflowExecution) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -21,12 +21,12 @@ var _ MappedNullable = &BulkTriggerIssueWorkflowsRequest{}
 // BulkTriggerIssueWorkflowsRequest struct for BulkTriggerIssueWorkflowsRequest
 type BulkTriggerIssueWorkflowsRequest struct {
 	// The manual workflow IDs to trigger on the matching issues
-	WorkflowIds []string `json:"workflowIds"`
-	Where *BulkTriggerIssueWorkflowsRequestWhere `json:"where,omitempty"`
+	WorkflowIds []string                               `json:"workflowIds"`
+	Where       *BulkTriggerIssueWorkflowsRequestWhere `json:"where,omitempty"`
 	// Set to true to target every issue. Mutually exclusive with a non-empty `where`.
 	All *bool `json:"all,omitempty"`
 	// Return the matching issue IDs and count without triggering any workflow
-	DryRun *bool `json:"dryRun,omitempty"`
+	DryRun               *bool `json:"dryRun,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -171,7 +171,7 @@ func (o *BulkTriggerIssueWorkflowsRequest) SetDryRun(v bool) {
 }
 
 func (o BulkTriggerIssueWorkflowsRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -211,10 +211,10 @@ func (o *BulkTriggerIssueWorkflowsRequest) UnmarshalJSON(data []byte) (err error
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -278,5 +278,3 @@ func (v *NullableBulkTriggerIssueWorkflowsRequest) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

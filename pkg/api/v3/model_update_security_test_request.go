@@ -20,8 +20,8 @@ var _ MappedNullable = &UpdateSecurityTestRequest{}
 // UpdateSecurityTestRequest struct for UpdateSecurityTestRequest
 type UpdateSecurityTestRequest struct {
 	// Whether the security test is enabled for your organization
-	Enabled *bool `json:"enabled,omitempty"`
-	CustomSeverity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"customSeverity,omitempty"`
+	Enabled              *bool                                                                                               `json:"enabled,omitempty"`
+	CustomSeverity       *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"customSeverity,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -109,7 +109,7 @@ func (o *UpdateSecurityTestRequest) SetCustomSeverity(v ENUMPROPERTIESASSETPROPE
 }
 
 func (o UpdateSecurityTestRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -189,5 +189,3 @@ func (v *NullableUpdateSecurityTestRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

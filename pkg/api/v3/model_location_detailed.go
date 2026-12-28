@@ -33,13 +33,13 @@ type LocationDetailed struct {
 	// The date and time the location was last seen.
 	LastSeenAt *string `json:"lastSeenAt,omitempty"`
 	// The IP address of the location.
-	Ip *string `json:"ip,omitempty"`
+	Ip     *string                                  `json:"ip,omitempty"`
 	Region *ENUMPROPERTIESLOCATION1PROPERTIESREGION `json:"region,omitempty"`
 	// Whether the location agent is currently active.
 	IsActive *bool `json:"isActive,omitempty"`
 	// The tags associated with the location.
-	Tags []TagDetail `json:"tags,omitempty"`
-	Links LocationSummarizedLinks `json:"links"`
+	Tags                 []TagDetail             `json:"tags,omitempty"`
+	Links                LocationSummarizedLinks `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -436,7 +436,7 @@ func (o *LocationDetailed) SetLinks(v LocationSummarizedLinks) {
 }
 
 func (o LocationDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -497,10 +497,10 @@ func (o *LocationDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -571,5 +571,3 @@ func (v *NullableLocationDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

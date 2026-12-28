@@ -22,9 +22,9 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingServiceNowParametersPrope
 // CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOf6 struct for CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOf6
 type CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOf6 struct {
 	// Incident field name, e.g. impact or u_affected_asset
-	IncidentField string `json:"incidentField"`
-	Map []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOfMapInner `json:"map"`
-	Field ENUMISSUEREMEDIATION `json:"field"`
+	IncidentField        string                                                                                   `json:"incidentField"`
+	Map                  []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOfMapInner `json:"map"`
+	Field                ENUMISSUEREMEDIATION                                                                     `json:"field"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -145,7 +145,7 @@ func (o *CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInn
 }
 
 func (o CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOf6) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -183,7 +183,7 @@ func (o *CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInn
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -197,7 +197,7 @@ func (o *CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInn
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -260,5 +260,3 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNowParametersPropertiesMa
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

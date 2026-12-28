@@ -19,18 +19,18 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationGraphqlApiDast{}
 
 // GetProfile200ResponseConfigurationGraphqlApiDast struct for GetProfile200ResponseConfigurationGraphqlApiDast
 type GetProfile200ResponseConfigurationGraphqlApiDast struct {
-	Url *string `json:"url,omitempty"`
-	ExplorationDepth *ENUMPROPERTIESCONFIGURATIONPROPERTIESGRAPHQLAPIDASTPROPERTIESEXPLORATIONDEPTH `json:"exploration_depth,omitempty"`
-	ExploreWithAllUsers *bool `json:"explore_with_all_users,omitempty"`
-	CrossUserMemoryEnabled *bool `json:"cross_user_memory_enabled,omitempty"`
-	MaxGeneratedDepth *float32 `json:"max_generated_depth,omitempty"`
-	Hotstart []string `json:"hotstart,omitempty"`
-	HotstartOnly *bool `json:"hotstart_only,omitempty"`
-	Scope *GetProfile200ResponseConfigurationGraphqlApiDastScope `json:"scope,omitempty"`
-	InScopeOnly *bool `json:"in_scope_only,omitempty"`
+	Url                    *string                                                                        `json:"url,omitempty"`
+	ExplorationDepth       *ENUMPROPERTIESCONFIGURATIONPROPERTIESGRAPHQLAPIDASTPROPERTIESEXPLORATIONDEPTH `json:"exploration_depth,omitempty"`
+	ExploreWithAllUsers    *bool                                                                          `json:"explore_with_all_users,omitempty"`
+	CrossUserMemoryEnabled *bool                                                                          `json:"cross_user_memory_enabled,omitempty"`
+	MaxGeneratedDepth      *float32                                                                       `json:"max_generated_depth,omitempty"`
+	Hotstart               []string                                                                       `json:"hotstart,omitempty"`
+	HotstartOnly           *bool                                                                          `json:"hotstart_only,omitempty"`
+	Scope                  *GetProfile200ResponseConfigurationGraphqlApiDastScope                         `json:"scope,omitempty"`
+	InScopeOnly            *bool                                                                          `json:"in_scope_only,omitempty"`
 	// Deprecated: use `maxDurationMinutes` on the profile instead.
 	// Deprecated
-	MaxDuration *float32 `json:"max_duration,omitempty"`
+	MaxDuration          *float32 `json:"max_duration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -377,7 +377,7 @@ func (o *GetProfile200ResponseConfigurationGraphqlApiDast) SetMaxDuration(v floa
 }
 
 func (o GetProfile200ResponseConfigurationGraphqlApiDast) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -489,5 +489,3 @@ func (v *NullableGetProfile200ResponseConfigurationGraphqlApiDast) UnmarshalJSON
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

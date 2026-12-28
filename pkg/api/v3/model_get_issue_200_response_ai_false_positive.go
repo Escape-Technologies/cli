@@ -25,7 +25,7 @@ type GetIssue200ResponseAiFalsePositive struct {
 	// Full reasoning of the AI review
 	Reasoning *string `json:"reasoning,omitempty"`
 	// Short summary of the AI reasoning
-	ReasoningSummary *string `json:"reasoningSummary,omitempty"`
+	ReasoningSummary     *string `json:"reasoningSummary,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -138,7 +138,7 @@ func (o *GetIssue200ResponseAiFalsePositive) SetReasoningSummary(v string) {
 }
 
 func (o GetIssue200ResponseAiFalsePositive) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -175,10 +175,10 @@ func (o *GetIssue200ResponseAiFalsePositive) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -241,5 +241,3 @@ func (v *NullableGetIssue200ResponseAiFalsePositive) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

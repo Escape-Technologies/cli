@@ -45,11 +45,11 @@ type StartScan200Response struct {
 	// The id of the profile of the scan
 	ProfileId string `json:"profileId"`
 	// The id of the organization of the scan
-	OrganizationId string `json:"organizationId"`
-	CommitHash *string `json:"commitHash,omitempty"`
-	CommitBranch *string `json:"commitBranch,omitempty"`
-	CommitAuthor *string `json:"commitAuthor,omitempty"`
-	CommitLink *string `json:"commitLink,omitempty"`
+	OrganizationId                 string  `json:"organizationId"`
+	CommitHash                     *string `json:"commitHash,omitempty"`
+	CommitBranch                   *string `json:"commitBranch,omitempty"`
+	CommitAuthor                   *string `json:"commitAuthor,omitempty"`
+	CommitLink                     *string `json:"commitLink,omitempty"`
 	CommitAuthorProfilePictureLink *string `json:"commitAuthorProfilePictureLink,omitempty"`
 	// Whether the scan is ignored. Only returned by the scan detail endpoint.
 	Ignored *bool `json:"ignored,omitempty"`
@@ -60,8 +60,8 @@ type StartScan200Response struct {
 	// Validation problems surfaced by the scanner during this scan. Only returned by the scan detail endpoint.
 	Problems []ScanProblem `json:"problems,omitempty"`
 	// Files produced by this scan, such as executive reports. Only returned by the scan detail endpoint.
-	Artefacts []ScanArtefact `json:"artefacts,omitempty"`
-	Links ScanDetailedLinks `json:"links"`
+	Artefacts            []ScanArtefact    `json:"artefacts,omitempty"`
+	Links                ScanDetailedLinks `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -776,7 +776,7 @@ func (o *StartScan200Response) SetLinks(v ScanDetailedLinks) {
 }
 
 func (o StartScan200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -866,10 +866,10 @@ func (o *StartScan200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -953,5 +953,3 @@ func (v *NullableStartScan200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

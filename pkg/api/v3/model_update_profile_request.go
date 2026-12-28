@@ -25,20 +25,20 @@ type UpdateProfileRequest struct {
 	Description *string `json:"description,omitempty"`
 	// Deprecated: use `schedule.cron` instead. Not supported by AI pentest profiles, whose recurring runs are delivered by continuous pentest.
 	// Deprecated
-	Cron *string `json:"cron,omitempty"`
-	Schedule *ProfileScheduleUpdateInput `json:"schedule,omitempty"`
+	Cron          *string                            `json:"cron,omitempty"`
+	Schedule      *ProfileScheduleUpdateInput        `json:"schedule,omitempty"`
 	ExtraAssetIds *UpdateProfileRequestExtraAssetIds `json:"extraAssetIds,omitempty"`
 	// Whether to use all available extra assets for the profile (DAST profiles only; AI pentest profiles list their targets in extraAssetIds)
-	UseAllAvailableExtraAssets *bool `json:"useAllAvailableExtraAssets,omitempty"`
-	Tags *UpdateProfileRequestTags `json:"tags,omitempty"`
-	Projects *UpdateProfileRequestProjects `json:"projects,omitempty"`
+	UseAllAvailableExtraAssets *bool                         `json:"useAllAvailableExtraAssets,omitempty"`
+	Tags                       *UpdateProfileRequestTags     `json:"tags,omitempty"`
+	Projects                   *UpdateProfileRequestProjects `json:"projects,omitempty"`
 	// Maximum scan duration in minutes. DAST profiles allow 60-600; AI pentest profiles allow 360-1440.
 	MaxDurationMinutes *int `json:"maxDurationMinutes,omitempty"`
 	// The proxy ID (private location) for the profile. Omit and set `defaultProxyType` to `PRIVATE` to auto-select any healthy private location at scan time.
-	ProxyId *string `json:"proxyId,omitempty"`
-	DefaultProxyType *ENUMPROPERTIESDEFAULTPROXYTYPE `json:"defaultProxyType,omitempty"`
-	Mode *ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTOMATEDPENTESTINGPROPERTIESMULTIAGENTPENTESTPROPERTIESMODE `json:"mode,omitempty"`
-	Context *UpdateProfileRequestContext `json:"context,omitempty"`
+	ProxyId          *string                                                                                            `json:"proxyId,omitempty"`
+	DefaultProxyType *ENUMPROPERTIESDEFAULTPROXYTYPE                                                                    `json:"defaultProxyType,omitempty"`
+	Mode             *ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTOMATEDPENTESTINGPROPERTIESMULTIAGENTPENTESTPROPERTIESMODE `json:"mode,omitempty"`
+	Context          *UpdateProfileRequestContext                                                                       `json:"context,omitempty"`
 	// Off-limits areas (AI pentest profiles only). Null clears the value.
 	OffLimitsAreas *string `json:"offLimitsAreas,omitempty"`
 	// Pentest user personas (AI pentest profiles only)
@@ -51,9 +51,9 @@ type UpdateProfileRequest struct {
 	SourceIds []string `json:"sourceIds,omitempty"`
 	// Repositories to watch for the pentest (AI pentest profiles only)
 	RepositoriesSelected []UpdateProfileRequestRepositoriesSelectedInner `json:"repositoriesSelected,omitempty"`
-	Location *UpdateProfileRequestLocation `json:"location,omitempty"`
+	Location             *UpdateProfileRequestLocation                   `json:"location,omitempty"`
 	// The rate limit of the pentest in requests per second (AI pentest profiles only)
-	RateLimitReqPerSec *int `json:"rateLimitReqPerSec,omitempty"`
+	RateLimitReqPerSec   *int `json:"rateLimitReqPerSec,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -752,7 +752,7 @@ func (o *UpdateProfileRequest) SetRateLimitReqPerSec(v int) {
 }
 
 func (o UpdateProfileRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -908,5 +908,3 @@ func (v *NullableUpdateProfileRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

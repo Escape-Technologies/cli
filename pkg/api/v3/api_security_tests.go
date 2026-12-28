@@ -16,17 +16,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // SecurityTestsAPIService SecurityTestsAPI service
 type SecurityTestsAPIService service
 
 type ApiBulkUpdateSecurityTestsRequest struct {
-	ctx context.Context
-	ApiService *SecurityTestsAPIService
+	ctx                            context.Context
+	ApiService                     *SecurityTestsAPIService
 	bulkUpdateSecurityTestsRequest *BulkUpdateSecurityTestsRequest
 }
 
@@ -46,24 +45,25 @@ Update the organization configuration of multiple security tests matching a filt
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiBulkUpdateSecurityTestsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiBulkUpdateSecurityTestsRequest
 */
 func (a *SecurityTestsAPIService) BulkUpdateSecurityTests(ctx context.Context) ApiBulkUpdateSecurityTestsRequest {
 	return ApiBulkUpdateSecurityTestsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return BulkUpdateSecurityTests200Response
+//
+//	@return BulkUpdateSecurityTests200Response
 func (a *SecurityTestsAPIService) BulkUpdateSecurityTestsExecute(r ApiBulkUpdateSecurityTestsRequest) (*BulkUpdateSecurityTests200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *BulkUpdateSecurityTests200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BulkUpdateSecurityTests200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityTestsAPIService.BulkUpdateSecurityTests")
@@ -139,8 +139,8 @@ func (a *SecurityTestsAPIService) BulkUpdateSecurityTestsExecute(r ApiBulkUpdate
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -150,8 +150,8 @@ func (a *SecurityTestsAPIService) BulkUpdateSecurityTestsExecute(r ApiBulkUpdate
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -169,8 +169,8 @@ func (a *SecurityTestsAPIService) BulkUpdateSecurityTestsExecute(r ApiBulkUpdate
 }
 
 type ApiGetSecurityTestRequest struct {
-	ctx context.Context
-	ApiService *SecurityTestsAPIService
+	ctx             context.Context
+	ApiService      *SecurityTestsAPIService
 	securityTestUid string
 }
 
@@ -183,26 +183,27 @@ GetSecurityTest Get a security test
 
 Get a security test from the organization catalog by uid, with its organization configuration (enabled state and custom severity) and open issue counts.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param securityTestUid The uid of the security test
- @return ApiGetSecurityTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param securityTestUid The uid of the security test
+	@return ApiGetSecurityTestRequest
 */
 func (a *SecurityTestsAPIService) GetSecurityTest(ctx context.Context, securityTestUid string) ApiGetSecurityTestRequest {
 	return ApiGetSecurityTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:      a,
+		ctx:             ctx,
 		securityTestUid: securityTestUid,
 	}
 }
 
 // Execute executes the request
-//  @return GetSecurityTest200Response
+//
+//	@return GetSecurityTest200Response
 func (a *SecurityTestsAPIService) GetSecurityTestExecute(r ApiGetSecurityTestRequest) (*GetSecurityTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetSecurityTest200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetSecurityTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityTestsAPIService.GetSecurityTest")
@@ -277,8 +278,8 @@ func (a *SecurityTestsAPIService) GetSecurityTestExecute(r ApiGetSecurityTestReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -296,16 +297,16 @@ func (a *SecurityTestsAPIService) GetSecurityTestExecute(r ApiGetSecurityTestReq
 }
 
 type ApiListSecurityTestsRequest struct {
-	ctx context.Context
-	ApiService *SecurityTestsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *SecurityTestsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	scannerKinds *[]string
-	assetTypes *[]string
-	enabled *string
-	search *string
+	scannerKinds  *[]string
+	assetTypes    *[]string
+	enabled       *string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -365,24 +366,25 @@ ListSecurityTests List security tests
 
 List the security tests of the organization catalog, with their organization configuration (enabled state and custom severity). Filter by scanner kind, asset type, enabled state and name.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListSecurityTestsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListSecurityTestsRequest
 */
 func (a *SecurityTestsAPIService) ListSecurityTests(ctx context.Context) ApiListSecurityTestsRequest {
 	return ApiListSecurityTestsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListSecurityTests200Response
+//
+//	@return ListSecurityTests200Response
 func (a *SecurityTestsAPIService) ListSecurityTestsExecute(r ApiListSecurityTestsRequest) (*ListSecurityTests200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListSecurityTests200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListSecurityTests200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityTestsAPIService.ListSecurityTests")
@@ -496,8 +498,8 @@ func (a *SecurityTestsAPIService) ListSecurityTestsExecute(r ApiListSecurityTest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -515,9 +517,9 @@ func (a *SecurityTestsAPIService) ListSecurityTestsExecute(r ApiListSecurityTest
 }
 
 type ApiUpdateSecurityTestRequest struct {
-	ctx context.Context
-	ApiService *SecurityTestsAPIService
-	securityTestUid string
+	ctx                       context.Context
+	ApiService                *SecurityTestsAPIService
+	securityTestUid           string
 	updateSecurityTestRequest *UpdateSecurityTestRequest
 }
 
@@ -537,26 +539,27 @@ Update the organization configuration of a security test: enable or disable it, 
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param securityTestUid The security test ID (UID)
- @return ApiUpdateSecurityTestRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param securityTestUid The security test ID (UID)
+	@return ApiUpdateSecurityTestRequest
 */
 func (a *SecurityTestsAPIService) UpdateSecurityTest(ctx context.Context, securityTestUid string) ApiUpdateSecurityTestRequest {
 	return ApiUpdateSecurityTestRequest{
-		ApiService: a,
-		ctx: ctx,
+		ApiService:      a,
+		ctx:             ctx,
 		securityTestUid: securityTestUid,
 	}
 }
 
 // Execute executes the request
-//  @return GetSecurityTest200Response
+//
+//	@return GetSecurityTest200Response
 func (a *SecurityTestsAPIService) UpdateSecurityTestExecute(r ApiUpdateSecurityTestRequest) (*GetSecurityTest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetSecurityTest200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetSecurityTest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "SecurityTestsAPIService.UpdateSecurityTest")
@@ -633,8 +636,8 @@ func (a *SecurityTestsAPIService) UpdateSecurityTestExecute(r ApiUpdateSecurityT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -644,8 +647,8 @@ func (a *SecurityTestsAPIService) UpdateSecurityTestExecute(r ApiUpdateSecurityT
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

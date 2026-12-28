@@ -21,7 +21,7 @@ var _ MappedNullable = &UpdateLocationTagsRequest{}
 // UpdateLocationTagsRequest struct for UpdateLocationTagsRequest
 type UpdateLocationTagsRequest struct {
 	// The IDs of the tags to associate with the location.
-	TagIds []string `json:"tagIds"`
+	TagIds               []string `json:"tagIds"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *UpdateLocationTagsRequest) SetTagIds(v []string) {
 }
 
 func (o UpdateLocationTagsRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *UpdateLocationTagsRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,5 +165,3 @@ func (v *NullableUpdateLocationTagsRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

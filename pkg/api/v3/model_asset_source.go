@@ -18,7 +18,7 @@ import (
 
 // AssetSource - The source of an asset
 type AssetSource struct {
-	AssetSourceOneOf *AssetSourceOneOf
+	AssetSourceOneOf  *AssetSourceOneOf
 	AssetSourceOneOf1 *AssetSourceOneOf1
 	AssetSourceOneOf2 *AssetSourceOneOf2
 }
@@ -43,7 +43,6 @@ func AssetSourceOneOf2AsAssetSource(v *AssetSourceOneOf2) AssetSource {
 		AssetSourceOneOf2: v,
 	}
 }
-
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *AssetSource) UnmarshalJSON(data []byte) error {
@@ -136,7 +135,7 @@ func (src AssetSource) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *AssetSource) GetActualInstance() (interface{}) {
+func (obj *AssetSource) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
@@ -157,7 +156,7 @@ func (obj *AssetSource) GetActualInstance() (interface{}) {
 }
 
 // Get the actual instance value
-func (obj AssetSource) GetActualInstanceValue() (interface{}) {
+func (obj AssetSource) GetActualInstanceValue() interface{} {
 	if obj.AssetSourceOneOf != nil {
 		return *obj.AssetSourceOneOf
 	}
@@ -209,5 +208,3 @@ func (v *NullableAssetSource) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

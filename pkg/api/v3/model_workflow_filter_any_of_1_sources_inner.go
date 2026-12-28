@@ -19,9 +19,9 @@ var _ MappedNullable = &WorkflowFilterAnyOf1SourcesInner{}
 
 // WorkflowFilterAnyOf1SourcesInner struct for WorkflowFilterAnyOf1SourcesInner
 type WorkflowFilterAnyOf1SourcesInner struct {
-	ManuallyCreated *bool `json:"manuallyCreated,omitempty"`
-	IntegrationId *string `json:"integrationId,omitempty"`
-	AssetId *string `json:"assetId,omitempty"`
+	ManuallyCreated      *bool   `json:"manuallyCreated,omitempty"`
+	IntegrationId        *string `json:"integrationId,omitempty"`
+	AssetId              *string `json:"assetId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -141,7 +141,7 @@ func (o *WorkflowFilterAnyOf1SourcesInner) SetAssetId(v string) {
 }
 
 func (o WorkflowFilterAnyOf1SourcesInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -225,5 +225,3 @@ func (v *NullableWorkflowFilterAnyOf1SourcesInner) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -19,13 +19,12 @@ import (
 	"strings"
 )
 
-
 // AIChatsAPIService AIChatsAPI service
 type AIChatsAPIService service
 
 type ApiCreateAIChatRequest struct {
-	ctx context.Context
-	ApiService *AIChatsAPIService
+	ctx                 context.Context
+	ApiService          *AIChatsAPIService
 	createAIChatRequest *CreateAIChatRequest
 }
 
@@ -45,24 +44,25 @@ Create a Copilot chat for the authenticated user. The organization is resolved f
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateAIChatRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateAIChatRequest
 */
 func (a *AIChatsAPIService) CreateAIChat(ctx context.Context) ApiCreateAIChatRequest {
 	return ApiCreateAIChatRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateAIChat200Response
+//
+//	@return CreateAIChat200Response
 func (a *AIChatsAPIService) CreateAIChatExecute(r ApiCreateAIChatRequest) (*CreateAIChat200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateAIChat200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateAIChat200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AIChatsAPIService.CreateAIChat")
@@ -141,8 +141,8 @@ func (a *AIChatsAPIService) CreateAIChatExecute(r ApiCreateAIChatRequest) (*Crea
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -160,9 +160,9 @@ func (a *AIChatsAPIService) CreateAIChatExecute(r ApiCreateAIChatRequest) (*Crea
 }
 
 type ApiCreateAIChatMessageRequest struct {
-	ctx context.Context
-	ApiService *AIChatsAPIService
-	chatId string
+	ctx                        context.Context
+	ApiService                 *AIChatsAPIService
+	chatId                     string
 	createAIChatMessageRequest *CreateAIChatMessageRequest
 }
 
@@ -182,26 +182,27 @@ Append a user message to a Copilot chat owned by the authenticated user and retu
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param chatId The chat ID
- @return ApiCreateAIChatMessageRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param chatId The chat ID
+	@return ApiCreateAIChatMessageRequest
 */
 func (a *AIChatsAPIService) CreateAIChatMessage(ctx context.Context, chatId string) ApiCreateAIChatMessageRequest {
 	return ApiCreateAIChatMessageRequest{
 		ApiService: a,
-		ctx: ctx,
-		chatId: chatId,
+		ctx:        ctx,
+		chatId:     chatId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateAIChatMessage200Response
+//
+//	@return CreateAIChatMessage200Response
 func (a *AIChatsAPIService) CreateAIChatMessageExecute(r ApiCreateAIChatMessageRequest) (*CreateAIChatMessage200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateAIChatMessage200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateAIChatMessage200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AIChatsAPIService.CreateAIChatMessage")
@@ -281,8 +282,8 @@ func (a *AIChatsAPIService) CreateAIChatMessageExecute(r ApiCreateAIChatMessageR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -292,8 +293,8 @@ func (a *AIChatsAPIService) CreateAIChatMessageExecute(r ApiCreateAIChatMessageR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -311,9 +312,9 @@ func (a *AIChatsAPIService) CreateAIChatMessageExecute(r ApiCreateAIChatMessageR
 }
 
 type ApiGetAIChatRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *AIChatsAPIService
-	chatId string
+	chatId     string
 }
 
 func (r ApiGetAIChatRequest) Execute() (*GetAIChat200Response, *http.Response, error) {
@@ -327,26 +328,27 @@ Get a Copilot chat owned by the authenticated user together with a preview of it
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param chatId The chat ID
- @return ApiGetAIChatRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param chatId The chat ID
+	@return ApiGetAIChatRequest
 */
 func (a *AIChatsAPIService) GetAIChat(ctx context.Context, chatId string) ApiGetAIChatRequest {
 	return ApiGetAIChatRequest{
 		ApiService: a,
-		ctx: ctx,
-		chatId: chatId,
+		ctx:        ctx,
+		chatId:     chatId,
 	}
 }
 
 // Execute executes the request
-//  @return GetAIChat200Response
+//
+//	@return GetAIChat200Response
 func (a *AIChatsAPIService) GetAIChatExecute(r ApiGetAIChatRequest) (*GetAIChat200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetAIChat200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetAIChat200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AIChatsAPIService.GetAIChat")
@@ -421,8 +423,8 @@ func (a *AIChatsAPIService) GetAIChatExecute(r ApiGetAIChatRequest) (*GetAIChat2
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -440,11 +442,11 @@ func (a *AIChatsAPIService) GetAIChatExecute(r ApiGetAIChatRequest) (*GetAIChat2
 }
 
 type ApiListAIChatMessagesRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *AIChatsAPIService
-	chatId string
-	cursor *string
-	size *int
+	chatId     string
+	cursor     *string
+	size       *int
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page is returned.
@@ -470,26 +472,27 @@ List the messages of a Copilot chat owned by the authenticated user, oldest firs
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param chatId The chat ID
- @return ApiListAIChatMessagesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param chatId The chat ID
+	@return ApiListAIChatMessagesRequest
 */
 func (a *AIChatsAPIService) ListAIChatMessages(ctx context.Context, chatId string) ApiListAIChatMessagesRequest {
 	return ApiListAIChatMessagesRequest{
 		ApiService: a,
-		ctx: ctx,
-		chatId: chatId,
+		ctx:        ctx,
+		chatId:     chatId,
 	}
 }
 
 // Execute executes the request
-//  @return ListAIChatMessages200Response
+//
+//	@return ListAIChatMessages200Response
 func (a *AIChatsAPIService) ListAIChatMessagesExecute(r ApiListAIChatMessagesRequest) (*ListAIChatMessages200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListAIChatMessages200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListAIChatMessages200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AIChatsAPIService.ListAIChatMessages")
@@ -570,8 +573,8 @@ func (a *AIChatsAPIService) ListAIChatMessagesExecute(r ApiListAIChatMessagesReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -581,8 +584,8 @@ func (a *AIChatsAPIService) ListAIChatMessagesExecute(r ApiListAIChatMessagesReq
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -600,10 +603,10 @@ func (a *AIChatsAPIService) ListAIChatMessagesExecute(r ApiListAIChatMessagesReq
 }
 
 type ApiListAIChatsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *AIChatsAPIService
-	cursor *string
-	size *int
+	cursor     *string
+	size       *int
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page is returned.
@@ -629,24 +632,25 @@ List the Copilot chats of the authenticated user, most recent first, with cursor
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListAIChatsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListAIChatsRequest
 */
 func (a *AIChatsAPIService) ListAIChats(ctx context.Context) ApiListAIChatsRequest {
 	return ApiListAIChatsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListAIChats200Response
+//
+//	@return ListAIChats200Response
 func (a *AIChatsAPIService) ListAIChatsExecute(r ApiListAIChatsRequest) (*ListAIChats200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListAIChats200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListAIChats200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AIChatsAPIService.ListAIChats")
@@ -726,8 +730,8 @@ func (a *AIChatsAPIService) ListAIChatsExecute(r ApiListAIChatsRequest) (*ListAI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

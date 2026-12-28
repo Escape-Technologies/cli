@@ -23,7 +23,7 @@ type GetCompliancePosture200ResponseDataInnerItemsInnerTestsInner struct {
 	// The security test identifier
 	Id string `json:"id"`
 	// The security test name
-	Name string `json:"name"`
+	Name                 string `json:"name"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,7 +97,7 @@ func (o *GetCompliancePosture200ResponseDataInnerItemsInnerTestsInner) SetName(v
 }
 
 func (o GetCompliancePosture200ResponseDataInnerItemsInnerTestsInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -130,10 +130,10 @@ func (o *GetCompliancePosture200ResponseDataInnerItemsInnerTestsInner) Unmarshal
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -195,5 +195,3 @@ func (v *NullableGetCompliancePosture200ResponseDataInnerItemsInnerTestsInner) U
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

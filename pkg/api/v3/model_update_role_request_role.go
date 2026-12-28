@@ -22,7 +22,7 @@ type UpdateRoleRequestRole struct {
 	// The name of the role
 	Name *string `json:"name,omitempty"`
 	// The permissions of the role: they replace the stored list as sent. Starting, stopping or scheduling scans needs `RUN_SCANS`: `EDIT_PROFILES` and `EDIT_ASSETS` do not grant it.
-	Permissions []ENUMITEMSPROPERTIESID `json:"permissions,omitempty"`
+	Permissions          []ENUMITEMSPROPERTIESID `json:"permissions,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *UpdateRoleRequestRole) SetPermissions(v []ENUMITEMSPROPERTIESID) {
 }
 
 func (o UpdateRoleRequestRole) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,5 +190,3 @@ func (v *NullableUpdateRoleRequestRole) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

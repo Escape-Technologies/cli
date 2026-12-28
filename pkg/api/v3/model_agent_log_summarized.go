@@ -27,9 +27,9 @@ type AgentLogSummarized struct {
 	// The title of the log entry
 	Title string `json:"title"`
 	// The reasoning or action description
-	Description string `json:"description"`
-	Stage ENUMPROPERTIESEVENTSITEMSPROPERTIESSTAGE `json:"stage"`
-	Level ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVEL `json:"level"`
+	Description          string                                   `json:"description"`
+	Stage                ENUMPROPERTIESEVENTSITEMSPROPERTIESSTAGE `json:"stage"`
+	Level                ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVEL `json:"level"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -203,7 +203,7 @@ func (o *AgentLogSummarized) SetLevel(v ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVEL
 }
 
 func (o AgentLogSummarized) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -244,10 +244,10 @@ func (o *AgentLogSummarized) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -313,5 +313,3 @@ func (v *NullableAgentLogSummarized) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

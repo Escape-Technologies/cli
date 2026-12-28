@@ -21,46 +21,46 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf6{}
 
 // StartValidationRequestAssetOneOf6 struct for StartValidationRequestAssetOneOf6
 type StartValidationRequestAssetOneOf6 struct {
-	AssetClass ENUMFRONTEND `json:"asset_class"`
-	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
-	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
-	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
-	Url string `json:"url"`
-	ReachableVia []string `json:"reachable_via,omitempty"`
-	ReachableViaExternalProxy *bool `json:"reachable_via_external_proxy,omitempty"`
-	AssetType ENUMWEBAPP `json:"asset_type"`
-	Favicon *string `json:"favicon,omitempty"`
-	Private *bool `json:"private,omitempty"`
-	PrivateLocationId *string `json:"private_location_id,omitempty"`
-	Framework *ENUMPROPERTIESFRAMEWORK `json:"framework,omitempty"`
-	Environment *ENUMPROPERTIESENVIRONMENT `json:"environment,omitempty"`
-	CloudProvider *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER `json:"cloud_provider,omitempty"`
-	WafProvider *ENUMPROPERTIESWAFPROVIDER `json:"waf_provider,omitempty"`
-	CaptchaProvider *ENUMPROPERTIESCAPTCHAPROVIDER `json:"captcha_provider,omitempty"`
-	AuthProtocol *ENUMPROPERTIESAUTHPROTOCOL `json:"auth_protocol,omitempty"`
-	AuthTechnology *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESAUTHTECHNOLOGY `json:"auth_technology,omitempty"`
-	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
-	Ips []string `json:"ips,omitempty"`
-	RegionCountryCodes []string `json:"region_country_codes,omitempty"`
-	LoginPage *CreateAssetWEBAPPRequestLoginPage `json:"login_page,omitempty"`
-	AdditionalProperties map[string]interface{}
+	AssetClass                ENUMFRONTEND                                                                     `json:"asset_class"`
+	ExtraMetadata             map[string]*interface{}                                                          `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key           *string                                                                          `json:"screenshot_s3_key,omitempty"`
+	Parents                   []CreateAssetDNSRequestParentsInner                                              `json:"parents,omitempty"`
+	Childrens                 []CreateAssetDNSRequestParentsInner                                              `json:"childrens,omitempty"`
+	Url                       string                                                                           `json:"url"`
+	ReachableVia              []string                                                                         `json:"reachable_via,omitempty"`
+	ReachableViaExternalProxy *bool                                                                            `json:"reachable_via_external_proxy,omitempty"`
+	AssetType                 ENUMWEBAPP                                                                       `json:"asset_type"`
+	Favicon                   *string                                                                          `json:"favicon,omitempty"`
+	Private                   *bool                                                                            `json:"private,omitempty"`
+	PrivateLocationId         *string                                                                          `json:"private_location_id,omitempty"`
+	Framework                 *ENUMPROPERTIESFRAMEWORK                                                         `json:"framework,omitempty"`
+	Environment               *ENUMPROPERTIESENVIRONMENT                                                       `json:"environment,omitempty"`
+	CloudProvider             *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER  `json:"cloud_provider,omitempty"`
+	WafProvider               *ENUMPROPERTIESWAFPROVIDER                                                       `json:"waf_provider,omitempty"`
+	CaptchaProvider           *ENUMPROPERTIESCAPTCHAPROVIDER                                                   `json:"captcha_provider,omitempty"`
+	AuthProtocol              *ENUMPROPERTIESAUTHPROTOCOL                                                      `json:"auth_protocol,omitempty"`
+	AuthTechnology            *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESAUTHTECHNOLOGY `json:"auth_technology,omitempty"`
+	ThirdParty                *ENUMPROPERTIESTHIRDPARTY                                                        `json:"third_party,omitempty"`
+	Ips                       []string                                                                         `json:"ips,omitempty"`
+	RegionCountryCodes        []string                                                                         `json:"region_country_codes,omitempty"`
+	LoginPage                 *CreateAssetWEBAPPRequestLoginPage                                               `json:"login_page,omitempty"`
+	AdditionalProperties      map[string]interface{}
 }
 
 type _StartValidationRequestAssetOneOf6 StartValidationRequestAssetOneOf6
 
 func (o *StartValidationRequestAssetOneOf6) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		AssetClass json.RawMessage `json:"asset_class"`
-		AssetType json.RawMessage `json:"asset_type"`
-		Framework json.RawMessage `json:"framework,omitempty"`
-		Environment json.RawMessage `json:"environment,omitempty"`
-		CloudProvider json.RawMessage `json:"cloud_provider,omitempty"`
-		WafProvider json.RawMessage `json:"waf_provider,omitempty"`
+		AssetClass      json.RawMessage `json:"asset_class"`
+		AssetType       json.RawMessage `json:"asset_type"`
+		Framework       json.RawMessage `json:"framework,omitempty"`
+		Environment     json.RawMessage `json:"environment,omitempty"`
+		CloudProvider   json.RawMessage `json:"cloud_provider,omitempty"`
+		WafProvider     json.RawMessage `json:"waf_provider,omitempty"`
 		CaptchaProvider json.RawMessage `json:"captcha_provider,omitempty"`
-		AuthProtocol json.RawMessage `json:"auth_protocol,omitempty"`
-		AuthTechnology json.RawMessage `json:"auth_technology,omitempty"`
-		ThirdParty json.RawMessage `json:"third_party,omitempty"`
+		AuthProtocol    json.RawMessage `json:"auth_protocol,omitempty"`
+		AuthTechnology  json.RawMessage `json:"auth_technology,omitempty"`
+		ThirdParty      json.RawMessage `json:"third_party,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
@@ -921,7 +921,7 @@ func (o *StartValidationRequestAssetOneOf6) SetLoginPage(v CreateAssetWEBAPPRequ
 }
 
 func (o StartValidationRequestAssetOneOf6) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1019,7 +1019,7 @@ func (o *StartValidationRequestAssetOneOf6) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -1033,7 +1033,7 @@ func (o *StartValidationRequestAssetOneOf6) UnmarshalJSON(data []byte) (err erro
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -1116,5 +1116,3 @@ func (v *NullableStartValidationRequestAssetOneOf6) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

@@ -18,13 +18,12 @@ import (
 	"net/url"
 )
 
-
 // ContinuousScansAPIService ContinuousScansAPI service
 type ContinuousScansAPIService service
 
 type ApiStartContinuousScanRequest struct {
-	ctx context.Context
-	ApiService *ContinuousScansAPIService
+	ctx                        context.Context
+	ApiService                 *ContinuousScansAPIService
 	startContinuousScanRequest *StartContinuousScanRequest
 }
 
@@ -45,24 +44,25 @@ Start a CONTINUOUS_PENTEST on a profile that already has continuous pentest enab
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiStartContinuousScanRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiStartContinuousScanRequest
 */
 func (a *ContinuousScansAPIService) StartContinuousScan(ctx context.Context) ApiStartContinuousScanRequest {
 	return ApiStartContinuousScanRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return StartScan200Response
+//
+//	@return StartScan200Response
 func (a *ContinuousScansAPIService) StartContinuousScanExecute(r ApiStartContinuousScanRequest) (*StartScan200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *StartScan200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *StartScan200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ContinuousScansAPIService.StartContinuousScan")
@@ -138,8 +138,8 @@ func (a *ContinuousScansAPIService) StartContinuousScanExecute(r ApiStartContinu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

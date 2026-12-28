@@ -21,10 +21,10 @@ type ListAuditLogsSortType string
 // List of ListAuditLogsSortType
 const (
 	LISTAUDITLOGSSORTTYPE_ACTION ListAuditLogsSortType = "ACTION"
-	LISTAUDITLOGSSORTTYPE_ACTOR ListAuditLogsSortType = "ACTOR"
-	LISTAUDITLOGSSORTTYPE_DATE ListAuditLogsSortType = "DATE"
+	LISTAUDITLOGSSORTTYPE_ACTOR  ListAuditLogsSortType = "ACTOR"
+	LISTAUDITLOGSSORTTYPE_DATE   ListAuditLogsSortType = "DATE"
 	LISTAUDITLOGSSORTTYPE_TARGET ListAuditLogsSortType = "TARGET"
-	LISTAUDITLOGSSORTTYPE_TITLE ListAuditLogsSortType = "TITLE"
+	LISTAUDITLOGSSORTTYPE_TITLE  ListAuditLogsSortType = "TITLE"
 )
 
 // All allowed values of ListAuditLogsSortType enum
@@ -114,4 +114,3 @@ func (v *NullableListAuditLogsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-

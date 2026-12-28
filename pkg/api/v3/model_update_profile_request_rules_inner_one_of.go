@@ -23,8 +23,8 @@ var _ MappedNullable = &UpdateProfileRequestRulesInnerOneOf{}
 type UpdateProfileRequestRulesInnerOneOf struct {
 	Type ENUMURL `json:"type"`
 	// Full URL with wildcards (e.g. https://_*.example.com/admin/_* or *_/admin)
-	Target string `json:"target"`
-	Method *ENUMPROPERTIESRULESITEMS0PROPERTIESMETHOD `json:"method,omitempty"`
+	Target               string                                     `json:"target"`
+	Method               *ENUMPROPERTIESRULESITEMS0PROPERTIESMETHOD `json:"method,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,7 +32,7 @@ type _UpdateProfileRequestRulesInnerOneOf UpdateProfileRequestRulesInnerOneOf
 
 func (o *UpdateProfileRequestRulesInnerOneOf) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		Type json.RawMessage `json:"type"`
+		Type   json.RawMessage `json:"type"`
 		Method json.RawMessage `json:"method,omitempty"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
@@ -165,7 +165,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf) SetMethod(v ENUMPROPERTIESRULESITE
 }
 
 func (o UpdateProfileRequestRulesInnerOneOf) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -204,7 +204,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf) UnmarshalJSON(data []byte) (err er
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -218,7 +218,7 @@ func (o *UpdateProfileRequestRulesInnerOneOf) UnmarshalJSON(data []byte) (err er
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -281,5 +281,3 @@ func (v *NullableUpdateProfileRequestRulesInnerOneOf) UnmarshalJSON(src []byte) 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

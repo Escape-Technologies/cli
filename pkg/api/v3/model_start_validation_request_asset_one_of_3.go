@@ -21,15 +21,15 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf3{}
 
 // StartValidationRequestAssetOneOf3 struct for StartValidationRequestAssetOneOf3
 type StartValidationRequestAssetOneOf3 struct {
-	AssetClass ENUMNETWORK `json:"asset_class"`
-	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
-	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
-	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
-	AssetType ENUMIPV4RANGE `json:"asset_type"`
-	Cidr string `json:"cidr"`
-	Private *bool `json:"private,omitempty"`
-	PrivateLocationId *string `json:"private_location_id,omitempty"`
+	AssetClass           ENUMNETWORK                         `json:"asset_class"`
+	ExtraMetadata        map[string]*interface{}             `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key      *string                             `json:"screenshot_s3_key,omitempty"`
+	Parents              []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens            []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType            ENUMIPV4RANGE                       `json:"asset_type"`
+	Cidr                 string                              `json:"cidr"`
+	Private              *bool                               `json:"private,omitempty"`
+	PrivateLocationId    *string                             `json:"private_location_id,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -38,7 +38,7 @@ type _StartValidationRequestAssetOneOf3 StartValidationRequestAssetOneOf3
 func (o *StartValidationRequestAssetOneOf3) validateStringEnumValues(data []byte) error {
 	var fields struct {
 		AssetClass json.RawMessage `json:"asset_class"`
-		AssetType json.RawMessage `json:"asset_type"`
+		AssetType  json.RawMessage `json:"asset_type"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
@@ -355,7 +355,7 @@ func (o *StartValidationRequestAssetOneOf3) SetPrivateLocationId(v string) {
 }
 
 func (o StartValidationRequestAssetOneOf3) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -411,7 +411,7 @@ func (o *StartValidationRequestAssetOneOf3) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -425,7 +425,7 @@ func (o *StartValidationRequestAssetOneOf3) UnmarshalJSON(data []byte) (err erro
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -494,5 +494,3 @@ func (v *NullableStartValidationRequestAssetOneOf3) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

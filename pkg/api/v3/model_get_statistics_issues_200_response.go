@@ -29,7 +29,7 @@ type GetStatisticsIssues200Response struct {
 	// Issue counts grouped by status on monitored assets for the selected source
 	ByStatus []GetStatisticsIssues200ResponseByStatusInner `json:"byStatus"`
 	// Open issue counts (status OPEN or MANUAL_REVIEW) grouped by severity for the selected source
-	BySeverity []GetStatisticsIssues200ResponseBySeverityInner `json:"bySeverity"`
+	BySeverity           []GetStatisticsIssues200ResponseBySeverityInner `json:"bySeverity"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -185,7 +185,7 @@ func (o *GetStatisticsIssues200Response) SetBySeverity(v []GetStatisticsIssues20
 }
 
 func (o GetStatisticsIssues200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -225,10 +225,10 @@ func (o *GetStatisticsIssues200Response) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -293,5 +293,3 @@ func (v *NullableGetStatisticsIssues200Response) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

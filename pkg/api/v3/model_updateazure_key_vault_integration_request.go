@@ -20,14 +20,14 @@ var _ MappedNullable = &UpdateazureKeyVaultIntegrationRequest{}
 // UpdateazureKeyVaultIntegrationRequest struct for UpdateazureKeyVaultIntegrationRequest
 type UpdateazureKeyVaultIntegrationRequest struct {
 	// The new name of the integration
-	Name *string `json:"name,omitempty"`
+	Name       *string                                          `json:"name,omitempty"`
 	Parameters *UpdateazureKeyVaultIntegrationRequestParameters `json:"parameters,omitempty"`
 	// Optional proxy ID to attach to the integration. Send `null` to detach the current location.
 	ProxyId *string `json:"proxyId,omitempty"`
 	// Optional list of project IDs to attach to the integration
 	ProjectIds []string `json:"projectIds,omitempty"`
 	// Optional list of tag IDs to attach to the integration
-	Tags []string `json:"tags,omitempty"`
+	Tags                 []string `json:"tags,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -211,7 +211,7 @@ func (o *UpdateazureKeyVaultIntegrationRequest) SetTags(v []string) {
 }
 
 func (o UpdateazureKeyVaultIntegrationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -303,5 +303,3 @@ func (v *NullableUpdateazureKeyVaultIntegrationRequest) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

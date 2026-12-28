@@ -21,7 +21,7 @@ var _ MappedNullable = &ReplyRegressionTestClarificationInput{}
 // ReplyRegressionTestClarificationInput The answer to the clarification question asked by the agent during a run.
 type ReplyRegressionTestClarificationInput struct {
 	// The answer to the clarification question
-	Content string `json:"content"`
+	Content              string `json:"content"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *ReplyRegressionTestClarificationInput) SetContent(v string) {
 }
 
 func (o ReplyRegressionTestClarificationInput) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *ReplyRegressionTestClarificationInput) UnmarshalJSON(data []byte) (err 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,5 +165,3 @@ func (v *NullableReplyRegressionTestClarificationInput) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

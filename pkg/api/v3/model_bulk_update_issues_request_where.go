@@ -46,8 +46,8 @@ type BulkUpdateIssuesRequestWhere struct {
 	// Search term to filter issues by name or description
 	Search *string `json:"search,omitempty"`
 	// Filter by issues with Jira tickets
-	JiraTicket *bool `json:"jiraTicket,omitempty"`
-	NoTags *ENUMTRUE `json:"noTags,omitempty"`
+	JiraTicket *bool     `json:"jiraTicket,omitempty"`
+	NoTags     *ENUMTRUE `json:"noTags,omitempty"`
 	// Filter by AI false positive classification
 	AiFalsePositive *bool `json:"aiFalsePositive,omitempty"`
 	// Filter by agentic (AI pentest) issues
@@ -69,7 +69,7 @@ type BulkUpdateIssuesRequestWhere struct {
 	// Filter by issue status
 	Status []ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status,omitempty"`
 	// Advanced filter as a DNF expression (JSON object)
-	Dnf map[string]*interface{} `json:"dnf,omitempty"`
+	Dnf                  map[string]*interface{} `json:"dnf,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -925,7 +925,7 @@ func (o *BulkUpdateIssuesRequestWhere) SetDnf(v map[string]*interface{}) {
 }
 
 func (o BulkUpdateIssuesRequestWhere) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1101,5 +1101,3 @@ func (v *NullableBulkUpdateIssuesRequestWhere) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

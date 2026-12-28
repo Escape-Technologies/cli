@@ -21,10 +21,10 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfTransformTriggerI
 
 // CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6 struct for CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6
 type CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6 struct {
-	Is *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"is,omitempty"`
-	IsNot *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"is_not,omitempty"`
-	In []ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"in,omitempty"`
-	If ENUMREQUESTMETHOD `json:"if"`
+	Is                   *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD  `json:"is,omitempty"`
+	IsNot                *ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD  `json:"is_not,omitempty"`
+	In                   []ENUMPROPERTIESCONFIGURATIONPROPERTIESSCOPEPROPERTIESALLOWLISTITEMS3PROPERTIESMETHOD `json:"in,omitempty"`
+	If                   ENUMREQUESTMETHOD                                                                     `json:"if"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -32,9 +32,9 @@ type _CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6 CreateC
 
 func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6) validateStringEnumValues(data []byte) error {
 	var fields struct {
-		Is json.RawMessage `json:"is,omitempty"`
+		Is    json.RawMessage `json:"is,omitempty"`
 		IsNot json.RawMessage `json:"is_not,omitempty"`
-		If json.RawMessage `json:"if"`
+		If    json.RawMessage `json:"if"`
 	}
 	if err := json.Unmarshal(data, &fields); err != nil {
 		return err
@@ -217,7 +217,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6) Set
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -260,7 +260,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6) Unm
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -274,7 +274,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf6) Unm
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -338,5 +338,3 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

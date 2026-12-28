@@ -22,7 +22,7 @@ var _ MappedNullable = &GetStatisticsIssues200ResponseByStatusInner{}
 type GetStatisticsIssues200ResponseByStatusInner struct {
 	Status ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status"`
 	// Number of issues with this status
-	Count int `json:"count"`
+	Count                int `json:"count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,7 +96,7 @@ func (o *GetStatisticsIssues200ResponseByStatusInner) SetCount(v int) {
 }
 
 func (o GetStatisticsIssues200ResponseByStatusInner) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -129,10 +129,10 @@ func (o *GetStatisticsIssues200ResponseByStatusInner) UnmarshalJSON(data []byte)
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -194,5 +194,3 @@ func (v *NullableGetStatisticsIssues200ResponseByStatusInner) UnmarshalJSON(src 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

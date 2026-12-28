@@ -22,7 +22,7 @@ type UpdateVaultVariableRequest struct {
 	// The new plaintext or secret value. Write-only. Forbidden for an EXTERNAL variable.
 	Value *string `json:"value,omitempty"`
 	// The new entry name inside the provider vault. Only for an EXTERNAL variable.
-	ExternalEntry *string `json:"externalEntry,omitempty"`
+	ExternalEntry        *string `json:"externalEntry,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *UpdateVaultVariableRequest) SetExternalEntry(v string) {
 }
 
 func (o UpdateVaultVariableRequest) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,5 +190,3 @@ func (v *NullableUpdateVaultVariableRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

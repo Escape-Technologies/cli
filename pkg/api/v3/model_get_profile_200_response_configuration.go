@@ -19,23 +19,23 @@ var _ MappedNullable = &GetProfile200ResponseConfiguration{}
 
 // GetProfile200ResponseConfiguration The active configuration of the profile
 type GetProfile200ResponseConfiguration struct {
-	Scope *GetProfile200ResponseConfigurationScope `json:"scope,omitempty"`
-	Mode *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE `json:"mode,omitempty"`
-	Profile *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE `json:"profile,omitempty"`
+	Scope          *GetProfile200ResponseConfigurationScope          `json:"scope,omitempty"`
+	Mode           *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE        `json:"mode,omitempty"`
+	Profile        *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE     `json:"profile,omitempty"`
 	Authentication *GetProfile200ResponseConfigurationAuthentication `json:"authentication,omitempty"`
-	SecurityTests *GetProfile200ResponseConfigurationSecurityTests `json:"security_tests,omitempty"`
-	Inference *GetProfile200ResponseConfigurationInference `json:"inference,omitempty"`
-	Network *GetProfile200ResponseConfigurationNetwork `json:"network,omitempty"`
+	SecurityTests  *GetProfile200ResponseConfigurationSecurityTests  `json:"security_tests,omitempty"`
+	Inference      *GetProfile200ResponseConfigurationInference      `json:"inference,omitempty"`
+	Network        *GetProfile200ResponseConfigurationNetwork        `json:"network,omitempty"`
 	// Deprecated: use `maxDurationMinutes` on the profile instead.
 	// Deprecated
-	MaxDuration *float32 `json:"max_duration,omitempty"`
-	PortScanning *GetProfile200ResponseConfigurationPortScanning `json:"port_scanning,omitempty"`
-	ServiceDiscovery *GetProfile200ResponseConfigurationServiceDiscovery `json:"service_discovery,omitempty"`
-	FrontendDast *GetProfile200ResponseConfigurationFrontendDast `json:"frontend_dast,omitempty"`
-	GraphqlApiDast *GetProfile200ResponseConfigurationGraphqlApiDast `json:"graphql_api_dast,omitempty"`
-	RestApiDast *GetProfile200ResponseConfigurationRestApiDast `json:"rest_api_dast,omitempty"`
-	AutomatedPentesting *GetProfile200ResponseConfigurationAutomatedPentesting `json:"automated_pentesting,omitempty"`
-	Experimental *GetProfile200ResponseConfigurationExperimental `json:"experimental,omitempty"`
+	MaxDuration          *float32                                               `json:"max_duration,omitempty"`
+	PortScanning         *GetProfile200ResponseConfigurationPortScanning        `json:"port_scanning,omitempty"`
+	ServiceDiscovery     *GetProfile200ResponseConfigurationServiceDiscovery    `json:"service_discovery,omitempty"`
+	FrontendDast         *GetProfile200ResponseConfigurationFrontendDast        `json:"frontend_dast,omitempty"`
+	GraphqlApiDast       *GetProfile200ResponseConfigurationGraphqlApiDast      `json:"graphql_api_dast,omitempty"`
+	RestApiDast          *GetProfile200ResponseConfigurationRestApiDast         `json:"rest_api_dast,omitempty"`
+	AutomatedPentesting  *GetProfile200ResponseConfigurationAutomatedPentesting `json:"automated_pentesting,omitempty"`
+	Experimental         *GetProfile200ResponseConfigurationExperimental        `json:"experimental,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -542,7 +542,7 @@ func (o *GetProfile200ResponseConfiguration) SetExperimental(v GetProfile200Resp
 }
 
 func (o GetProfile200ResponseConfiguration) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -674,5 +674,3 @@ func (v *NullableGetProfile200ResponseConfiguration) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

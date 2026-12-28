@@ -20,9 +20,9 @@ var _ MappedNullable = &GetCompliancePerApplication200Response{}
 
 // GetCompliancePerApplication200Response struct for GetCompliancePerApplication200Response
 type GetCompliancePerApplication200Response struct {
-	NextCursor *string `json:"nextCursor,omitempty"`
-	TotalCount *int `json:"totalCount,omitempty"`
-	Data []GetCompliancePerApplication200ResponseDataInner `json:"data"`
+	NextCursor           *string                                           `json:"nextCursor,omitempty"`
+	TotalCount           *int                                              `json:"totalCount,omitempty"`
+	Data                 []GetCompliancePerApplication200ResponseDataInner `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -139,7 +139,7 @@ func (o *GetCompliancePerApplication200Response) SetData(v []GetCompliancePerApp
 }
 
 func (o GetCompliancePerApplication200Response) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -176,10 +176,10 @@ func (o *GetCompliancePerApplication200Response) UnmarshalJSON(data []byte) (err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -242,5 +242,3 @@ func (v *NullableGetCompliancePerApplication200Response) UnmarshalJSON(src []byt
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

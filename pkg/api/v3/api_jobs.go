@@ -16,18 +16,17 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"strings"
 	"reflect"
+	"strings"
 )
-
 
 // JobsAPIService JobsAPI service
 type JobsAPIService service
 
 type ApiGetJobRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *JobsAPIService
-	jobId string
+	jobId      string
 }
 
 func (r ApiGetJobRequest) Execute() (*GetJob200Response, *http.Response, error) {
@@ -41,26 +40,27 @@ Returns job status, parameters, and artefacts (including signedUrl download link
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId The job ID
- @return ApiGetJobRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param jobId The job ID
+	@return ApiGetJobRequest
 */
 func (a *JobsAPIService) GetJob(ctx context.Context, jobId string) ApiGetJobRequest {
 	return ApiGetJobRequest{
 		ApiService: a,
-		ctx: ctx,
-		jobId: jobId,
+		ctx:        ctx,
+		jobId:      jobId,
 	}
 }
 
 // Execute executes the request
-//  @return GetJob200Response
+//
+//	@return GetJob200Response
 func (a *JobsAPIService) GetJobExecute(r ApiGetJobRequest) (*GetJob200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *GetJob200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *GetJob200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JobsAPIService.GetJob")
@@ -135,8 +135,8 @@ func (a *JobsAPIService) GetJobExecute(r ApiGetJobRequest) (*GetJob200Response, 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -146,8 +146,8 @@ func (a *JobsAPIService) GetJobExecute(r ApiGetJobRequest) (*GetJob200Response, 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -165,15 +165,15 @@ func (a *JobsAPIService) GetJobExecute(r ApiGetJobRequest) (*GetJob200Response, 
 }
 
 type ApiListJobsRequest struct {
-	ctx context.Context
-	ApiService *JobsAPIService
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *JobsAPIService
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
-	kinds *[]string
-	statuses *[]string
-	search *string
+	kinds         *[]string
+	statuses      *[]string
+	search        *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -229,24 +229,25 @@ List jobs of the organization with optional filtering by kind and status.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListJobsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListJobsRequest
 */
 func (a *JobsAPIService) ListJobs(ctx context.Context) ApiListJobsRequest {
 	return ApiListJobsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListJobs200Response
+//
+//	@return ListJobs200Response
 func (a *JobsAPIService) ListJobsExecute(r ApiListJobsRequest) (*ListJobs200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListJobs200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListJobs200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JobsAPIService.ListJobs")
@@ -357,8 +358,8 @@ func (a *JobsAPIService) ListJobsExecute(r ApiListJobsRequest) (*ListJobs200Resp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -376,9 +377,9 @@ func (a *JobsAPIService) ListJobsExecute(r ApiListJobsRequest) (*ListJobs200Resp
 }
 
 type ApiRenameExportRequest struct {
-	ctx context.Context
-	ApiService *JobsAPIService
-	jobId string
+	ctx                 context.Context
+	ApiService          *JobsAPIService
+	jobId               string
 	renameExportRequest *RenameExportRequest
 }
 
@@ -398,26 +399,27 @@ Rename an export job (report).
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId The job ID
- @return ApiRenameExportRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param jobId The job ID
+	@return ApiRenameExportRequest
 */
 func (a *JobsAPIService) RenameExport(ctx context.Context, jobId string) ApiRenameExportRequest {
 	return ApiRenameExportRequest{
 		ApiService: a,
-		ctx: ctx,
-		jobId: jobId,
+		ctx:        ctx,
+		jobId:      jobId,
 	}
 }
 
 // Execute executes the request
-//  @return RenameExport200Response
+//
+//	@return RenameExport200Response
 func (a *JobsAPIService) RenameExportExecute(r ApiRenameExportRequest) (*RenameExport200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *RenameExport200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *RenameExport200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JobsAPIService.RenameExport")
@@ -494,8 +496,8 @@ func (a *JobsAPIService) RenameExportExecute(r ApiRenameExportRequest) (*RenameE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -505,8 +507,8 @@ func (a *JobsAPIService) RenameExportExecute(r ApiRenameExportRequest) (*RenameE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -516,8 +518,8 @@ func (a *JobsAPIService) RenameExportExecute(r ApiRenameExportRequest) (*RenameE
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -535,9 +537,9 @@ func (a *JobsAPIService) RenameExportExecute(r ApiRenameExportRequest) (*RenameE
 }
 
 type ApiSendJobArtefactsRequest struct {
-	ctx context.Context
-	ApiService *JobsAPIService
-	jobId string
+	ctx                     context.Context
+	ApiService              *JobsAPIService
+	jobId                   string
 	sendJobArtefactsRequest *SendJobArtefactsRequest
 }
 
@@ -557,26 +559,27 @@ Send report artefacts (report files) by email. Only report jobs can be emailed.
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param jobId The job ID
- @return ApiSendJobArtefactsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param jobId The job ID
+	@return ApiSendJobArtefactsRequest
 */
 func (a *JobsAPIService) SendJobArtefacts(ctx context.Context, jobId string) ApiSendJobArtefactsRequest {
 	return ApiSendJobArtefactsRequest{
 		ApiService: a,
-		ctx: ctx,
-		jobId: jobId,
+		ctx:        ctx,
+		jobId:      jobId,
 	}
 }
 
 // Execute executes the request
-//  @return SendJobArtefacts200Response
+//
+//	@return SendJobArtefacts200Response
 func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (*SendJobArtefacts200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *SendJobArtefacts200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SendJobArtefacts200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JobsAPIService.SendJobArtefacts")
@@ -653,8 +656,8 @@ func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -664,8 +667,8 @@ func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -675,8 +678,8 @@ func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -686,8 +689,8 @@ func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -705,8 +708,8 @@ func (a *JobsAPIService) SendJobArtefactsExecute(r ApiSendJobArtefactsRequest) (
 }
 
 type ApiTriggerExportRequest struct {
-	ctx context.Context
-	ApiService *JobsAPIService
+	ctx                  context.Context
+	ApiService           *JobsAPIService
 	triggerExportRequest *TriggerExportRequest
 }
 
@@ -726,24 +729,25 @@ Schedules the same export job as the product UI (SAAS_EXPORT_TEMPLATE): PDF/repo
 
 Beta: subject to change.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiTriggerExportRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiTriggerExportRequest
 */
 func (a *JobsAPIService) TriggerExport(ctx context.Context) ApiTriggerExportRequest {
 	return ApiTriggerExportRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return TriggerExport200Response
+//
+//	@return TriggerExport200Response
 func (a *JobsAPIService) TriggerExportExecute(r ApiTriggerExportRequest) (*TriggerExport200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *TriggerExport200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TriggerExport200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "JobsAPIService.TriggerExport")
@@ -819,8 +823,8 @@ func (a *JobsAPIService) TriggerExportExecute(r ApiTriggerExportRequest) (*Trigg
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

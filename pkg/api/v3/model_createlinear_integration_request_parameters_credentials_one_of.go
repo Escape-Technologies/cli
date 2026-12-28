@@ -21,8 +21,8 @@ var _ MappedNullable = &CreatelinearIntegrationRequestParametersCredentialsOneOf
 
 // CreatelinearIntegrationRequestParametersCredentialsOneOf struct for CreatelinearIntegrationRequestParametersCredentialsOneOf
 type CreatelinearIntegrationRequestParametersCredentialsOneOf struct {
-	AuthMethod ENUMAPIKEY `json:"auth_method"`
-	ApiKey string `json:"api_key"`
+	AuthMethod           ENUMAPIKEY `json:"auth_method"`
+	ApiKey               string     `json:"api_key"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -118,7 +118,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf) SetApiKey(v s
 }
 
 func (o CreatelinearIntegrationRequestParametersCredentialsOneOf) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -154,7 +154,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf) UnmarshalJSON
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -168,7 +168,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf) UnmarshalJSON
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -230,5 +230,3 @@ func (v *NullableCreatelinearIntegrationRequestParametersCredentialsOneOf) Unmar
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

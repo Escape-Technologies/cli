@@ -21,8 +21,8 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf
 
 // CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1 struct for CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1
 type CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1 struct {
-	Contains *string `json:"contains,omitempty"`
-	If ENUMPAGESELECTOR `json:"if"`
+	Contains             *string          `json:"contains,omitempty"`
+	If                   ENUMPAGESELECTOR `json:"if"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -125,7 +125,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1) SetIf(v ENUM
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -162,7 +162,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1) UnmarshalJSO
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -176,7 +176,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1) UnmarshalJSO
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -238,5 +238,3 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOf1DetectInnerOneOf1) Unma
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

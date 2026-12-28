@@ -21,10 +21,10 @@ var _ MappedNullable = &CreatelinearIntegrationRequestParametersCredentialsOneOf
 
 // CreatelinearIntegrationRequestParametersCredentialsOneOf1 struct for CreatelinearIntegrationRequestParametersCredentialsOneOf1
 type CreatelinearIntegrationRequestParametersCredentialsOneOf1 struct {
-	AuthMethod ENUMOAUTH `json:"auth_method"`
-	AccessToken *string `json:"access_token,omitempty"`
-	RefreshToken *string `json:"refresh_token,omitempty"`
-	TokenExpiresAt *string `json:"token_expires_at,omitempty"`
+	AuthMethod           ENUMOAUTH `json:"auth_method"`
+	AccessToken          *string   `json:"access_token,omitempty"`
+	RefreshToken         *string   `json:"refresh_token,omitempty"`
+	TokenExpiresAt       *string   `json:"token_expires_at,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -191,7 +191,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf1) SetTokenExpi
 }
 
 func (o CreatelinearIntegrationRequestParametersCredentialsOneOf1) MarshalJSON() ([]byte, error) {
-	toSerialize,err := o.ToMap()
+	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -234,7 +234,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf1) UnmarshalJSO
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err;
+		return err
 	}
 
 	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
@@ -248,7 +248,7 @@ func (o *CreatelinearIntegrationRequestParametersCredentialsOneOf1) UnmarshalJSO
 		}
 		return nil, "", false
 	}
-	for _, requiredProperty := range(requiredProperties) {
+	for _, requiredProperty := range requiredProperties {
 		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -312,5 +312,3 @@ func (v *NullableCreatelinearIntegrationRequestParametersCredentialsOneOf1) Unma
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
-

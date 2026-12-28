@@ -19,13 +19,12 @@ import (
 	"strings"
 )
 
-
 // ViewsAPIService ViewsAPI service
 type ViewsAPIService service
 
 type ApiCreateViewRequest struct {
-	ctx context.Context
-	ApiService *ViewsAPIService
+	ctx               context.Context
+	ApiService        *ViewsAPIService
 	createViewRequest *CreateViewRequest
 }
 
@@ -44,24 +43,25 @@ CreateView Create a view
 
 Create a saved view for the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiCreateViewRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiCreateViewRequest
 */
 func (a *ViewsAPIService) CreateView(ctx context.Context) ApiCreateViewRequest {
 	return ApiCreateViewRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return CreateView200Response
+//
+//	@return CreateView200Response
 func (a *ViewsAPIService) CreateViewExecute(r ApiCreateViewRequest) (*CreateView200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateView200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateView200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.CreateView")
@@ -137,8 +137,8 @@ func (a *ViewsAPIService) CreateViewExecute(r ApiCreateViewRequest) (*CreateView
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -156,9 +156,9 @@ func (a *ViewsAPIService) CreateViewExecute(r ApiCreateViewRequest) (*CreateView
 }
 
 type ApiDeleteViewRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ViewsAPIService
-	viewId string
+	viewId     string
 }
 
 func (r ApiDeleteViewRequest) Execute() (*DeleteProfile200Response, *http.Response, error) {
@@ -170,26 +170,27 @@ DeleteView Delete a view
 
 Delete a saved view of the organization.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param viewId The view ID
- @return ApiDeleteViewRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param viewId The view ID
+	@return ApiDeleteViewRequest
 */
 func (a *ViewsAPIService) DeleteView(ctx context.Context, viewId string) ApiDeleteViewRequest {
 	return ApiDeleteViewRequest{
 		ApiService: a,
-		ctx: ctx,
-		viewId: viewId,
+		ctx:        ctx,
+		viewId:     viewId,
 	}
 }
 
 // Execute executes the request
-//  @return DeleteProfile200Response
+//
+//	@return DeleteProfile200Response
 func (a *ViewsAPIService) DeleteViewExecute(r ApiDeleteViewRequest) (*DeleteProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodDelete
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *DeleteProfile200Response
+		localVarHTTPMethod  = http.MethodDelete
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DeleteProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.DeleteView")
@@ -264,8 +265,8 @@ func (a *ViewsAPIService) DeleteViewExecute(r ApiDeleteViewRequest) (*DeleteProf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -275,8 +276,8 @@ func (a *ViewsAPIService) DeleteViewExecute(r ApiDeleteViewRequest) (*DeleteProf
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -294,12 +295,12 @@ func (a *ViewsAPIService) DeleteViewExecute(r ApiDeleteViewRequest) (*DeleteProf
 }
 
 type ApiListViewIssuesRequest struct {
-	ctx context.Context
-	ApiService *ViewsAPIService
-	viewId string
-	cursor *string
-	size *int
-	sortType *string
+	ctx           context.Context
+	ApiService    *ViewsAPIService
+	viewId        string
+	cursor        *string
+	size          *int
+	sortType      *string
 	sortDirection *string
 }
 
@@ -336,26 +337,27 @@ ListViewIssues List issues of a view
 
 List the issues matching a saved issue view. The view filters are applied as the issue predicate. The view must have the `ISSUES` target.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param viewId The view ID
- @return ApiListViewIssuesRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param viewId The view ID
+	@return ApiListViewIssuesRequest
 */
 func (a *ViewsAPIService) ListViewIssues(ctx context.Context, viewId string) ApiListViewIssuesRequest {
 	return ApiListViewIssuesRequest{
 		ApiService: a,
-		ctx: ctx,
-		viewId: viewId,
+		ctx:        ctx,
+		viewId:     viewId,
 	}
 }
 
 // Execute executes the request
-//  @return ListIssues200Response
+//
+//	@return ListIssues200Response
 func (a *ViewsAPIService) ListViewIssuesExecute(r ApiListViewIssuesRequest) (*ListIssues200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListIssues200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListIssues200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.ListViewIssues")
@@ -442,8 +444,8 @@ func (a *ViewsAPIService) ListViewIssuesExecute(r ApiListViewIssuesRequest) (*Li
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -453,8 +455,8 @@ func (a *ViewsAPIService) ListViewIssuesExecute(r ApiListViewIssuesRequest) (*Li
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -472,12 +474,12 @@ func (a *ViewsAPIService) ListViewIssuesExecute(r ApiListViewIssuesRequest) (*Li
 }
 
 type ApiListViewsRequest struct {
-	ctx context.Context
+	ctx        context.Context
 	ApiService *ViewsAPIService
-	target *string
-	cursor *string
-	size *int
-	projectId *string
+	target     *string
+	cursor     *string
+	size       *int
+	projectId  *string
 }
 
 // The resource the views apply to
@@ -513,24 +515,25 @@ ListViews List views
 
 List the saved views of the organization for a given target. Optionally filter by project. Pass `cursor` and `size` to page through the views; without them every matching view is returned.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiListViewsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiListViewsRequest
 */
 func (a *ViewsAPIService) ListViews(ctx context.Context) ApiListViewsRequest {
 	return ApiListViewsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ListViews200Response
+//
+//	@return ListViews200Response
 func (a *ViewsAPIService) ListViewsExecute(r ApiListViewsRequest) (*ListViews200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodGet
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ListViews200Response
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ListViews200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.ListViews")
@@ -617,8 +620,8 @@ func (a *ViewsAPIService) ListViewsExecute(r ApiListViewsRequest) (*ListViews200
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -636,8 +639,8 @@ func (a *ViewsAPIService) ListViewsExecute(r ApiListViewsRequest) (*ListViews200
 }
 
 type ApiReorderViewsRequest struct {
-	ctx context.Context
-	ApiService *ViewsAPIService
+	ctx                 context.Context
+	ApiService          *ViewsAPIService
 	reorderViewsRequest *ReorderViewsRequest
 }
 
@@ -656,24 +659,25 @@ ReorderViews Reorder views
 
 Reorder the saved views of a target. The order is the list of view IDs in their new order. Views omitted from the list keep their relative order after the provided ones.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiReorderViewsRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiReorderViewsRequest
 */
 func (a *ViewsAPIService) ReorderViews(ctx context.Context) ApiReorderViewsRequest {
 	return ApiReorderViewsRequest{
 		ApiService: a,
-		ctx: ctx,
+		ctx:        ctx,
 	}
 }
 
 // Execute executes the request
-//  @return ReorderViews200Response
+//
+//	@return ReorderViews200Response
 func (a *ViewsAPIService) ReorderViewsExecute(r ApiReorderViewsRequest) (*ReorderViews200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *ReorderViews200Response
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ReorderViews200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.ReorderViews")
@@ -749,8 +753,8 @@ func (a *ViewsAPIService) ReorderViewsExecute(r ApiReorderViewsRequest) (*Reorde
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -768,9 +772,9 @@ func (a *ViewsAPIService) ReorderViewsExecute(r ApiReorderViewsRequest) (*Reorde
 }
 
 type ApiUpdateViewRequest struct {
-	ctx context.Context
-	ApiService *ViewsAPIService
-	viewId string
+	ctx               context.Context
+	ApiService        *ViewsAPIService
+	viewId            string
 	updateViewRequest *UpdateViewRequest
 }
 
@@ -789,26 +793,27 @@ UpdateView Update a view
 
 Update a saved view of the organization. Only the provided fields are changed.
 
- @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @param viewId The view ID
- @return ApiUpdateViewRequest
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param viewId The view ID
+	@return ApiUpdateViewRequest
 */
 func (a *ViewsAPIService) UpdateView(ctx context.Context, viewId string) ApiUpdateViewRequest {
 	return ApiUpdateViewRequest{
 		ApiService: a,
-		ctx: ctx,
-		viewId: viewId,
+		ctx:        ctx,
+		viewId:     viewId,
 	}
 }
 
 // Execute executes the request
-//  @return CreateView200Response
+//
+//	@return CreateView200Response
 func (a *ViewsAPIService) UpdateViewExecute(r ApiUpdateViewRequest) (*CreateView200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPut
-		localVarPostBody     interface{}
-		formFiles            []formFile
-		localVarReturnValue  *CreateView200Response
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *CreateView200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ViewsAPIService.UpdateView")
@@ -885,8 +890,8 @@ func (a *ViewsAPIService) UpdateViewExecute(r ApiUpdateViewRequest) (*CreateView
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -896,8 +901,8 @@ func (a *ViewsAPIService) UpdateViewExecute(r ApiUpdateViewRequest) (*CreateView
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-					newErr.model = v
+			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+			newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
