@@ -18,7 +18,7 @@ import (
 
 // StartValidationRequestAsset - The asset to validate
 type StartValidationRequestAsset struct {
-	StartValidationRequestAssetOneOf  *StartValidationRequestAssetOneOf
+	StartValidationRequestAssetOneOf *StartValidationRequestAssetOneOf
 	StartValidationRequestAssetOneOf1 *StartValidationRequestAssetOneOf1
 	StartValidationRequestAssetOneOf2 *StartValidationRequestAssetOneOf2
 	StartValidationRequestAssetOneOf3 *StartValidationRequestAssetOneOf3
@@ -75,6 +75,7 @@ func StartValidationRequestAssetOneOf6AsStartValidationRequestAsset(v *StartVali
 		StartValidationRequestAssetOneOf6: v,
 	}
 }
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *StartValidationRequestAsset) UnmarshalJSON(data []byte) error {
@@ -213,6 +214,10 @@ func (dst *StartValidationRequestAsset) UnmarshalJSON(data []byte) error {
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(StartValidationRequestAsset): %v", err)
+		}
+
 		return fmt.Errorf("data failed to match schemas in oneOf(StartValidationRequestAsset)")
 	}
 }
@@ -251,7 +256,7 @@ func (src StartValidationRequestAsset) MarshalJSON() ([]byte, error) {
 }
 
 // Get the actual instance
-func (obj *StartValidationRequestAsset) GetActualInstance() interface{} {
+func (obj *StartValidationRequestAsset) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
@@ -288,7 +293,7 @@ func (obj *StartValidationRequestAsset) GetActualInstance() interface{} {
 }
 
 // Get the actual instance value
-func (obj StartValidationRequestAsset) GetActualInstanceValue() interface{} {
+func (obj StartValidationRequestAsset) GetActualInstanceValue() (interface{}) {
 	if obj.StartValidationRequestAssetOneOf != nil {
 		return *obj.StartValidationRequestAssetOneOf
 	}
@@ -356,3 +361,5 @@ func (v *NullableStartValidationRequestAsset) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

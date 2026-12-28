@@ -16,17 +16,18 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"reflect"
 	"strings"
+	"reflect"
 )
+
 
 // ScansAPIService ScansAPI service
 type ScansAPIService service
 
 type ApiCancelScanRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiCancelScanRequest) Execute() (*StartScan200Response, *http.Response, error) {
@@ -38,27 +39,26 @@ CancelScan Cancel a scan
 
 Cancel a scan by ID
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiCancelScanRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiCancelScanRequest
 */
 func (a *ScansAPIService) CancelScan(ctx context.Context, scanId string) ApiCancelScanRequest {
 	return ApiCancelScanRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return StartScan200Response
+//  @return StartScan200Response
 func (a *ScansAPIService) CancelScanExecute(r ApiCancelScanRequest) (*StartScan200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *StartScan200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StartScan200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.CancelScan")
@@ -133,8 +133,8 @@ func (a *ScansAPIService) CancelScanExecute(r ApiCancelScanRequest) (*StartScan2
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -144,8 +144,8 @@ func (a *ScansAPIService) CancelScanExecute(r ApiCancelScanRequest) (*StartScan2
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -163,9 +163,9 @@ func (a *ScansAPIService) CancelScanExecute(r ApiCancelScanRequest) (*StartScan2
 }
 
 type ApiGenerateScanTargetAISummaryRequest struct {
-	ctx                                context.Context
-	ApiService                         *ScansAPIService
-	scanId                             string
+	ctx context.Context
+	ApiService *ScansAPIService
+	scanId string
 	generateScanTargetAISummaryRequest *GenerateScanTargetAISummaryRequest
 }
 
@@ -185,27 +185,26 @@ Generate an AI exploration or pentesting summary for a target of a DAST scan and
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGenerateScanTargetAISummaryRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGenerateScanTargetAISummaryRequest
 */
 func (a *ScansAPIService) GenerateScanTargetAISummary(ctx context.Context, scanId string) ApiGenerateScanTargetAISummaryRequest {
 	return ApiGenerateScanTargetAISummaryRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GenerateScanTargetAISummary200Response
+//  @return GenerateScanTargetAISummary200Response
 func (a *ScansAPIService) GenerateScanTargetAISummaryExecute(r ApiGenerateScanTargetAISummaryRequest) (*GenerateScanTargetAISummary200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GenerateScanTargetAISummary200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GenerateScanTargetAISummary200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.GenerateScanTargetAISummary")
@@ -285,8 +284,8 @@ func (a *ScansAPIService) GenerateScanTargetAISummaryExecute(r ApiGenerateScanTa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -296,8 +295,8 @@ func (a *ScansAPIService) GenerateScanTargetAISummaryExecute(r ApiGenerateScanTa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -315,9 +314,9 @@ func (a *ScansAPIService) GenerateScanTargetAISummaryExecute(r ApiGenerateScanTa
 }
 
 type ApiGetScanRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiGetScanRequest) Execute() (*StartScan200Response, *http.Response, error) {
@@ -329,27 +328,26 @@ GetScan Get a scan
 
 Get a scan by ID, including its AI pentest results: executive and scope summaries, scanner problems and produced artefacts. Credentials and secrets are redacted.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGetScanRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGetScanRequest
 */
 func (a *ScansAPIService) GetScan(ctx context.Context, scanId string) ApiGetScanRequest {
 	return ApiGetScanRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return StartScan200Response
+//  @return StartScan200Response
 func (a *ScansAPIService) GetScanExecute(r ApiGetScanRequest) (*StartScan200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *StartScan200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StartScan200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.GetScan")
@@ -424,8 +422,8 @@ func (a *ScansAPIService) GetScanExecute(r ApiGetScanRequest) (*StartScan200Resp
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -443,9 +441,9 @@ func (a *ScansAPIService) GetScanExecute(r ApiGetScanRequest) (*StartScan200Resp
 }
 
 type ApiGetScanConfigurationRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiGetScanConfigurationRequest) Execute() (*GetScanConfiguration200Response, *http.Response, error) {
@@ -457,27 +455,26 @@ GetScanConfiguration Get a scan effective configuration
 
 Returns the configuration a scan actually ran with, as stored on the scan. Credentials, tokens, cookies, passwords and other secret values are redacted with "[REDACTED]". Vault variable references (e.g. "${API_KEY}") are never resolved to their secret value.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGetScanConfigurationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGetScanConfigurationRequest
 */
 func (a *ScansAPIService) GetScanConfiguration(ctx context.Context, scanId string) ApiGetScanConfigurationRequest {
 	return ApiGetScanConfigurationRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetScanConfiguration200Response
+//  @return GetScanConfiguration200Response
 func (a *ScansAPIService) GetScanConfigurationExecute(r ApiGetScanConfigurationRequest) (*GetScanConfiguration200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetScanConfiguration200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetScanConfiguration200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.GetScanConfiguration")
@@ -552,8 +549,8 @@ func (a *ScansAPIService) GetScanConfigurationExecute(r ApiGetScanConfigurationR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -571,9 +568,9 @@ func (a *ScansAPIService) GetScanConfigurationExecute(r ApiGetScanConfigurationR
 }
 
 type ApiGetScanEventsOverTimeRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiGetScanEventsOverTimeRequest) Execute() (*GetScanEventsOverTime200Response, *http.Response, error) {
@@ -587,27 +584,26 @@ Returns the number of scanner events per time bucket for a scan. It is a wrapper
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGetScanEventsOverTimeRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGetScanEventsOverTimeRequest
 */
 func (a *ScansAPIService) GetScanEventsOverTime(ctx context.Context, scanId string) ApiGetScanEventsOverTimeRequest {
 	return ApiGetScanEventsOverTimeRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetScanEventsOverTime200Response
+//  @return GetScanEventsOverTime200Response
 func (a *ScansAPIService) GetScanEventsOverTimeExecute(r ApiGetScanEventsOverTimeRequest) (*GetScanEventsOverTime200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetScanEventsOverTime200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetScanEventsOverTime200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.GetScanEventsOverTime")
@@ -682,8 +678,8 @@ func (a *ScansAPIService) GetScanEventsOverTimeExecute(r ApiGetScanEventsOverTim
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -701,9 +697,9 @@ func (a *ScansAPIService) GetScanEventsOverTimeExecute(r ApiGetScanEventsOverTim
 }
 
 type ApiGetScanStatisticsRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiGetScanStatisticsRequest) Execute() (*GetScanStatistics200Response, *http.Response, error) {
@@ -715,27 +711,26 @@ GetScanStatistics Get scan statistics
 
 Returns aggregated statistics for a scan: issue counts by severity and category, compliance coverage, API coverage statuses, scanner events over time, and request counts by operation.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGetScanStatisticsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGetScanStatisticsRequest
 */
 func (a *ScansAPIService) GetScanStatistics(ctx context.Context, scanId string) ApiGetScanStatisticsRequest {
 	return ApiGetScanStatisticsRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetScanStatistics200Response
+//  @return GetScanStatistics200Response
 func (a *ScansAPIService) GetScanStatisticsExecute(r ApiGetScanStatisticsRequest) (*GetScanStatistics200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetScanStatistics200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetScanStatistics200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.GetScanStatistics")
@@ -810,8 +805,8 @@ func (a *ScansAPIService) GetScanStatisticsExecute(r ApiGetScanStatisticsRequest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -829,9 +824,9 @@ func (a *ScansAPIService) GetScanStatisticsExecute(r ApiGetScanStatisticsRequest
 }
 
 type ApiIgnoreScanRequest struct {
-	ctx               context.Context
-	ApiService        *ScansAPIService
-	scanId            string
+	ctx context.Context
+	ApiService *ScansAPIService
+	scanId string
 	ignoreScanRequest *IgnoreScanRequest
 }
 
@@ -850,27 +845,26 @@ IgnoreScan Ignore a scan
 
 Ignore a scan by ID
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiIgnoreScanRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiIgnoreScanRequest
 */
 func (a *ScansAPIService) IgnoreScan(ctx context.Context, scanId string) ApiIgnoreScanRequest {
 	return ApiIgnoreScanRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return IgnoreScan200Response
+//  @return IgnoreScan200Response
 func (a *ScansAPIService) IgnoreScanExecute(r ApiIgnoreScanRequest) (*IgnoreScan200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *IgnoreScan200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *IgnoreScan200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.IgnoreScan")
@@ -947,8 +941,8 @@ func (a *ScansAPIService) IgnoreScanExecute(r ApiIgnoreScanRequest) (*IgnoreScan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -958,8 +952,8 @@ func (a *ScansAPIService) IgnoreScanExecute(r ApiIgnoreScanRequest) (*IgnoreScan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
@@ -969,8 +963,8 @@ func (a *ScansAPIService) IgnoreScanExecute(r ApiIgnoreScanRequest) (*IgnoreScan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -988,16 +982,16 @@ func (a *ScansAPIService) IgnoreScanExecute(r ApiIgnoreScanRequest) (*IgnoreScan
 }
 
 type ApiListScanAgentLogsRequest struct {
-	ctx           context.Context
-	ApiService    *ScansAPIService
-	scanId        string
-	agentId       string
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *ScansAPIService
+	scanId string
+	agentId string
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
-	search        *string
-	stages        *[]string
+	search *string
+	stages *[]string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1047,29 +1041,28 @@ Returns reasoning and action logs for a single AI pentest agent within a scan.
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@param agentId The agent ID
-	@return ApiListScanAgentLogsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @param agentId The agent ID
+ @return ApiListScanAgentLogsRequest
 */
 func (a *ScansAPIService) ListScanAgentLogs(ctx context.Context, scanId string, agentId string) ApiListScanAgentLogsRequest {
 	return ApiListScanAgentLogsRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
-		agentId:    agentId,
+		ctx: ctx,
+		scanId: scanId,
+		agentId: agentId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScanAgentLogs200Response
+//  @return ListScanAgentLogs200Response
 func (a *ScansAPIService) ListScanAgentLogsExecute(r ApiListScanAgentLogsRequest) (*ListScanAgentLogs200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScanAgentLogs200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScanAgentLogs200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ListScanAgentLogs")
@@ -1090,18 +1083,12 @@ func (a *ScansAPIService) ListScanAgentLogsExecute(r ApiListScanAgentLogsRequest
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
@@ -1177,8 +1164,8 @@ func (a *ScansAPIService) ListScanAgentLogsExecute(r ApiListScanAgentLogsRequest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1188,8 +1175,8 @@ func (a *ScansAPIService) ListScanAgentLogsExecute(r ApiListScanAgentLogsRequest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1207,16 +1194,16 @@ func (a *ScansAPIService) ListScanAgentLogsExecute(r ApiListScanAgentLogsRequest
 }
 
 type ApiListScanAgentsRequest struct {
-	ctx           context.Context
-	ApiService    *ScansAPIService
-	scanId        string
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *ScansAPIService
+	scanId string
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
-	search        *string
-	eventSearch   *string
-	rootsOnly     *bool
+	search *string
+	eventSearch *string
+	rootsOnly *bool
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1272,27 +1259,26 @@ Returns the AI pentest agents that ran during a scan. Filter by title or by text
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiListScanAgentsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiListScanAgentsRequest
 */
 func (a *ScansAPIService) ListScanAgents(ctx context.Context, scanId string) ApiListScanAgentsRequest {
 	return ApiListScanAgentsRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScanAgents200Response
+//  @return ListScanAgents200Response
 func (a *ScansAPIService) ListScanAgentsExecute(r ApiListScanAgentsRequest) (*ListScanAgents200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScanAgents200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScanAgents200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ListScanAgents")
@@ -1312,18 +1298,12 @@ func (a *ScansAPIService) ListScanAgentsExecute(r ApiListScanAgentsRequest) (*Li
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
@@ -1394,8 +1374,8 @@ func (a *ScansAPIService) ListScanAgentsExecute(r ApiListScanAgentsRequest) (*Li
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1405,8 +1385,8 @@ func (a *ScansAPIService) ListScanAgentsExecute(r ApiListScanAgentsRequest) (*Li
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1424,13 +1404,13 @@ func (a *ScansAPIService) ListScanAgentsExecute(r ApiListScanAgentsRequest) (*Li
 }
 
 type ApiListScanScenariosRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScansAPIService
-	scanId     string
-	cursor     *string
-	size       *int
-	vector     *string
-	search     *string
+	scanId string
+	cursor *string
+	size *int
+	vector *string
+	search *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1468,27 +1448,26 @@ Returns the attack scenarios explored during an AI pentest scan, each mapped to 
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiListScanScenariosRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiListScanScenariosRequest
 */
 func (a *ScansAPIService) ListScanScenarios(ctx context.Context, scanId string) ApiListScanScenariosRequest {
 	return ApiListScanScenariosRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScanScenarios200Response
+//  @return ListScanScenarios200Response
 func (a *ScansAPIService) ListScanScenariosExecute(r ApiListScanScenariosRequest) (*ListScanScenarios200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScanScenarios200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScanScenarios200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ListScanScenarios")
@@ -1508,9 +1487,6 @@ func (a *ScansAPIService) ListScanScenariosExecute(r ApiListScanScenariosRequest
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.vector != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "vector", r.vector, "form", "")
@@ -1578,8 +1554,8 @@ func (a *ScansAPIService) ListScanScenariosExecute(r ApiListScanScenariosRequest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1589,8 +1565,8 @@ func (a *ScansAPIService) ListScanScenariosExecute(r ApiListScanScenariosRequest
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1608,20 +1584,20 @@ func (a *ScansAPIService) ListScanScenariosExecute(r ApiListScanScenariosRequest
 }
 
 type ApiListScanTargetsRequest struct {
-	ctx           context.Context
-	ApiService    *ScansAPIService
-	scanId        string
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *ScansAPIService
+	scanId string
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
-	types         *[]string
-	sources       *[]string
-	coverage      *[]string
-	severities    *[]string
-	issues        *[]string
-	methods       *[]string
-	search        *string
+	types *[]string
+	sources *[]string
+	coverage *[]string
+	severities *[]string
+	issues *[]string
+	methods *[]string
+	search *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1699,27 +1675,26 @@ ListScanTargets List scan targets and API coverage
 
 Returns targets discovered during a scan, including REST and GraphQL operations with per-endpoint coverage. Filter by target type and source (specification vs inferred) to focus on API routes and resolvers for CI/CD quality gates.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiListScanTargetsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiListScanTargetsRequest
 */
 func (a *ScansAPIService) ListScanTargets(ctx context.Context, scanId string) ApiListScanTargetsRequest {
 	return ApiListScanTargetsRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScanTargets200Response
+//  @return ListScanTargets200Response
 func (a *ScansAPIService) ListScanTargetsExecute(r ApiListScanTargetsRequest) (*ListScanTargets200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScanTargets200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScanTargets200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ListScanTargets")
@@ -1739,18 +1714,12 @@ func (a *ScansAPIService) ListScanTargetsExecute(r ApiListScanTargetsRequest) (*
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.types != nil {
 		t := *r.types
@@ -1881,8 +1850,8 @@ func (a *ScansAPIService) ListScanTargetsExecute(r ApiListScanTargetsRequest) (*
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1892,8 +1861,8 @@ func (a *ScansAPIService) ListScanTargetsExecute(r ApiListScanTargetsRequest) (*
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1911,30 +1880,30 @@ func (a *ScansAPIService) ListScanTargetsExecute(r ApiListScanTargetsRequest) (*
 }
 
 type ApiListScansRequest struct {
-	ctx               context.Context
-	ApiService        *ScansAPIService
-	cursor            *string
-	size              *int
-	sortType          *string
-	sortDirection     *string
-	after             *string
-	before            *string
-	search            *string
-	assetIds          *string
-	profileIds        *string
-	tagIds            *string
-	assetTypes        *[]string
-	ignored           *string
-	initiator         *[]string
-	kinds             *[]string
-	status            *[]string
-	projectIds        *ListScansProjectIdsParameter
-	problemCodes      *[]string
+	ctx context.Context
+	ApiService *ScansAPIService
+	cursor *string
+	size *int
+	sortType *string
+	sortDirection *string
+	after *string
+	before *string
+	search *string
+	assetIds *string
+	profileIds *string
+	tagIds *string
+	assetTypes *[]string
+	ignored *string
+	initiator *[]string
+	kinds *[]string
+	status *[]string
+	projectIds *ListScansProjectIdsParameter
+	problemCodes *[]string
 	problemSeverities *[]string
-	noTags            *string
-	commitBranch      *string
+	noTags *string
+	commitBranch *string
 	latestBranchScans *string
-	dnf               *string
+	dnf *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -2078,25 +2047,24 @@ ListScans List scans
 
 List and search scans of the organization.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListScansRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListScansRequest
 */
 func (a *ScansAPIService) ListScans(ctx context.Context) ApiListScansRequest {
 	return ApiListScansRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScans200Response
+//  @return ListScans200Response
 func (a *ScansAPIService) ListScansExecute(r ApiListScansRequest) (*ListScans200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScans200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScans200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ListScans")
@@ -2115,18 +2083,12 @@ func (a *ScansAPIService) ListScansExecute(r ApiListScansRequest) (*ListScans200
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.after != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "after", r.after, "form", "")
@@ -2290,8 +2252,8 @@ func (a *ScansAPIService) ListScansExecute(r ApiListScansRequest) (*ListScans200
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2309,22 +2271,22 @@ func (a *ScansAPIService) ListScansExecute(r ApiListScansRequest) (*ListScans200
 }
 
 type ApiScansProblemsRequest struct {
-	ctx               context.Context
-	ApiService        *ScansAPIService
-	cursor            *string
-	size              *int
-	sortType          *string
-	sortDirection     *string
-	after             *string
-	before            *string
-	assetIds          *string
-	profileIds        *string
-	projectIds        *ListScansProjectIdsParameter
-	ignored           *string
-	initiator         *[]string
-	kinds             *[]string
-	status            *[]string
-	problemCodes      *[]string
+	ctx context.Context
+	ApiService *ScansAPIService
+	cursor *string
+	size *int
+	sortType *string
+	sortDirection *string
+	after *string
+	before *string
+	assetIds *string
+	profileIds *string
+	projectIds *ListScansProjectIdsParameter
+	ignored *string
+	initiator *[]string
+	kinds *[]string
+	status *[]string
+	problemCodes *[]string
 	problemSeverities *[]string
 }
 
@@ -2427,25 +2389,24 @@ ScansProblems List scans with their problems
 
 List scans together with the validation problems surfaced by the scanner during execution. Diagnostic counterpart of GET /v3/profiles/problems, but indexed by scan instead of profile.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiScansProblemsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiScansProblemsRequest
 */
 func (a *ScansAPIService) ScansProblems(ctx context.Context) ApiScansProblemsRequest {
 	return ApiScansProblemsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ScansProblems200Response
+//  @return ScansProblems200Response
 func (a *ScansAPIService) ScansProblemsExecute(r ApiScansProblemsRequest) (*ScansProblems200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ScansProblems200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ScansProblems200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.ScansProblems")
@@ -2464,18 +2425,12 @@ func (a *ScansAPIService) ScansProblemsExecute(r ApiScansProblemsRequest) (*Scan
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.after != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "after", r.after, "form", "")
@@ -2610,8 +2565,8 @@ func (a *ScansAPIService) ScansProblemsExecute(r ApiScansProblemsRequest) (*Scan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -2621,8 +2576,8 @@ func (a *ScansAPIService) ScansProblemsExecute(r ApiScansProblemsRequest) (*Scan
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2640,8 +2595,8 @@ func (a *ScansAPIService) ScansProblemsExecute(r ApiScansProblemsRequest) (*Scan
 }
 
 type ApiStartScanRequest struct {
-	ctx              context.Context
-	ApiService       *ScansAPIService
+	ctx context.Context
+	ApiService *ScansAPIService
 	startScanRequest *StartScanRequest
 }
 
@@ -2660,25 +2615,24 @@ StartScan Start a new scan
 
 Start a new scan
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiStartScanRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiStartScanRequest
 */
 func (a *ScansAPIService) StartScan(ctx context.Context) ApiStartScanRequest {
 	return ApiStartScanRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return StartScan200Response
+//  @return StartScan200Response
 func (a *ScansAPIService) StartScanExecute(r ApiStartScanRequest) (*StartScan200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *StartScan200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StartScan200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScansAPIService.StartScan")
@@ -2754,8 +2708,8 @@ func (a *ScansAPIService) StartScanExecute(r ApiStartScanRequest) (*StartScan200
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

@@ -46,8 +46,8 @@ type BulkUpdateIssuesRequestWhere struct {
 	// Search term to filter issues by name or description
 	Search *string `json:"search,omitempty"`
 	// Filter by issues with Jira tickets
-	JiraTicket *bool     `json:"jiraTicket,omitempty"`
-	NoTags     *ENUMTRUE `json:"noTags,omitempty"`
+	JiraTicket *bool `json:"jiraTicket,omitempty"`
+	NoTags *ENUMTRUE `json:"noTags,omitempty"`
 	// Filter by AI false positive classification
 	AiFalsePositive *bool `json:"aiFalsePositive,omitempty"`
 	// Filter by agentic (AI pentest) issues
@@ -69,7 +69,7 @@ type BulkUpdateIssuesRequestWhere struct {
 	// Filter by issue status
 	Status []ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status,omitempty"`
 	// Advanced filter as a DNF expression (JSON object)
-	Dnf                  map[string]interface{} `json:"dnf,omitempty"`
+	Dnf map[string]*interface{} `json:"dnf,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -893,9 +893,9 @@ func (o *BulkUpdateIssuesRequestWhere) SetStatus(v []ENUMPROPERTIESFILTERPROPERT
 }
 
 // GetDnf returns the Dnf field value if set, zero value otherwise.
-func (o *BulkUpdateIssuesRequestWhere) GetDnf() map[string]interface{} {
+func (o *BulkUpdateIssuesRequestWhere) GetDnf() map[string]*interface{} {
 	if o == nil || IsNil(o.Dnf) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Dnf
@@ -903,9 +903,9 @@ func (o *BulkUpdateIssuesRequestWhere) GetDnf() map[string]interface{} {
 
 // GetDnfOk returns a tuple with the Dnf field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *BulkUpdateIssuesRequestWhere) GetDnfOk() (map[string]interface{}, bool) {
+func (o *BulkUpdateIssuesRequestWhere) GetDnfOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Dnf) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Dnf, true
 }
@@ -919,13 +919,13 @@ func (o *BulkUpdateIssuesRequestWhere) HasDnf() bool {
 	return false
 }
 
-// SetDnf gets a reference to the given map[string]interface{} and assigns it to the Dnf field.
-func (o *BulkUpdateIssuesRequestWhere) SetDnf(v map[string]interface{}) {
+// SetDnf gets a reference to the given map[string]*interface{} and assigns it to the Dnf field.
+func (o *BulkUpdateIssuesRequestWhere) SetDnf(v map[string]*interface{}) {
 	o.Dnf = v
 }
 
 func (o BulkUpdateIssuesRequestWhere) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1101,3 +1101,5 @@ func (v *NullableBulkUpdateIssuesRequestWhere) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

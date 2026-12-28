@@ -21,7 +21,7 @@ var _ MappedNullable = &GenerateScanTargetAISummary200Response{}
 // GenerateScanTargetAISummary200Response struct for GenerateScanTargetAISummary200Response
 type GenerateScanTargetAISummary200Response struct {
 	// The generated summary, in Markdown
-	Summary              string `json:"summary"`
+	Summary string `json:"summary"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *GenerateScanTargetAISummary200Response) SetSummary(v string) {
 }
 
 func (o GenerateScanTargetAISummary200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *GenerateScanTargetAISummary200Response) UnmarshalJSON(data []byte) (err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,3 +165,5 @@ func (v *NullableGenerateScanTargetAISummary200Response) UnmarshalJSON(src []byt
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

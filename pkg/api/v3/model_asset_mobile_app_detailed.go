@@ -26,7 +26,7 @@ type AssetMobileAppDetailed struct {
 	// Hash of the uploaded binary
 	Hash *string `json:"hash,omitempty"`
 	// Android package name, if known
-	BundleId             *string `json:"bundleId,omitempty"`
+	BundleId *string `json:"bundleId,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -171,7 +171,7 @@ func (o *AssetMobileAppDetailed) SetBundleId(v string) {
 }
 
 func (o AssetMobileAppDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -211,10 +211,10 @@ func (o *AssetMobileAppDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -278,3 +278,5 @@ func (v *NullableAssetMobileAppDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -26,18 +26,18 @@ type BulkUpdateAssetsRequestWhere struct {
 	// Filter by type
 	Types []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"types,omitempty"`
 	// Filter by status
-	Statuses   []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"statuses,omitempty"`
-	ProjectIds *BulkUpdateAssetsRequestWhereProjectIds                             `json:"projectIds,omitempty"`
-	TagIds     *BulkUpdateAssetsRequestWhereTagIds                                 `json:"tagIds,omitempty"`
+	Statuses []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"statuses,omitempty"`
+	ProjectIds *BulkUpdateAssetsRequestWhereProjectIds `json:"projectIds,omitempty"`
+	TagIds *BulkUpdateAssetsRequestWhereTagIds `json:"tagIds,omitempty"`
 	// Filter by class
 	Classes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS `json:"classes,omitempty"`
 	// Filter by environment
-	Environments   []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESENVIRONMENT `json:"environments,omitempty"`
-	Domains        *BulkUpdateAssetsRequestWhereDomains                                           `json:"domains,omitempty"`
-	IntegrationIds *BulkUpdateAssetsRequestWhereIntegrationIds                                    `json:"integrationIds,omitempty"`
-	OwnerEmails    *BulkUpdateAssetsRequestWhereOwnerEmails                                       `json:"ownerEmails,omitempty"`
-	TechnologyKeys *BulkUpdateAssetsRequestWhereTechnologyKeys                                    `json:"technologyKeys,omitempty"`
-	Ports          *BulkUpdateAssetsRequestWherePorts                                             `json:"ports,omitempty"`
+	Environments []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESENVIRONMENT `json:"environments,omitempty"`
+	Domains *BulkUpdateAssetsRequestWhereDomains `json:"domains,omitempty"`
+	IntegrationIds *BulkUpdateAssetsRequestWhereIntegrationIds `json:"integrationIds,omitempty"`
+	OwnerEmails *BulkUpdateAssetsRequestWhereOwnerEmails `json:"ownerEmails,omitempty"`
+	TechnologyKeys *BulkUpdateAssetsRequestWhereTechnologyKeys `json:"technologyKeys,omitempty"`
+	Ports *BulkUpdateAssetsRequestWherePorts `json:"ports,omitempty"`
 	// Filter by severity
 	Severities []ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severities,omitempty"`
 	// Filter by risk
@@ -45,7 +45,7 @@ type BulkUpdateAssetsRequestWhere struct {
 	// Filter by framework
 	Frameworks []ENUMPROPERTIESWHEREPROPERTIESFRAMEWORKSITEMS `json:"frameworks,omitempty"`
 	// Filter by manually created
-	ManuallyCreated      *bool `json:"manuallyCreated,omitempty"`
+	ManuallyCreated *bool `json:"manuallyCreated,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -613,7 +613,7 @@ func (o *BulkUpdateAssetsRequestWhere) SetManuallyCreated(v bool) {
 }
 
 func (o BulkUpdateAssetsRequestWhere) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -753,3 +753,5 @@ func (v *NullableBulkUpdateAssetsRequestWhere) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

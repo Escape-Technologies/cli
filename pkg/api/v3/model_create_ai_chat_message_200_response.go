@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the CreateAIChatMessage200Response type satisfies the MappedNullable interface at compile time
@@ -22,12 +22,12 @@ var _ MappedNullable = &CreateAIChatMessage200Response{}
 // CreateAIChatMessage200Response struct for CreateAIChatMessage200Response
 type CreateAIChatMessage200Response struct {
 	// The id of the message
-	Id   string                                    `json:"id"`
+	Id string `json:"id"`
 	Role ENUMPROPERTIESMESSAGESITEMSPROPERTIESROLE `json:"role"`
 	// The message content
 	Content string `json:"content"`
 	// The date and time the message was created
-	CreatedAt            time.Time `json:"createdAt"`
+	CreatedAt time.Time `json:"createdAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -151,7 +151,7 @@ func (o *CreateAIChatMessage200Response) SetCreatedAt(v time.Time) {
 }
 
 func (o CreateAIChatMessage200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,10 +188,10 @@ func (o *CreateAIChatMessage200Response) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -255,3 +255,5 @@ func (v *NullableCreateAIChatMessage200Response) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

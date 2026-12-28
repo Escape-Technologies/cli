@@ -20,7 +20,7 @@ type ListJobsSortType string
 
 // List of ListJobsSortType
 const (
-	LISTJOBSSORTTYPE_CREATED_AT   ListJobsSortType = "CREATED_AT"
+	LISTJOBSSORTTYPE_CREATED_AT ListJobsSortType = "CREATED_AT"
 	LISTJOBSSORTTYPE_SCHEDULED_AT ListJobsSortType = "SCHEDULED_AT"
 )
 
@@ -108,3 +108,4 @@ func (v *NullableListJobsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

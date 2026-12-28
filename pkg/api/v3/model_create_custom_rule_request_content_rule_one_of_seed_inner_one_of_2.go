@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 type satisfies the MappedNullable interface at compile time
@@ -20,13 +21,35 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2{}
 
 // CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 struct for CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2
 type CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 struct {
-	Protocol             ENUMCURL `json:"protocol"`
-	User                 *string  `json:"user,omitempty"`
-	Curl                 string   `json:"curl"`
+	Protocol ENUMCURL `json:"protocol"`
+	User *string `json:"user,omitempty"`
+	Curl string `json:"curl"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2
+
+func (o *CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Protocol json.RawMessage `json:"protocol"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Protocol; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "protocol")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "curl" {
+			return fmt.Errorf("invalid value %q for property %s", value, "protocol")
+		}
+	}
+	return nil
+}
 
 // NewCreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 instantiates a new CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2 object
 // This constructor will assign default values to properties that have it defined,
@@ -128,7 +151,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) SetCurl(v strin
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -151,6 +174,9 @@ func (o CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) ToMap() (map[str
 }
 
 func (o *CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -164,11 +190,22 @@ func (o *CreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) UnmarshalJSON(d
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -230,3 +267,5 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfSeedInnerOneOf2) Unmarsh
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

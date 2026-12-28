@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingLinearParametersStatusMap
 // CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN struct for CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN
 type CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN struct {
 	// Id of a workflow state of the team of the action, not its name: names are editable.
-	StateId              string `json:"stateId"`
+	StateId string `json:"stateId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN) SetSt
 }
 
 func (o CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *CreateExportWorkflowActionUsingLinearParametersStatusMappingOPEN) Unmar
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,3 +165,5 @@ func (v *NullableCreateExportWorkflowActionUsingLinearParametersStatusMappingOPE
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

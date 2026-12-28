@@ -25,8 +25,8 @@ type GetOrganizationSettings200Response struct {
 	// The organization-wide AI system prompt, or null when not configured
 	AiSystemPrompt *string `json:"aiSystemPrompt,omitempty"`
 	// The organization settings, including the read-only kill switches
-	Settings             []ENUMPROPERTIESSETTINGSITEMS            `json:"settings"`
-	KillSwitches         OrganizationKillSwitches                 `json:"killSwitches"`
+	Settings []ENUMPROPERTIESSETTINGSITEMS `json:"settings"`
+	KillSwitches OrganizationKillSwitches `json:"killSwitches"`
 	ScannerConfiguration *OrganizationScannerConfigurationSummary `json:"scannerConfiguration,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
@@ -190,7 +190,7 @@ func (o *GetOrganizationSettings200Response) SetScannerConfiguration(v Organizat
 }
 
 func (o GetOrganizationSettings200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -231,10 +231,10 @@ func (o *GetOrganizationSettings200Response) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -299,3 +299,5 @@ func (v *NullableGetOrganizationSettings200Response) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

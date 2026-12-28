@@ -31,14 +31,14 @@ type GetEvent200Response struct {
 	// The issues of the event (summarized). Hydrate with GET /v3/issues/:issueId for full payload (remediation, CVSS, compliances, full asset details).
 	Issues []IssueSummarized `json:"issues,omitempty"`
 	// The number of issues of the event
-	IssuesCount float32                                  `json:"issuesCount"`
-	Level       ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVEL `json:"level"`
-	Scan        *ScanDetailed4                           `json:"scan,omitempty"`
+	IssuesCount float32 `json:"issuesCount"`
+	Level ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVEL `json:"level"`
+	Scan *ScanDetailed `json:"scan,omitempty"`
 	// The id of the scan of the event
-	ScanId *string                                  `json:"scanId,omitempty"`
-	Stage  ENUMPROPERTIESEVENTSITEMSPROPERTIESSTAGE `json:"stage"`
+	ScanId *string `json:"scanId,omitempty"`
+	Stage ENUMPROPERTIESEVENTSITEMSPROPERTIESSTAGE `json:"stage"`
 	// The title of the event
-	Title                string `json:"title"`
+	Title string `json:"title"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -253,9 +253,9 @@ func (o *GetEvent200Response) SetLevel(v ENUMPROPERTIESEVENTSITEMSPROPERTIESLEVE
 }
 
 // GetScan returns the Scan field value if set, zero value otherwise.
-func (o *GetEvent200Response) GetScan() ScanDetailed4 {
+func (o *GetEvent200Response) GetScan() ScanDetailed {
 	if o == nil || IsNil(o.Scan) {
-		var ret ScanDetailed4
+		var ret ScanDetailed
 		return ret
 	}
 	return *o.Scan
@@ -263,7 +263,7 @@ func (o *GetEvent200Response) GetScan() ScanDetailed4 {
 
 // GetScanOk returns a tuple with the Scan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetEvent200Response) GetScanOk() (*ScanDetailed4, bool) {
+func (o *GetEvent200Response) GetScanOk() (*ScanDetailed, bool) {
 	if o == nil || IsNil(o.Scan) {
 		return nil, false
 	}
@@ -279,8 +279,8 @@ func (o *GetEvent200Response) HasScan() bool {
 	return false
 }
 
-// SetScan gets a reference to the given ScanDetailed4 and assigns it to the Scan field.
-func (o *GetEvent200Response) SetScan(v ScanDetailed4) {
+// SetScan gets a reference to the given ScanDetailed and assigns it to the Scan field.
+func (o *GetEvent200Response) SetScan(v ScanDetailed) {
 	o.Scan = &v
 }
 
@@ -365,7 +365,7 @@ func (o *GetEvent200Response) SetTitle(v string) {
 }
 
 func (o GetEvent200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -420,10 +420,10 @@ func (o *GetEvent200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -494,3 +494,5 @@ func (v *NullableGetEvent200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

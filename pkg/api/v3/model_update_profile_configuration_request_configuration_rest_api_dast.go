@@ -19,19 +19,19 @@ var _ MappedNullable = &UpdateProfileConfigurationRequestConfigurationRestApiDas
 
 // UpdateProfileConfigurationRequestConfigurationRestApiDast struct for UpdateProfileConfigurationRequestConfigurationRestApiDast
 type UpdateProfileConfigurationRequestConfigurationRestApiDast struct {
-	ExplorationDepth       *ENUMPROPERTIESCONFIGURATIONPROPERTIESGRAPHQLAPIDASTPROPERTIESEXPLORATIONDEPTH `json:"exploration_depth,omitempty"`
-	ExploreWithAllUsers    *bool                                                                          `json:"explore_with_all_users,omitempty"`
-	CrossUserMemoryEnabled *bool                                                                          `json:"cross_user_memory_enabled,omitempty"`
-	Hotstart               []string                                                                       `json:"hotstart,omitempty"`
-	HotstartOnly           *bool                                                                          `json:"hotstart_only,omitempty"`
-	Scope                  *GetProfile200ResponseConfigurationGraphqlApiDastScope                         `json:"scope,omitempty"`
-	QueryParamsAreRequired *bool                                                                          `json:"query_params_are_required,omitempty"`
-	InScopeOnly            *bool                                                                          `json:"in_scope_only,omitempty"`
+	ExplorationDepth *ENUMPROPERTIESCONFIGURATIONPROPERTIESGRAPHQLAPIDASTPROPERTIESEXPLORATIONDEPTH `json:"exploration_depth,omitempty"`
+	ExploreWithAllUsers *bool `json:"explore_with_all_users,omitempty"`
+	CrossUserMemoryEnabled *bool `json:"cross_user_memory_enabled,omitempty"`
+	Hotstart []string `json:"hotstart,omitempty"`
+	HotstartOnly *bool `json:"hotstart_only,omitempty"`
+	Scope *GetProfile200ResponseConfigurationGraphqlApiDastScope `json:"scope,omitempty"`
+	QueryParamsAreRequired *bool `json:"query_params_are_required,omitempty"`
+	InScopeOnly *bool `json:"in_scope_only,omitempty"`
 	// Deprecated: use `maxDurationMinutes` on the profile instead.
 	// Deprecated
-	MaxDuration          *float32                                      `json:"max_duration,omitempty"`
-	Mode                 *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE    `json:"mode,omitempty"`
-	Profile              *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE `json:"profile,omitempty"`
+	MaxDuration *float32 `json:"max_duration,omitempty"`
+	Mode *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE `json:"mode,omitempty"`
+	Profile *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE `json:"profile,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -410,7 +410,7 @@ func (o *UpdateProfileConfigurationRequestConfigurationRestApiDast) SetProfile(v
 }
 
 func (o UpdateProfileConfigurationRequestConfigurationRestApiDast) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -526,3 +526,5 @@ func (v *NullableUpdateProfileConfigurationRequestConfigurationRestApiDast) Unma
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

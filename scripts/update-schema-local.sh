@@ -45,6 +45,10 @@ echo "Using local spec: ${LOCAL_SPEC}"
 
         rm -rf "${PROJECT_ROOT}/pkg/api/${VERSION}"
         mkdir -p "${PROJECT_ROOT}/pkg/api/${VERSION}"
+        # openapi-generator 7.28 renders the inner anyOf of a map value as `*Any`,
+        # leaking a `*` into the Go identifier and the map value type.
+        sed -i -E 's/([A-Za-z0-9])\*Any\b/\1Any/g; s/\*map\[string\]\*interface\{\}/*map[string]interface{}/g' \
+            "${TMP_DIR}/${VERSION}"/*.go
         cp "${TMP_DIR}/${VERSION}"/*.go "${PROJECT_ROOT}/pkg/api/${VERSION}/"
     done
 )

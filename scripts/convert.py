@@ -274,6 +274,13 @@ for path, path_data in data["paths"].items():
         }
         if "parameters" in operation_object:
             for param in operation_object["parameters"]:
+                # openapi-generator 7.28 sends unset optional query parameters with
+                # their spec default. The CLI contract is that empty filters are
+                # omitted from the request (PRD2312), so drop the defaults.
+                param.pop("default", None)
+                if isinstance(param.get("schema"), dict):
+                    param["schema"].pop("default", None)
+
                 name = param.get("name")
                 if name in list_params:
                     if name in array_or_single_params:

@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the CreateakamaiIntegration200ResponseChecksInner type satisfies the MappedNullable interface at compile time
@@ -24,13 +24,14 @@ type CreateakamaiIntegration200ResponseChecksInner struct {
 	// The id of the check
 	Id string `json:"id"`
 	// The check kind (e.g. GITLAB_WEBHOOK_SETUP)
-	Kind   string                                    `json:"kind"`
+	Kind string `json:"kind"`
 	Status ENUMPROPERTIESCHECKSITEMSPROPERTIESSTATUS `json:"status"`
 	// When the check last reached a terminal status
 	CheckedAt *time.Time `json:"checkedAt,omitempty"`
 	// Temporal workflow id for the in-flight or last attempt
-	WorkflowId           *string     `json:"workflowId,omitempty"`
-	Result               interface{} `json:"result,omitempty"`
+	WorkflowId *string `json:"workflowId,omitempty"`
+	// Kind-specific leftovers from the last evaluation
+	Result interface{} `json:"result,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -226,7 +227,7 @@ func (o *CreateakamaiIntegration200ResponseChecksInner) SetResult(v interface{})
 }
 
 func (o CreateakamaiIntegration200ResponseChecksInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -270,10 +271,10 @@ func (o *CreateakamaiIntegration200ResponseChecksInner) UnmarshalJSON(data []byt
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -339,3 +340,5 @@ func (v *NullableCreateakamaiIntegration200ResponseChecksInner) UnmarshalJSON(sr
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

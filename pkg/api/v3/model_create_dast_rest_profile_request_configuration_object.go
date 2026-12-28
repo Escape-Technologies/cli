@@ -19,23 +19,23 @@ var _ MappedNullable = &CreateDastRestProfileRequestConfigurationObject{}
 
 // CreateDastRestProfileRequestConfigurationObject The scan configuration as an object. Use this field for typed payloads; kept separate to preserve compatibility on `configuration`.
 type CreateDastRestProfileRequestConfigurationObject struct {
-	Scope          *GetProfile200ResponseConfigurationScope          `json:"scope,omitempty"`
-	Mode           *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE        `json:"mode,omitempty"`
-	Profile        *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE     `json:"profile,omitempty"`
+	Scope *GetProfile200ResponseConfigurationScope `json:"scope,omitempty"`
+	Mode *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE `json:"mode,omitempty"`
+	Profile *ENUMPROPERTIESCONFIGURATIONPROPERTIESPROFILE `json:"profile,omitempty"`
 	Authentication *GetProfile200ResponseConfigurationAuthentication `json:"authentication,omitempty"`
-	SecurityTests  *GetProfile200ResponseConfigurationSecurityTests  `json:"security_tests,omitempty"`
-	Inference      *GetProfile200ResponseConfigurationInference      `json:"inference,omitempty"`
-	Network        *GetProfile200ResponseConfigurationNetwork        `json:"network,omitempty"`
+	SecurityTests *GetProfile200ResponseConfigurationSecurityTests `json:"security_tests,omitempty"`
+	Inference *GetProfile200ResponseConfigurationInference `json:"inference,omitempty"`
+	Network *GetProfile200ResponseConfigurationNetwork `json:"network,omitempty"`
 	// Deprecated: use `maxDurationMinutes` on the profile instead.
 	// Deprecated
-	MaxDuration          *float32                                                      `json:"max_duration,omitempty"`
-	PortScanning         *GetProfile200ResponseConfigurationPortScanning               `json:"port_scanning,omitempty"`
-	ServiceDiscovery     *GetProfile200ResponseConfigurationServiceDiscovery           `json:"service_discovery,omitempty"`
-	FrontendDast         *UpdateProfileConfigurationRequestConfigurationFrontendDast   `json:"frontend_dast,omitempty"`
-	GraphqlApiDast       *UpdateProfileConfigurationRequestConfigurationGraphqlApiDast `json:"graphql_api_dast,omitempty"`
-	RestApiDast          *UpdateProfileConfigurationRequestConfigurationRestApiDast    `json:"rest_api_dast,omitempty"`
-	AutomatedPentesting  *GetProfile200ResponseConfigurationAutomatedPentesting        `json:"automated_pentesting,omitempty"`
-	Experimental         *GetProfile200ResponseConfigurationExperimental               `json:"experimental,omitempty"`
+	MaxDuration *float32 `json:"max_duration,omitempty"`
+	PortScanning *GetProfile200ResponseConfigurationPortScanning `json:"port_scanning,omitempty"`
+	ServiceDiscovery *GetProfile200ResponseConfigurationServiceDiscovery `json:"service_discovery,omitempty"`
+	FrontendDast *UpdateProfileConfigurationRequestConfigurationFrontendDast `json:"frontend_dast,omitempty"`
+	GraphqlApiDast *UpdateProfileConfigurationRequestConfigurationGraphqlApiDast `json:"graphql_api_dast,omitempty"`
+	RestApiDast *UpdateProfileConfigurationRequestConfigurationRestApiDast `json:"rest_api_dast,omitempty"`
+	AutomatedPentesting *GetProfile200ResponseConfigurationAutomatedPentesting `json:"automated_pentesting,omitempty"`
+	Experimental *GetProfile200ResponseConfigurationExperimental `json:"experimental,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -542,7 +542,7 @@ func (o *CreateDastRestProfileRequestConfigurationObject) SetExperimental(v GetP
 }
 
 func (o CreateDastRestProfileRequestConfigurationObject) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -674,3 +674,5 @@ func (v *NullableCreateDastRestProfileRequestConfigurationObject) UnmarshalJSON(
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

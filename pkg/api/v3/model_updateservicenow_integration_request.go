@@ -20,14 +20,14 @@ var _ MappedNullable = &UpdateservicenowIntegrationRequest{}
 // UpdateservicenowIntegrationRequest struct for UpdateservicenowIntegrationRequest
 type UpdateservicenowIntegrationRequest struct {
 	// The new name of the integration
-	Name       *string                                       `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	Parameters *UpdateservicenowIntegrationRequestParameters `json:"parameters,omitempty"`
 	// Optional proxy ID to attach to the integration. Send `null` to detach the current location.
 	ProxyId *string `json:"proxyId,omitempty"`
 	// Optional list of project IDs to attach to the integration
 	ProjectIds []string `json:"projectIds,omitempty"`
 	// Optional list of tag IDs to attach to the integration
-	Tags                 []string `json:"tags,omitempty"`
+	Tags []string `json:"tags,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -211,7 +211,7 @@ func (o *UpdateservicenowIntegrationRequest) SetTags(v []string) {
 }
 
 func (o UpdateservicenowIntegrationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -303,3 +303,5 @@ func (v *NullableUpdateservicenowIntegrationRequest) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

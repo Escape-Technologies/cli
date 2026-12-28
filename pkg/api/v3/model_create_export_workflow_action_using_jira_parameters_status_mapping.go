@@ -19,11 +19,11 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingJiraParametersStatusMappi
 
 // CreateExportWorkflowActionUsingJiraParametersStatusMapping Jira status to move the ticket to for each Escape issue status. When an issue changes status and that status has no entry: OPEN moves a Done ticket back to the To Do category, RESOLVED, FALSE_POSITIVE and IGNORED move the ticket to the Done category, and MANUAL_REVIEW leaves it unchanged. A new ticket moves only when its status has an entry, or to the Done category when the issue is RESOLVED.
 type CreateExportWorkflowActionUsingJiraParametersStatusMapping struct {
-	OPEN                 *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"OPEN,omitempty"`
-	RESOLVED             *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
-	MANUAL_REVIEW        *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
-	IGNORED              *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
-	FALSE_POSITIVE       *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
+	OPEN *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"OPEN,omitempty"`
+	RESOLVED *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"RESOLVED,omitempty"`
+	MANUAL_REVIEW *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"MANUAL_REVIEW,omitempty"`
+	IGNORED *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"IGNORED,omitempty"`
+	FALSE_POSITIVE *CreateExportWorkflowActionUsingJiraParametersStatusMappingOPEN `json:"FALSE_POSITIVE,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -207,7 +207,7 @@ func (o *CreateExportWorkflowActionUsingJiraParametersStatusMapping) SetFALSE_PO
 }
 
 func (o CreateExportWorkflowActionUsingJiraParametersStatusMapping) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -299,3 +299,5 @@ func (v *NullableCreateExportWorkflowActionUsingJiraParametersStatusMapping) Unm
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

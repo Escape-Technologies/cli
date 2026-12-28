@@ -19,8 +19,8 @@ var _ MappedNullable = &UpdategithubIntegrationRequestParameters{}
 
 // UpdategithubIntegrationRequestParameters The new parameters of the integration
 type UpdategithubIntegrationRequestParameters struct {
-	ApiKey               *string                                               `json:"api_key,omitempty"`
-	Installation         *CreategithubIntegrationRequestParametersInstallation `json:"installation,omitempty"`
+	ApiKey *string `json:"api_key,omitempty"`
+	Installation *CreategithubIntegrationRequestParametersInstallation `json:"installation,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,7 +108,7 @@ func (o *UpdategithubIntegrationRequestParameters) SetInstallation(v Creategithu
 }
 
 func (o UpdategithubIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,3 +188,5 @@ func (v *NullableUpdategithubIntegrationRequestParameters) UnmarshalJSON(src []b
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

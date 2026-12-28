@@ -20,17 +20,17 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationPresetsI
 
 // GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner struct for GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner
 type GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner struct {
-	Username             string            `json:"username"`
-	Headers              map[string]string `json:"headers,omitempty"`
-	Cookies              map[string]string `json:"cookies,omitempty"`
-	QueryParameters      map[string]string `json:"queryParameters,omitempty"`
-	MainUser             *bool             `json:"main_user,omitempty"`
-	AllowFailure         *bool             `json:"allow_failure,omitempty"`
-	Basic                *string           `json:"basic,omitempty"`
-	Digest               *string           `json:"digest,omitempty"`
-	Role                 *string           `json:"role,omitempty"`
-	Password             *string           `json:"password,omitempty"`
-	Body                 interface{}       `json:"body,omitempty"`
+	Username string `json:"username"`
+	Headers *map[string]string `json:"headers,omitempty"`
+	Cookies *map[string]string `json:"cookies,omitempty"`
+	QueryParameters *map[string]string `json:"queryParameters,omitempty"`
+	MainUser *bool `json:"main_user,omitempty"`
+	AllowFailure *bool `json:"allow_failure,omitempty"`
+	Basic *string `json:"basic,omitempty"`
+	Digest *string `json:"digest,omitempty"`
+	Role *string `json:"role,omitempty"`
+	Password *string `json:"password,omitempty"`
+	Body interface{} `json:"body,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -84,14 +84,14 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 		var ret map[string]string
 		return ret
 	}
-	return o.Headers
+	return *o.Headers
 }
 
 // GetHeadersOk returns a tuple with the Headers field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetHeadersOk() (map[string]string, bool) {
+func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetHeadersOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.Headers) {
-		return map[string]string{}, false
+		return nil, false
 	}
 	return o.Headers, true
 }
@@ -107,7 +107,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 
 // SetHeaders gets a reference to the given map[string]string and assigns it to the Headers field.
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) SetHeaders(v map[string]string) {
-	o.Headers = v
+	o.Headers = &v
 }
 
 // GetCookies returns the Cookies field value if set, zero value otherwise.
@@ -116,14 +116,14 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 		var ret map[string]string
 		return ret
 	}
-	return o.Cookies
+	return *o.Cookies
 }
 
 // GetCookiesOk returns a tuple with the Cookies field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetCookiesOk() (map[string]string, bool) {
+func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetCookiesOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.Cookies) {
-		return map[string]string{}, false
+		return nil, false
 	}
 	return o.Cookies, true
 }
@@ -139,7 +139,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 
 // SetCookies gets a reference to the given map[string]string and assigns it to the Cookies field.
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) SetCookies(v map[string]string) {
-	o.Cookies = v
+	o.Cookies = &v
 }
 
 // GetQueryParameters returns the QueryParameters field value if set, zero value otherwise.
@@ -148,14 +148,14 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 		var ret map[string]string
 		return ret
 	}
-	return o.QueryParameters
+	return *o.QueryParameters
 }
 
 // GetQueryParametersOk returns a tuple with the QueryParameters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetQueryParametersOk() (map[string]string, bool) {
+func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) GetQueryParametersOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.QueryParameters) {
-		return map[string]string{}, false
+		return nil, false
 	}
 	return o.QueryParameters, true
 }
@@ -171,7 +171,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 
 // SetQueryParameters gets a reference to the given map[string]string and assigns it to the QueryParameters field.
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) SetQueryParameters(v map[string]string) {
-	o.QueryParameters = v
+	o.QueryParameters = &v
 }
 
 // GetMainUser returns the MainUser field value if set, zero value otherwise.
@@ -400,7 +400,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -461,10 +461,10 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOfUsersI
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -535,3 +535,5 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationPresetsInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

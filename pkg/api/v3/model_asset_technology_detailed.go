@@ -30,9 +30,9 @@ type AssetTechnologyDetailed struct {
 	// Reference URL for the technology
 	ReferenceUrl *string `json:"referenceUrl,omitempty"`
 	// Package URL, for PACKAGE assets
-	Purl                 *string                                                                                  `json:"purl,omitempty"`
-	PackageType          *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESPACKAGETYPE         `json:"packageType,omitempty"`
-	WellKnownTechnology  *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESWELLKNOWNTECHNOLOGY `json:"wellKnownTechnology,omitempty"`
+	Purl *string `json:"purl,omitempty"`
+	PackageType *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESPACKAGETYPE `json:"packageType,omitempty"`
+	WellKnownTechnology *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESWELLKNOWNTECHNOLOGY `json:"wellKnownTechnology,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -298,7 +298,7 @@ func (o *AssetTechnologyDetailed) SetWellKnownTechnology(v ENUMPROPERTIESDATAITE
 }
 
 func (o AssetTechnologyDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -349,10 +349,10 @@ func (o *AssetTechnologyDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -420,3 +420,5 @@ func (v *NullableAssetTechnologyDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

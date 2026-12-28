@@ -21,7 +21,7 @@ var _ MappedNullable = &ScanArtefact{}
 // ScanArtefact A file produced by a scan; signedUrl is a time-limited download link
 type ScanArtefact struct {
 	// The id of the artefact
-	Id   string                                                       `json:"id"`
+	Id string `json:"id"`
 	Kind ENUMPROPERTIESLASTSCANPROPERTIESARTEFACTSITEMSPROPERTIESKIND `json:"kind"`
 	// The name of the artefact
 	Name string `json:"name"`
@@ -30,7 +30,7 @@ type ScanArtefact struct {
 	// The date and time the artefact was created
 	CreatedAt string `json:"createdAt"`
 	// The date and time the artefact was updated
-	UpdatedAt            string `json:"updatedAt"`
+	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -204,7 +204,7 @@ func (o *ScanArtefact) SetUpdatedAt(v string) {
 }
 
 func (o ScanArtefact) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -245,10 +245,10 @@ func (o *ScanArtefact) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -314,3 +314,5 @@ func (v *NullableScanArtefact) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

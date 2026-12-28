@@ -24,7 +24,7 @@ type GetCompliancePosture200ResponseDataInner struct {
 	// Whether this framework is enabled for the organization
 	Enabled bool `json:"enabled"`
 	// Compliance items (categories) with their mapped security tests
-	Items                []GetCompliancePosture200ResponseDataInnerItemsInner `json:"items"`
+	Items []GetCompliancePosture200ResponseDataInnerItemsInner `json:"items"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -123,7 +123,7 @@ func (o *GetCompliancePosture200ResponseDataInner) SetItems(v []GetCompliancePos
 }
 
 func (o GetCompliancePosture200ResponseDataInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -158,10 +158,10 @@ func (o *GetCompliancePosture200ResponseDataInner) UnmarshalJSON(data []byte) (e
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -224,3 +224,5 @@ func (v *NullableGetCompliancePosture200ResponseDataInner) UnmarshalJSON(src []b
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

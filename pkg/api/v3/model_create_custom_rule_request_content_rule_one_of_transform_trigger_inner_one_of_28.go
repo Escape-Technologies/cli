@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 type satisfies the MappedNullable interface at compile time
@@ -20,12 +21,34 @@ var _ MappedNullable = &CreateCustomRuleRequestContentRuleOneOfTransformTriggerI
 
 // CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 struct for CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28
 type CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 struct {
-	If                   ENUMVARIABLEDEFINED `json:"if"`
-	VariableName         string              `json:"variable_name"`
+	If ENUMVARIABLEDEFINED `json:"if"`
+	VariableName string `json:"variable_name"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28
+
+func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		If json.RawMessage `json:"if"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.If; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "if")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "variable.defined" {
+			return fmt.Errorf("invalid value %q for property %s", value, "if")
+		}
+	}
+	return nil
+}
 
 // NewCreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 instantiates a new CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28 object
 // This constructor will assign default values to properties that have it defined,
@@ -95,7 +118,7 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) Se
 }
 
 func (o CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -115,6 +138,9 @@ func (o CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) ToM
 }
 
 func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -128,11 +154,22 @@ func (o *CreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOneOf28) Un
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -193,3 +230,5 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfTransformTriggerInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

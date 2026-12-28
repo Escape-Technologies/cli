@@ -18,8 +18,8 @@ import (
 
 // CreateservicenowIntegrationRequestParametersCredentials - struct for CreateservicenowIntegrationRequestParametersCredentials
 type CreateservicenowIntegrationRequestParametersCredentials struct {
-	CreatelinearIntegrationRequestParametersCredentialsOneOf      *CreatelinearIntegrationRequestParametersCredentialsOneOf
-	CreateservicenowIntegrationRequestParametersCredentialsOneOf  *CreateservicenowIntegrationRequestParametersCredentialsOneOf
+	CreatelinearIntegrationRequestParametersCredentialsOneOf *CreatelinearIntegrationRequestParametersCredentialsOneOf
+	CreateservicenowIntegrationRequestParametersCredentialsOneOf *CreateservicenowIntegrationRequestParametersCredentialsOneOf
 	CreateservicenowIntegrationRequestParametersCredentialsOneOf1 *CreateservicenowIntegrationRequestParametersCredentialsOneOf1
 }
 
@@ -43,6 +43,7 @@ func CreateservicenowIntegrationRequestParametersCredentialsOneOf1AsCreateservic
 		CreateservicenowIntegrationRequestParametersCredentialsOneOf1: v,
 	}
 }
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CreateservicenowIntegrationRequestParametersCredentials) UnmarshalJSON(data []byte) error {
@@ -109,6 +110,10 @@ func (dst *CreateservicenowIntegrationRequestParametersCredentials) UnmarshalJSO
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(CreateservicenowIntegrationRequestParametersCredentials): %v", err)
+		}
+
 		return fmt.Errorf("data failed to match schemas in oneOf(CreateservicenowIntegrationRequestParametersCredentials)")
 	}
 }
@@ -131,7 +136,7 @@ func (src CreateservicenowIntegrationRequestParametersCredentials) MarshalJSON()
 }
 
 // Get the actual instance
-func (obj *CreateservicenowIntegrationRequestParametersCredentials) GetActualInstance() interface{} {
+func (obj *CreateservicenowIntegrationRequestParametersCredentials) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
@@ -152,7 +157,7 @@ func (obj *CreateservicenowIntegrationRequestParametersCredentials) GetActualIns
 }
 
 // Get the actual instance value
-func (obj CreateservicenowIntegrationRequestParametersCredentials) GetActualInstanceValue() interface{} {
+func (obj CreateservicenowIntegrationRequestParametersCredentials) GetActualInstanceValue() (interface{}) {
 	if obj.CreatelinearIntegrationRequestParametersCredentialsOneOf != nil {
 		return *obj.CreatelinearIntegrationRequestParametersCredentialsOneOf
 	}
@@ -204,3 +209,5 @@ func (v *NullableCreateservicenowIntegrationRequestParametersCredentials) Unmars
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

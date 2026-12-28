@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateSchemaViaInlineContent{}
 // CreateSchemaViaInlineContent struct for CreateSchemaViaInlineContent
 type CreateSchemaViaInlineContent struct {
 	AssetType ENUMSCHEMA `json:"asset_type"`
-	Name      *string    `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	// The list of project IDs bind the asset on.
 	ProjectIds []string `json:"projectIds,omitempty"`
 	// Raw schema content (HAR, Postman, Insomnia, Burp, OpenAPI, GraphQL). At most 2 MB.
@@ -29,7 +29,7 @@ type CreateSchemaViaInlineContent struct {
 	// MIME type of the content. Sent as `Content-Type` on the storage upload.
 	ContentType *string `json:"contentType,omitempty"`
 	// Original file name, used to name the stored object.
-	Filename             *string `json:"filename,omitempty"`
+	Filename *string `json:"filename,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -231,7 +231,7 @@ func (o *CreateSchemaViaInlineContent) SetFilename(v string) {
 }
 
 func (o CreateSchemaViaInlineContent) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -276,10 +276,10 @@ func (o *CreateSchemaViaInlineContent) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -345,3 +345,5 @@ func (v *NullableCreateSchemaViaInlineContent) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

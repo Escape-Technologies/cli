@@ -21,9 +21,9 @@ var _ MappedNullable = &AssetRow{}
 // AssetRow The asset of the profile
 type AssetRow struct {
 	// The id of the asset
-	Id    string                                                           `json:"id"`
+	Id string `json:"id"`
 	Class ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS `json:"class"`
-	Type  ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE  `json:"type"`
+	Type ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"type"`
 	// The name of the asset
 	Name string `json:"name"`
 	// The external url of the asset
@@ -37,8 +37,8 @@ type AssetRow struct {
 	// The date and time the asset was last seen
 	LastSeenAt string `json:"lastSeenAt"`
 	// The date and time the asset is scheduled for deletion
-	ScheduledForDeletionAt *string                                                           `json:"scheduledForDeletionAt,omitempty"`
-	Status                 ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status"`
+	ScheduledForDeletionAt *string `json:"scheduledForDeletionAt,omitempty"`
+	Status ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status"`
 	// The owners of the asset
 	Owners []string `json:"owners,omitempty"`
 	// The tags of the asset
@@ -46,21 +46,21 @@ type AssetRow struct {
 	// The risks of the asset
 	Risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks"`
 	// IDs of the projects this asset is assigned to
-	ProjectIds    []string                 `json:"projectIds"`
-	FirstSeenScan *ScanSummarized          `json:"firstSeenScan,omitempty"`
-	LastSeenScan  *ScanSummarized1         `json:"lastSeenScan,omitempty"`
-	Service       *AssetServiceDetailed    `json:"service,omitempty"`
-	Frontend      *AssetFrontendDetailed   `json:"frontend,omitempty"`
-	Host          *AssetHostDetailed       `json:"host,omitempty"`
-	Technology    *AssetTechnologyDetailed `json:"technology,omitempty"`
-	MobileApp     *AssetMobileAppDetailed  `json:"mobileApp,omitempty"`
+	ProjectIds []string `json:"projectIds"`
+	FirstSeenScan *ScanSummarized `json:"firstSeenScan,omitempty"`
+	LastSeenScan *ScanSummarized `json:"lastSeenScan,omitempty"`
+	Service *AssetServiceDetailed `json:"service,omitempty"`
+	Frontend *AssetFrontendDetailed `json:"frontend,omitempty"`
+	Host *AssetHostDetailed `json:"host,omitempty"`
+	Technology *AssetTechnologyDetailed `json:"technology,omitempty"`
+	MobileApp *AssetMobileAppDetailed `json:"mobileApp,omitempty"`
 	// Time-limited HTTPS URL for schema-class assets; null for other asset classes
 	SchemaUrl *string `json:"schemaUrl,omitempty"`
 	// Parent assets in the relationship graph (first 20)
 	Parents []AssetRelationship `json:"parents,omitempty"`
 	// Metadata flags for the asset
-	Metadata             []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESMETADATAITEMS `json:"metadata,omitempty"`
-	Links                AssetRowLinks                                                   `json:"links"`
+	Metadata []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESMETADATAITEMS `json:"metadata,omitempty"`
+	Links AssetRowLinks `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -527,9 +527,9 @@ func (o *AssetRow) SetFirstSeenScan(v ScanSummarized) {
 }
 
 // GetLastSeenScan returns the LastSeenScan field value if set, zero value otherwise.
-func (o *AssetRow) GetLastSeenScan() ScanSummarized1 {
+func (o *AssetRow) GetLastSeenScan() ScanSummarized {
 	if o == nil || IsNil(o.LastSeenScan) {
-		var ret ScanSummarized1
+		var ret ScanSummarized
 		return ret
 	}
 	return *o.LastSeenScan
@@ -537,7 +537,7 @@ func (o *AssetRow) GetLastSeenScan() ScanSummarized1 {
 
 // GetLastSeenScanOk returns a tuple with the LastSeenScan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *AssetRow) GetLastSeenScanOk() (*ScanSummarized1, bool) {
+func (o *AssetRow) GetLastSeenScanOk() (*ScanSummarized, bool) {
 	if o == nil || IsNil(o.LastSeenScan) {
 		return nil, false
 	}
@@ -553,8 +553,8 @@ func (o *AssetRow) HasLastSeenScan() bool {
 	return false
 }
 
-// SetLastSeenScan gets a reference to the given ScanSummarized1 and assigns it to the LastSeenScan field.
-func (o *AssetRow) SetLastSeenScan(v ScanSummarized1) {
+// SetLastSeenScan gets a reference to the given ScanSummarized and assigns it to the LastSeenScan field.
+func (o *AssetRow) SetLastSeenScan(v ScanSummarized) {
 	o.LastSeenScan = &v
 }
 
@@ -839,7 +839,7 @@ func (o *AssetRow) SetLinks(v AssetRowLinks) {
 }
 
 func (o AssetRow) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -935,10 +935,10 @@ func (o *AssetRow) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -1024,3 +1024,5 @@ func (v *NullableAssetRow) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

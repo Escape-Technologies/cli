@@ -21,9 +21,9 @@ var _ MappedNullable = &BulkImportAssets{}
 // BulkImportAssets Body of the request to bulk import assets
 type BulkImportAssets struct {
 	// The asset data objects to import
-	Assets []map[string]interface{} `json:"assets"`
+	Assets []map[string]*interface{} `json:"assets"`
 	// The project IDs to assign to the imported assets
-	ProjectIds           []string `json:"projectIds,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _BulkImportAssets BulkImportAssets
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewBulkImportAssets(assets []map[string]interface{}) *BulkImportAssets {
+func NewBulkImportAssets(assets []map[string]*interface{}) *BulkImportAssets {
 	this := BulkImportAssets{}
 	this.Assets = assets
 	return &this
@@ -48,9 +48,9 @@ func NewBulkImportAssetsWithDefaults() *BulkImportAssets {
 }
 
 // GetAssets returns the Assets field value
-func (o *BulkImportAssets) GetAssets() []map[string]interface{} {
+func (o *BulkImportAssets) GetAssets() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *BulkImportAssets) GetAssets() []map[string]interface{} {
 
 // GetAssetsOk returns a tuple with the Assets field value
 // and a boolean to check if the value has been set.
-func (o *BulkImportAssets) GetAssetsOk() ([]map[string]interface{}, bool) {
+func (o *BulkImportAssets) GetAssetsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,7 +67,7 @@ func (o *BulkImportAssets) GetAssetsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetAssets sets field value
-func (o *BulkImportAssets) SetAssets(v []map[string]interface{}) {
+func (o *BulkImportAssets) SetAssets(v []map[string]*interface{}) {
 	o.Assets = v
 }
 
@@ -104,7 +104,7 @@ func (o *BulkImportAssets) SetProjectIds(v []string) {
 }
 
 func (o BulkImportAssets) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -138,10 +138,10 @@ func (o *BulkImportAssets) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -203,3 +203,5 @@ func (v *NullableBulkImportAssets) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

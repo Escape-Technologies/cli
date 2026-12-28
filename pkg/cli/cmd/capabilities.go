@@ -111,7 +111,7 @@ func dryRunBranch(value any) *clischema.JSONSchema {
 // and the command can fetch the target. Message-only deletes print the same
 // {"msg"} document either way, so they stay out.Message.
 var (
-	assetDeleteOutput          = outputWithDryRun(v3.DeleteProfile200Response{}, v3.AssetDetailed1{})
+	assetDeleteOutput          = outputWithDryRun(v3.DeleteProfile200Response{}, v3.AssetDetailed{})
 	assetBulkUpdateOutput      = outputWithDryRun(escape.BulkOperationResult{}, out.Message{})
 	assetBulkDeleteOutput      = outputWithDryRun(escape.BulkOperationResult{}, out.Message{})
 	tagDeleteOutput            = outputWithDryRun(v3.DeleteProfile200Response{}, v3.CreateTag200Response{})
@@ -234,7 +234,7 @@ func CommandSchemaRegistry() map[string]CommandSchemas {
 		"escape-cli issues remediation generate": {Input: v3.GenerateIssueAiRemediationRequest{}, Output: v3.GenerateIssueAiRemediation200Response{}},
 		"escape-cli issues remediation get":      {Output: IssueRemediation{}},
 		"escape-cli issues remediation feedback": {Input: v3.SaveIssueAiRemediationFeedbackRequest{}, Output: v3.SaveIssueAiRemediationFeedback200Response{}},
-		"escape-cli scans list":                  {Output: Page[v3.ScanSummarized2]{}},
+		"escape-cli scans list":                  {Output: Page[v3.ScanSummarized1]{}},
 		"escape-cli scans get":                   {Output: v3.StartScan200Response{}},
 		"escape-cli scans configuration":         {Output: v3.GetScanConfiguration200Response{}},
 		"escape-cli scans statistics":            {Output: v3.GetScanStatistics200Response{}},

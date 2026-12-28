@@ -23,7 +23,7 @@ type SecurityTest struct {
 	// The uid of the security test
 	Id string `json:"id"`
 	// The human readable name of the security test
-	Name     string                                                         `json:"name"`
+	Name string `json:"name"`
 	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY `json:"category"`
 	// The description of the security test
 	Description string `json:"description"`
@@ -34,17 +34,17 @@ type SecurityTest struct {
 	// Asset types this security test applies to
 	AssetTypes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"assetTypes"`
 	// Whether the test is enabled for the organization (defaults to true)
-	Enabled         bool                                                                                                `json:"enabled"`
+	Enabled bool `json:"enabled"`
 	DefaultSeverity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"defaultSeverity,omitempty"`
-	CustomSeverity  *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"customSeverity,omitempty"`
-	Severity        *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity,omitempty"`
+	CustomSeverity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"customSeverity,omitempty"`
+	Severity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity,omitempty"`
 	// The CVSS score of the test, when available
 	CvssScore *float32 `json:"cvssScore,omitempty"`
 	// The CVSS vector of the test, when available
 	CvssVector *string `json:"cvssVector,omitempty"`
 	// Compliance mappings associated with the test
-	Compliance           []SecurityTestCompliance `json:"compliance"`
-	IssueCounts          SecurityTestIssueCounts  `json:"issueCounts"`
+	Compliance []SecurityTestCompliance `json:"compliance"`
+	IssueCounts SecurityTestIssueCounts `json:"issueCounts"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -478,7 +478,7 @@ func (o *SecurityTest) SetIssueCounts(v SecurityTestIssueCounts) {
 }
 
 func (o SecurityTest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -542,10 +542,10 @@ func (o *SecurityTest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -620,3 +620,5 @@ func (v *NullableSecurityTest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

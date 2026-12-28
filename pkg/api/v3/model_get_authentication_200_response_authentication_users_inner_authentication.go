@@ -20,16 +20,16 @@ var _ MappedNullable = &GetAuthentication200ResponseAuthenticationUsersInnerAuth
 
 // GetAuthentication200ResponseAuthenticationUsersInnerAuthentication struct for GetAuthentication200ResponseAuthenticationUsersInnerAuthentication
 type GetAuthentication200ResponseAuthenticationUsersInnerAuthentication struct {
-	Headers              []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner            `json:"headers"`
-	ExtractedHeaders     map[string][]GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner `json:"extracted_headers,omitempty"`
-	Cookies              []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersCookiesInner            `json:"cookies"`
-	QueryParameters      []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner            `json:"query_parameters"`
-	Body                 map[string]string                                                                                                      `json:"body"`
-	LocalStorage         map[string]map[string]string                                                                                           `json:"local_storage"`
-	SessionStorage       map[string]map[string]string                                                                                           `json:"session_storage"`
-	Digest               *string                                                                                                                `json:"digest,omitempty"`
-	Basic                *string                                                                                                                `json:"basic,omitempty"`
-	Username             string                                                                                                                 `json:"username"`
+	Headers []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner `json:"headers"`
+	ExtractedHeaders map[string][]GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner `json:"extracted_headers,omitempty"`
+	Cookies []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersCookiesInner `json:"cookies"`
+	QueryParameters []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfParametersHeadersInner `json:"query_parameters"`
+	Body map[string]string `json:"body"`
+	LocalStorage map[string]map[string]string `json:"local_storage"`
+	SessionStorage map[string]map[string]string `json:"session_storage"`
+	Digest *string `json:"digest,omitempty"`
+	Basic *string `json:"basic,omitempty"`
+	Username string `json:"username"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -175,11 +175,11 @@ func (o *GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) Get
 
 // GetBodyOk returns a tuple with the Body field value
 // and a boolean to check if the value has been set.
-func (o *GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) GetBodyOk() (map[string]string, bool) {
+func (o *GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) GetBodyOk() (*map[string]string, bool) {
 	if o == nil {
-		return map[string]string{}, false
+		return nil, false
 	}
-	return o.Body, true
+	return &o.Body, true
 }
 
 // SetBody sets field value
@@ -324,7 +324,7 @@ func (o *GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) Set
 }
 
 func (o GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -376,10 +376,10 @@ func (o *GetAuthentication200ResponseAuthenticationUsersInnerAuthentication) Unm
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -449,3 +449,5 @@ func (v *NullableGetAuthentication200ResponseAuthenticationUsersInnerAuthenticat
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

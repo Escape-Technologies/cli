@@ -20,10 +20,10 @@ var _ MappedNullable = &ForwardedError{}
 
 // ForwardedError Error produced by the internal GraphQL API and forwarded by the public API. The HTTP status mirrors the internal error status.
 type ForwardedError struct {
-	Error                string                   `json:"error"`
-	Message              string                   `json:"message"`
-	Details              []map[string]interface{} `json:"details"`
-	Hint                 string                   `json:"hint"`
+	Error string `json:"error"`
+	Message string `json:"message"`
+	Details []map[string]*interface{} `json:"details"`
+	Hint string `json:"hint"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -33,7 +33,7 @@ type _ForwardedError ForwardedError
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewForwardedError(error_ string, message string, details []map[string]interface{}, hint string) *ForwardedError {
+func NewForwardedError(error_ string, message string, details []map[string]*interface{}, hint string) *ForwardedError {
 	this := ForwardedError{}
 	this.Error = error_
 	this.Message = message
@@ -99,9 +99,9 @@ func (o *ForwardedError) SetMessage(v string) {
 }
 
 // GetDetails returns the Details field value
-func (o *ForwardedError) GetDetails() []map[string]interface{} {
+func (o *ForwardedError) GetDetails() []map[string]*interface{} {
 	if o == nil {
-		var ret []map[string]interface{}
+		var ret []map[string]*interface{}
 		return ret
 	}
 
@@ -110,7 +110,7 @@ func (o *ForwardedError) GetDetails() []map[string]interface{} {
 
 // GetDetailsOk returns a tuple with the Details field value
 // and a boolean to check if the value has been set.
-func (o *ForwardedError) GetDetailsOk() ([]map[string]interface{}, bool) {
+func (o *ForwardedError) GetDetailsOk() ([]map[string]*interface{}, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -118,7 +118,7 @@ func (o *ForwardedError) GetDetailsOk() ([]map[string]interface{}, bool) {
 }
 
 // SetDetails sets field value
-func (o *ForwardedError) SetDetails(v []map[string]interface{}) {
+func (o *ForwardedError) SetDetails(v []map[string]*interface{}) {
 	o.Details = v
 }
 
@@ -147,7 +147,7 @@ func (o *ForwardedError) SetHint(v string) {
 }
 
 func (o ForwardedError) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -184,10 +184,10 @@ func (o *ForwardedError) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -251,3 +251,5 @@ func (v *NullableForwardedError) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

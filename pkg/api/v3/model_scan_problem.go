@@ -21,13 +21,13 @@ var _ MappedNullable = &ScanProblem{}
 // ScanProblem A validation problem surfaced by the scanner during a scan
 type ScanProblem struct {
 	// The id of the problem
-	Id   string                                                      `json:"id"`
+	Id string `json:"id"`
 	Code ENUMPROPERTIESLASTSCANPROPERTIESPROBLEMSITEMSPROPERTIESCODE `json:"code"`
 	// The problem message
-	Message  string                                                          `json:"message"`
+	Message string `json:"message"`
 	Severity ENUMPROPERTIESLASTSCANPROPERTIESPROBLEMSITEMSPROPERTIESSEVERITY `json:"severity"`
 	// The date and time the problem was created
-	CreatedAt            string `json:"createdAt"`
+	CreatedAt string `json:"createdAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -176,7 +176,7 @@ func (o *ScanProblem) SetCreatedAt(v string) {
 }
 
 func (o ScanProblem) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -215,10 +215,10 @@ func (o *ScanProblem) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -283,3 +283,5 @@ func (v *NullableScanProblem) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

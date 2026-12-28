@@ -41,7 +41,7 @@ const defaultScanListPageSize = 100
 
 // ListScans lists one page of scans.
 // size 0 keeps defaultScanListPageSize. The returned total is totalCount.
-func ListScans(ctx context.Context, next string, filters *ListScansFilters, size int) ([]v3.ScanSummarized2, *string, int, error) {
+func ListScans(ctx context.Context, next string, filters *ListScansFilters, size int) ([]v3.ScanSummarized1, *string, int, error) {
 	client, err := newAPIV3Client()
 	if err != nil {
 		return nil, nil, 0, fmt.Errorf("unable to init client: %w", err)

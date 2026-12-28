@@ -21,39 +21,40 @@ var _ MappedNullable = &WorkflowFilterAnyOf{}
 // WorkflowFilterAnyOf struct for WorkflowFilterAnyOf
 type WorkflowFilterAnyOf struct {
 	Severities []ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severities,omitempty"`
-	Risks      []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS                                         `json:"risks,omitempty"`
-	ProjectIds []string                                                                                             `json:"projectIds,omitempty"`
+	Risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
 	// Deprecated, use profileIds instead
-	ApplicationIds       []string                                                            `json:"applicationIds,omitempty"`
-	ProfileIds           []string                                                            `json:"profileIds,omitempty"`
-	AssetIds             []string                                                            `json:"assetIds,omitempty"`
-	JiraTicket           *bool                                                               `json:"jiraTicket,omitempty"`
-	Search               *string                                                             `json:"search,omitempty"`
-	Categories           []ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY    `json:"categories,omitempty"`
-	ScannerKinds         []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS                   `json:"scannerKinds,omitempty"`
-	AssetClasses         []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS  `json:"assetClasses,omitempty"`
-	AssetTypes           []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE   `json:"assetTypes,omitempty"`
-	TagIds               []string                                                            `json:"tagIds,omitempty"`
-	NoTags               *bool                                                               `json:"noTags,omitempty"`
-	ScanIds              []string                                                            `json:"scanIds,omitempty"`
-	ScenarioTemplateIds  []string                                                            `json:"scenarioTemplateIds,omitempty"`
-	FirstSeenScanIds     []string                                                            `json:"firstSeenScanIds,omitempty"`
-	SecurityTestUids     []string                                                            `json:"securityTestUids,omitempty"`
-	Status               []ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS                         `json:"status,omitempty"`
-	CreatedAfter         *time.Time                                                          `json:"createdAfter,omitempty"`
-	Ids                  []string                                                            `json:"ids,omitempty"`
-	BlacklistedIds       []string                                                            `json:"blacklistedIds,omitempty"`
-	FullNames            []string                                                            `json:"fullNames,omitempty"`
-	BlacklistedNames     []string                                                            `json:"blacklistedNames,omitempty"`
-	AssetStatuses        []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"assetStatuses,omitempty"`
-	AiFalsePositive      *bool                                                               `json:"aiFalsePositive,omitempty"`
-	Agentic              *bool                                                               `json:"agentic,omitempty"`
-	Exploitable          *bool                                                               `json:"exploitable,omitempty"`
-	TargetIds            []string                                                            `json:"targetIds,omitempty"`
-	Domains              []string                                                            `json:"domains,omitempty"`
-	IgnoreInventory      *bool                                                               `json:"ignoreInventory,omitempty"`
-	Ignored              *bool                                                               `json:"ignored,omitempty"`
-	Dnf                  interface{}                                                         `json:"dnf,omitempty"`
+	ApplicationIds []string `json:"applicationIds,omitempty"`
+	ProfileIds []string `json:"profileIds,omitempty"`
+	AssetIds []string `json:"assetIds,omitempty"`
+	JiraTicket *bool `json:"jiraTicket,omitempty"`
+	Search *string `json:"search,omitempty"`
+	Categories []ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY `json:"categories,omitempty"`
+	ScannerKinds []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS `json:"scannerKinds,omitempty"`
+	AssetClasses []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS `json:"assetClasses,omitempty"`
+	AssetTypes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"assetTypes,omitempty"`
+	TagIds []string `json:"tagIds,omitempty"`
+	NoTags *bool `json:"noTags,omitempty"`
+	ScanIds []string `json:"scanIds,omitempty"`
+	ScenarioTemplateIds []string `json:"scenarioTemplateIds,omitempty"`
+	FirstSeenScanIds []string `json:"firstSeenScanIds,omitempty"`
+	SecurityTestUids []string `json:"securityTestUids,omitempty"`
+	Status []ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status,omitempty"`
+	CreatedAfter *time.Time `json:"createdAfter,omitempty"`
+	Ids []string `json:"ids,omitempty"`
+	BlacklistedIds []string `json:"blacklistedIds,omitempty"`
+	FullNames []string `json:"fullNames,omitempty"`
+	BlacklistedNames []string `json:"blacklistedNames,omitempty"`
+	AssetStatuses []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"assetStatuses,omitempty"`
+	AiFalsePositive *bool `json:"aiFalsePositive,omitempty"`
+	Agentic *bool `json:"agentic,omitempty"`
+	Exploitable *bool `json:"exploitable,omitempty"`
+	TargetIds []string `json:"targetIds,omitempty"`
+	Domains []string `json:"domains,omitempty"`
+	IgnoreInventory *bool `json:"ignoreInventory,omitempty"`
+	Ignored *bool `json:"ignored,omitempty"`
+	// DNF filter clauses.
+	Dnf interface{} `json:"dnf,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -1134,7 +1135,7 @@ func (o *WorkflowFilterAnyOf) SetDnf(v interface{}) {
 }
 
 func (o WorkflowFilterAnyOf) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1338,3 +1339,5 @@ func (v *NullableWorkflowFilterAnyOf) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

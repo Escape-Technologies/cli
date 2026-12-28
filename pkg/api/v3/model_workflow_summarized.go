@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the WorkflowSummarized type satisfies the MappedNullable interface at compile time
@@ -26,14 +26,14 @@ type WorkflowSummarized struct {
 	// The name of the workflow.
 	Name *string `json:"name,omitempty"`
 	// The description of the workflow. Null when the workflow has no description.
-	Description *string                                  `json:"description,omitempty"`
-	Trigger     ENUMPROPERTIESDATAITEMSPROPERTIESTRIGGER `json:"trigger"`
+	Description *string `json:"description,omitempty"`
+	Trigger ENUMPROPERTIESDATAITEMSPROPERTIESTRIGGER `json:"trigger"`
 	// Whether the workflow is paused.
 	Paused bool `json:"paused"`
 	// The throttle in milliseconds for the workflow.
-	ThrottleMs *float32               `json:"throttleMs,omitempty"`
-	Filter     NullableWorkflowFilter `json:"filter"`
-	View       *WorkflowView          `json:"view,omitempty"`
+	ThrottleMs *float32 `json:"throttleMs,omitempty"`
+	Filter NullableWorkflowFilter `json:"filter"`
+	View *WorkflowView `json:"view,omitempty"`
 	// Projects the workflow applies to. Empty when the workflow is organization-wide.
 	Projects []WorkflowProject `json:"projects"`
 	// The date and time the workflow was created.
@@ -41,8 +41,9 @@ type WorkflowSummarized struct {
 	// The date and time the workflow was last updated.
 	UpdatedAt time.Time `json:"updatedAt"`
 	// Deprecated. Always empty. Use `filter` and `view` instead.
-	Filters              []WorkflowLegacyFilter           `json:"filters"`
-	Actions              []WorkflowSummarizedActionsInner `json:"actions"`
+	// Deprecated
+	Filters []WorkflowLegacyFilter `json:"filters"`
+	Actions []WorkflowSummarizedActionsInner `json:"actions"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -388,6 +389,7 @@ func (o *WorkflowSummarized) SetUpdatedAt(v time.Time) {
 }
 
 // GetFilters returns the Filters field value
+// Deprecated
 func (o *WorkflowSummarized) GetFilters() []WorkflowLegacyFilter {
 	if o == nil {
 		var ret []WorkflowLegacyFilter
@@ -399,6 +401,7 @@ func (o *WorkflowSummarized) GetFilters() []WorkflowLegacyFilter {
 
 // GetFiltersOk returns a tuple with the Filters field value
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *WorkflowSummarized) GetFiltersOk() ([]WorkflowLegacyFilter, bool) {
 	if o == nil {
 		return nil, false
@@ -407,6 +410,7 @@ func (o *WorkflowSummarized) GetFiltersOk() ([]WorkflowLegacyFilter, bool) {
 }
 
 // SetFilters sets field value
+// Deprecated
 func (o *WorkflowSummarized) SetFilters(v []WorkflowLegacyFilter) {
 	o.Filters = v
 }
@@ -436,7 +440,7 @@ func (o *WorkflowSummarized) SetActions(v []WorkflowSummarizedActionsInner) {
 }
 
 func (o WorkflowSummarized) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -496,10 +500,10 @@ func (o *WorkflowSummarized) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -572,3 +576,5 @@ func (v *NullableWorkflowSummarized) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

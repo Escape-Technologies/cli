@@ -16,16 +16,17 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"reflect"
 	"strings"
+	"reflect"
 )
+
 
 // LocationsAPIService LocationsAPI service
 type LocationsAPIService service
 
 type ApiCreateLocationRequest struct {
-	ctx                   context.Context
-	ApiService            *LocationsAPIService
+	ctx context.Context
+	ApiService *LocationsAPIService
 	createLocationRequest *CreateLocationRequest
 }
 
@@ -43,25 +44,24 @@ CreateLocation Create a location
 
 Create a Private Location.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiCreateLocationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiCreateLocationRequest
 */
 func (a *LocationsAPIService) CreateLocation(ctx context.Context) ApiCreateLocationRequest {
 	return ApiCreateLocationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return CreateLocation200Response
+//  @return CreateLocation200Response
 func (a *LocationsAPIService) CreateLocationExecute(r ApiCreateLocationRequest) (*CreateLocation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *CreateLocation200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateLocation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.CreateLocation")
@@ -137,8 +137,8 @@ func (a *LocationsAPIService) CreateLocationExecute(r ApiCreateLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 409 {
@@ -148,8 +148,8 @@ func (a *LocationsAPIService) CreateLocationExecute(r ApiCreateLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -167,7 +167,7 @@ func (a *LocationsAPIService) CreateLocationExecute(r ApiCreateLocationRequest) 
 }
 
 type ApiDeleteLocationRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *LocationsAPIService
 	locationId string
 }
@@ -181,27 +181,26 @@ DeleteLocation Delete a location
 
 Delete a Private Location.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param locationId The ID of the location to delete
-	@return ApiDeleteLocationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locationId The ID of the location to delete
+ @return ApiDeleteLocationRequest
 */
 func (a *LocationsAPIService) DeleteLocation(ctx context.Context, locationId string) ApiDeleteLocationRequest {
 	return ApiDeleteLocationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		locationId: locationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return DeleteLocation200Response
+//  @return DeleteLocation200Response
 func (a *LocationsAPIService) DeleteLocationExecute(r ApiDeleteLocationRequest) (*DeleteLocation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodDelete
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *DeleteLocation200Response
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteLocation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.DeleteLocation")
@@ -276,8 +275,8 @@ func (a *LocationsAPIService) DeleteLocationExecute(r ApiDeleteLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -287,8 +286,8 @@ func (a *LocationsAPIService) DeleteLocationExecute(r ApiDeleteLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -306,7 +305,7 @@ func (a *LocationsAPIService) DeleteLocationExecute(r ApiDeleteLocationRequest) 
 }
 
 type ApiGetLocationRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *LocationsAPIService
 	locationId string
 }
@@ -320,27 +319,26 @@ GetLocation Get a location
 
 Retrieve a Private Location details.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param locationId The ID of the location to get
-	@return ApiGetLocationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locationId The ID of the location to get
+ @return ApiGetLocationRequest
 */
 func (a *LocationsAPIService) GetLocation(ctx context.Context, locationId string) ApiGetLocationRequest {
 	return ApiGetLocationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		locationId: locationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetLocation200Response
+//  @return GetLocation200Response
 func (a *LocationsAPIService) GetLocationExecute(r ApiGetLocationRequest) (*GetLocation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetLocation200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetLocation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.GetLocation")
@@ -415,8 +413,8 @@ func (a *LocationsAPIService) GetLocationExecute(r ApiGetLocationRequest) (*GetL
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -434,12 +432,12 @@ func (a *LocationsAPIService) GetLocationExecute(r ApiGetLocationRequest) (*GetL
 }
 
 type ApiListLocationLogsRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *LocationsAPIService
 	locationId string
-	cursor     *string
-	size       *int
-	search     *string
+	cursor *string
+	size *int
+	search *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -469,27 +467,26 @@ ListLocationLogs List location logs
 
 List logs for a private location.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param locationId The ID of the location
-	@return ApiListLocationLogsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locationId The ID of the location
+ @return ApiListLocationLogsRequest
 */
 func (a *LocationsAPIService) ListLocationLogs(ctx context.Context, locationId string) ApiListLocationLogsRequest {
 	return ApiListLocationLogsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		locationId: locationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListLocationLogs200Response
+//  @return ListLocationLogs200Response
 func (a *LocationsAPIService) ListLocationLogsExecute(r ApiListLocationLogsRequest) (*ListLocationLogs200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListLocationLogs200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListLocationLogs200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.ListLocationLogs")
@@ -509,9 +506,6 @@ func (a *LocationsAPIService) ListLocationLogsExecute(r ApiListLocationLogsReque
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
@@ -576,8 +570,8 @@ func (a *LocationsAPIService) ListLocationLogsExecute(r ApiListLocationLogsReque
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -587,8 +581,8 @@ func (a *LocationsAPIService) ListLocationLogsExecute(r ApiListLocationLogsReque
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -606,15 +600,15 @@ func (a *LocationsAPIService) ListLocationLogsExecute(r ApiListLocationLogsReque
 }
 
 type ApiListLocationsRequest struct {
-	ctx           context.Context
-	ApiService    *LocationsAPIService
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *LocationsAPIService
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
-	search        *string
-	enabled       *string
-	type_         *[]string
+	search *string
+	enabled *string
+	type_ *[]string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -665,25 +659,24 @@ ListLocations List locations
 
 List and search locations of the organization.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListLocationsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListLocationsRequest
 */
 func (a *LocationsAPIService) ListLocations(ctx context.Context) ApiListLocationsRequest {
 	return ApiListLocationsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListLocations200Response
+//  @return ListLocations200Response
 func (a *LocationsAPIService) ListLocationsExecute(r ApiListLocationsRequest) (*ListLocations200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListLocations200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListLocations200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.ListLocations")
@@ -702,18 +695,12 @@ func (a *LocationsAPIService) ListLocationsExecute(r ApiListLocationsRequest) (*
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.search != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "search", r.search, "form", "")
@@ -792,8 +779,8 @@ func (a *LocationsAPIService) ListLocationsExecute(r ApiListLocationsRequest) (*
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -811,9 +798,9 @@ func (a *LocationsAPIService) ListLocationsExecute(r ApiListLocationsRequest) (*
 }
 
 type ApiUpdateLocationRequest struct {
-	ctx                   context.Context
-	ApiService            *LocationsAPIService
-	locationId            string
+	ctx context.Context
+	ApiService *LocationsAPIService
+	locationId string
 	updateLocationRequest *UpdateLocationRequest
 }
 
@@ -831,27 +818,26 @@ UpdateLocation Update a location
 
 Update a Private Location details. Location names are immutable and cannot be changed.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param locationId The ID of the location to update
-	@return ApiUpdateLocationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locationId The ID of the location to update
+ @return ApiUpdateLocationRequest
 */
 func (a *LocationsAPIService) UpdateLocation(ctx context.Context, locationId string) ApiUpdateLocationRequest {
 	return ApiUpdateLocationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		locationId: locationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetLocation200Response
+//  @return GetLocation200Response
 func (a *LocationsAPIService) UpdateLocationExecute(r ApiUpdateLocationRequest) (*GetLocation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetLocation200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetLocation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.UpdateLocation")
@@ -928,8 +914,8 @@ func (a *LocationsAPIService) UpdateLocationExecute(r ApiUpdateLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -939,8 +925,8 @@ func (a *LocationsAPIService) UpdateLocationExecute(r ApiUpdateLocationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -958,9 +944,9 @@ func (a *LocationsAPIService) UpdateLocationExecute(r ApiUpdateLocationRequest) 
 }
 
 type ApiUpdateLocationTagsRequest struct {
-	ctx                       context.Context
-	ApiService                *LocationsAPIService
-	locationId                string
+	ctx context.Context
+	ApiService *LocationsAPIService
+	locationId string
 	updateLocationTagsRequest *UpdateLocationTagsRequest
 }
 
@@ -978,27 +964,26 @@ UpdateLocationTags Update location tags
 
 Update the tags associated with a private location.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param locationId The ID of the location
-	@return ApiUpdateLocationTagsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param locationId The ID of the location
+ @return ApiUpdateLocationTagsRequest
 */
 func (a *LocationsAPIService) UpdateLocationTags(ctx context.Context, locationId string) ApiUpdateLocationTagsRequest {
 	return ApiUpdateLocationTagsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		locationId: locationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetLocation200Response
+//  @return GetLocation200Response
 func (a *LocationsAPIService) UpdateLocationTagsExecute(r ApiUpdateLocationTagsRequest) (*GetLocation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetLocation200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetLocation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LocationsAPIService.UpdateLocationTags")
@@ -1075,8 +1060,8 @@ func (a *LocationsAPIService) UpdateLocationTagsExecute(r ApiUpdateLocationTagsR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -1086,8 +1071,8 @@ func (a *LocationsAPIService) UpdateLocationTagsExecute(r ApiUpdateLocationTagsR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

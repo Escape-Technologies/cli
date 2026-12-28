@@ -23,22 +23,22 @@ type CreateAssetPACKAGERequest struct {
 	// The list of project IDs bind the asset on.
 	ProjectIds []string `json:"projectIds,omitempty"`
 	// The custom name of the asset. If not provided, the default name will be used.
-	Name                 *string                                                                                  `json:"name,omitempty"`
-	AssetClass           ENUMTECHNOLOGY                                                                           `json:"asset_class"`
-	ExtraMetadata        map[string]interface{}                                                                   `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key      *string                                                                                  `json:"screenshot_s3_key,omitempty"`
-	Parents              []CreateAssetDNSRequestParentsInner                                                      `json:"parents,omitempty"`
-	Childrens            []CreateAssetDNSRequestParentsInner                                                      `json:"childrens,omitempty"`
-	AssetType            ENUMPACKAGE                                                                              `json:"asset_type"`
-	TechnologyKey        string                                                                                   `json:"technology_key"`
-	Version              *string                                                                                  `json:"version,omitempty"`
-	ReferenceUrl         *string                                                                                  `json:"reference_url,omitempty"`
-	Cpe                  *string                                                                                  `json:"cpe,omitempty"`
-	CpeGuessed           *bool                                                                                    `json:"cpe_guessed,omitempty"`
-	WellKnownTechnology  *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESWELLKNOWNTECHNOLOGY `json:"well_known_technology,omitempty"`
-	Description          *string                                                                                  `json:"description,omitempty"`
-	Purl                 string                                                                                   `json:"purl"`
-	PackageType          ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESPACKAGETYPE          `json:"package_type"`
+	Name *string `json:"name,omitempty"`
+	AssetClass ENUMTECHNOLOGY `json:"asset_class"`
+	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
+	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType ENUMPACKAGE `json:"asset_type"`
+	TechnologyKey string `json:"technology_key"`
+	Version *string `json:"version,omitempty"`
+	ReferenceUrl *string `json:"reference_url,omitempty"`
+	Cpe *string `json:"cpe,omitempty"`
+	CpeGuessed *bool `json:"cpe_guessed,omitempty"`
+	WellKnownTechnology *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESWELLKNOWNTECHNOLOGY `json:"well_known_technology,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Purl string `json:"purl"`
+	PackageType ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESTECHNOLOGYPROPERTIESPACKAGETYPE `json:"package_type"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -155,9 +155,9 @@ func (o *CreateAssetPACKAGERequest) SetAssetClass(v ENUMTECHNOLOGY) {
 }
 
 // GetExtraMetadata returns the ExtraMetadata field value if set, zero value otherwise.
-func (o *CreateAssetPACKAGERequest) GetExtraMetadata() map[string]interface{} {
+func (o *CreateAssetPACKAGERequest) GetExtraMetadata() map[string]*interface{} {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.ExtraMetadata
@@ -165,9 +165,9 @@ func (o *CreateAssetPACKAGERequest) GetExtraMetadata() map[string]interface{} {
 
 // GetExtraMetadataOk returns a tuple with the ExtraMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAssetPACKAGERequest) GetExtraMetadataOk() (map[string]interface{}, bool) {
+func (o *CreateAssetPACKAGERequest) GetExtraMetadataOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.ExtraMetadata, true
 }
@@ -181,8 +181,8 @@ func (o *CreateAssetPACKAGERequest) HasExtraMetadata() bool {
 	return false
 }
 
-// SetExtraMetadata gets a reference to the given map[string]interface{} and assigns it to the ExtraMetadata field.
-func (o *CreateAssetPACKAGERequest) SetExtraMetadata(v map[string]interface{}) {
+// SetExtraMetadata gets a reference to the given map[string]*interface{} and assigns it to the ExtraMetadata field.
+func (o *CreateAssetPACKAGERequest) SetExtraMetadata(v map[string]*interface{}) {
 	o.ExtraMetadata = v
 }
 
@@ -571,7 +571,7 @@ func (o *CreateAssetPACKAGERequest) SetPackageType(v ENUMPROPERTIESDATAITEMSPROP
 }
 
 func (o CreateAssetPACKAGERequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -646,10 +646,10 @@ func (o *CreateAssetPACKAGERequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -726,3 +726,5 @@ func (v *NullableCreateAssetPACKAGERequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

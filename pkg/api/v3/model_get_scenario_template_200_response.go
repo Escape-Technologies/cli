@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the GetScenarioTemplate200Response type satisfies the MappedNullable interface at compile time
@@ -26,8 +26,8 @@ type GetScenarioTemplate200Response struct {
 	// The name of the scenario template
 	Name string `json:"name"`
 	// What the scenario template tests
-	Description string                                  `json:"description"`
-	Status      ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
+	Description string `json:"description"`
+	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
 	// Attack vector of the scenario template, when generation assigned one
 	Type *string `json:"type,omitempty"`
 	// When the scenario template was created
@@ -37,7 +37,7 @@ type GetScenarioTemplate200Response struct {
 	// The steps of the scenario template
 	Steps []ScenarioTemplateStep `json:"steps"`
 	// AI pentest profile ids this template is enabled on. These are the same ids as GET /profiles and the link routes.
-	ProfileIds           []string `json:"profileIds"`
+	ProfileIds []string `json:"profileIds"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -293,7 +293,7 @@ func (o *GetScenarioTemplate200Response) SetProfileIds(v []string) {
 }
 
 func (o GetScenarioTemplate200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -341,10 +341,10 @@ func (o *GetScenarioTemplate200Response) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -413,3 +413,5 @@ func (v *NullableGetScenarioTemplate200Response) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

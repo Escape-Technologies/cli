@@ -21,7 +21,7 @@ var _ MappedNullable = &ReplyRegressionTestClarification200Response{}
 // ReplyRegressionTestClarification200Response struct for ReplyRegressionTestClarification200Response
 type ReplyRegressionTestClarification200Response struct {
 	// The id of the regression test run
-	Id     string                                  `json:"id"`
+	Id string `json:"id"`
 	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
 	// The question the agent asked, when the run needs a clarification
 	ClarificationQuestion *string `json:"clarificationQuestion,omitempty"`
@@ -32,7 +32,7 @@ type ReplyRegressionTestClarification200Response struct {
 	// When the run was created
 	CreatedAt string `json:"createdAt"`
 	// When the run was last updated
-	UpdatedAt            string `json:"updatedAt"`
+	UpdatedAt string `json:"updatedAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -252,7 +252,7 @@ func (o *ReplyRegressionTestClarification200Response) SetUpdatedAt(v string) {
 }
 
 func (o ReplyRegressionTestClarification200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -298,10 +298,10 @@ func (o *ReplyRegressionTestClarification200Response) UnmarshalJSON(data []byte)
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -368,3 +368,5 @@ func (v *NullableReplyRegressionTestClarification200Response) UnmarshalJSON(src 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

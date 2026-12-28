@@ -23,22 +23,22 @@ type CreateAssetIPV6Request struct {
 	// The list of project IDs bind the asset on.
 	ProjectIds []string `json:"projectIds,omitempty"`
 	// The custom name of the asset. If not provided, the default name will be used.
-	Name                 *string                                   `json:"name,omitempty"`
-	AssetClass           ENUMHOST                                  `json:"asset_class"`
-	ExtraMetadata        map[string]interface{}                    `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key      *string                                   `json:"screenshot_s3_key,omitempty"`
-	Parents              []CreateAssetDNSRequestParentsInner       `json:"parents,omitempty"`
-	Childrens            []CreateAssetDNSRequestParentsInner       `json:"childrens,omitempty"`
-	AssetType            ENUMIPV6                                  `json:"asset_type"`
-	Address              string                                    `json:"address"`
-	Favicon              *string                                   `json:"favicon,omitempty"`
-	OpenPorts            []CreateAssetDNSRequestOpenPortsInner     `json:"open_ports,omitempty"`
-	PortsInsights        []float32                                 `json:"ports_insights,omitempty"`
-	PathsInsights        []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
-	Private              *bool                                     `json:"private,omitempty"`
-	ThirdParty           *ENUMPROPERTIESTHIRDPARTY                 `json:"third_party,omitempty"`
-	Organization         *string                                   `json:"organization,omitempty"`
-	Country              *string                                   `json:"country,omitempty"`
+	Name *string `json:"name,omitempty"`
+	AssetClass ENUMHOST `json:"asset_class"`
+	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
+	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType ENUMIPV6 `json:"asset_type"`
+	Address string `json:"address"`
+	Favicon *string `json:"favicon,omitempty"`
+	OpenPorts []CreateAssetDNSRequestOpenPortsInner `json:"open_ports,omitempty"`
+	PortsInsights []float32 `json:"ports_insights,omitempty"`
+	PathsInsights []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
+	Private *bool `json:"private,omitempty"`
+	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
+	Organization *string `json:"organization,omitempty"`
+	Country *string `json:"country,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -153,9 +153,9 @@ func (o *CreateAssetIPV6Request) SetAssetClass(v ENUMHOST) {
 }
 
 // GetExtraMetadata returns the ExtraMetadata field value if set, zero value otherwise.
-func (o *CreateAssetIPV6Request) GetExtraMetadata() map[string]interface{} {
+func (o *CreateAssetIPV6Request) GetExtraMetadata() map[string]*interface{} {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.ExtraMetadata
@@ -163,9 +163,9 @@ func (o *CreateAssetIPV6Request) GetExtraMetadata() map[string]interface{} {
 
 // GetExtraMetadataOk returns a tuple with the ExtraMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAssetIPV6Request) GetExtraMetadataOk() (map[string]interface{}, bool) {
+func (o *CreateAssetIPV6Request) GetExtraMetadataOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.ExtraMetadata, true
 }
@@ -179,8 +179,8 @@ func (o *CreateAssetIPV6Request) HasExtraMetadata() bool {
 	return false
 }
 
-// SetExtraMetadata gets a reference to the given map[string]interface{} and assigns it to the ExtraMetadata field.
-func (o *CreateAssetIPV6Request) SetExtraMetadata(v map[string]interface{}) {
+// SetExtraMetadata gets a reference to the given map[string]*interface{} and assigns it to the ExtraMetadata field.
+func (o *CreateAssetIPV6Request) SetExtraMetadata(v map[string]*interface{}) {
 	o.ExtraMetadata = v
 }
 
@@ -585,7 +585,7 @@ func (o *CreateAssetIPV6Request) SetCountry(v string) {
 }
 
 func (o CreateAssetIPV6Request) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -662,10 +662,10 @@ func (o *CreateAssetIPV6Request) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -742,3 +742,5 @@ func (v *NullableCreateAssetIPV6Request) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

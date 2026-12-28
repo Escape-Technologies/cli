@@ -19,13 +19,14 @@ import (
 	"strings"
 )
 
+
 // KnowledgeFilesAPIService KnowledgeFilesAPI service
 type KnowledgeFilesAPIService service
 
 type ApiDeleteKnowledgeFileRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *KnowledgeFilesAPIService
-	fileId     string
+	fileId string
 }
 
 func (r ApiDeleteKnowledgeFileRequest) Execute() (*DeleteProfile200Response, *http.Response, error) {
@@ -39,27 +40,26 @@ Delete a file from the organization knowledge library.
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param fileId The knowledge file ID
-	@return ApiDeleteKnowledgeFileRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param fileId The knowledge file ID
+ @return ApiDeleteKnowledgeFileRequest
 */
 func (a *KnowledgeFilesAPIService) DeleteKnowledgeFile(ctx context.Context, fileId string) ApiDeleteKnowledgeFileRequest {
 	return ApiDeleteKnowledgeFileRequest{
 		ApiService: a,
-		ctx:        ctx,
-		fileId:     fileId,
+		ctx: ctx,
+		fileId: fileId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return DeleteProfile200Response
+//  @return DeleteProfile200Response
 func (a *KnowledgeFilesAPIService) DeleteKnowledgeFileExecute(r ApiDeleteKnowledgeFileRequest) (*DeleteProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodDelete
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *DeleteProfile200Response
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KnowledgeFilesAPIService.DeleteKnowledgeFile")
@@ -134,8 +134,8 @@ func (a *KnowledgeFilesAPIService) DeleteKnowledgeFileExecute(r ApiDeleteKnowled
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -145,8 +145,8 @@ func (a *KnowledgeFilesAPIService) DeleteKnowledgeFileExecute(r ApiDeleteKnowled
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -164,11 +164,11 @@ func (a *KnowledgeFilesAPIService) DeleteKnowledgeFileExecute(r ApiDeleteKnowled
 }
 
 type ApiListKnowledgeFilesRequest struct {
-	ctx           context.Context
-	ApiService    *KnowledgeFilesAPIService
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *KnowledgeFilesAPIService
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
 }
 
@@ -207,25 +207,24 @@ List the files of the organization knowledge library, with cursor pagination. Fi
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListKnowledgeFilesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListKnowledgeFilesRequest
 */
 func (a *KnowledgeFilesAPIService) ListKnowledgeFiles(ctx context.Context) ApiListKnowledgeFilesRequest {
 	return ApiListKnowledgeFilesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListKnowledgeFiles200Response
+//  @return ListKnowledgeFiles200Response
 func (a *KnowledgeFilesAPIService) ListKnowledgeFilesExecute(r ApiListKnowledgeFilesRequest) (*ListKnowledgeFiles200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListKnowledgeFiles200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListKnowledgeFiles200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KnowledgeFilesAPIService.ListKnowledgeFiles")
@@ -244,18 +243,12 @@ func (a *KnowledgeFilesAPIService) ListKnowledgeFilesExecute(r ApiListKnowledgeF
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -317,8 +310,8 @@ func (a *KnowledgeFilesAPIService) ListKnowledgeFilesExecute(r ApiListKnowledgeF
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -336,8 +329,8 @@ func (a *KnowledgeFilesAPIService) ListKnowledgeFilesExecute(r ApiListKnowledgeF
 }
 
 type ApiUploadKnowledgeFileRequest struct {
-	ctx                        context.Context
-	ApiService                 *KnowledgeFilesAPIService
+	ctx context.Context
+	ApiService *KnowledgeFilesAPIService
 	uploadKnowledgeFileRequest *UploadKnowledgeFileRequest
 }
 
@@ -366,27 +359,27 @@ The file is processed asynchronously: poll the list endpoint until the status is
 
 Each upload is stored under its own object, so uploading a file with an already used name adds a new file instead of overwriting the previous one. Uploads are limited to 35MB.
 
+
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiUploadKnowledgeFileRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUploadKnowledgeFileRequest
 */
 func (a *KnowledgeFilesAPIService) UploadKnowledgeFile(ctx context.Context) ApiUploadKnowledgeFileRequest {
 	return ApiUploadKnowledgeFileRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return UploadKnowledgeFile200Response
+//  @return UploadKnowledgeFile200Response
 func (a *KnowledgeFilesAPIService) UploadKnowledgeFileExecute(r ApiUploadKnowledgeFileRequest) (*UploadKnowledgeFile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *UploadKnowledgeFile200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UploadKnowledgeFile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KnowledgeFilesAPIService.UploadKnowledgeFile")
@@ -462,8 +455,8 @@ func (a *KnowledgeFilesAPIService) UploadKnowledgeFileExecute(r ApiUploadKnowled
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -473,8 +466,8 @@ func (a *KnowledgeFilesAPIService) UploadKnowledgeFileExecute(r ApiUploadKnowled
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

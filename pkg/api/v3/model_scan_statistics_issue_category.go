@@ -22,8 +22,8 @@ var _ MappedNullable = &ScanStatisticsIssueCategory{}
 type ScanStatisticsIssueCategory struct {
 	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY `json:"category"`
 	// The number of issues in this category, when available
-	Count                *int                                                                                                `json:"count,omitempty"`
-	Severity             *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity,omitempty"`
+	Count *int `json:"count,omitempty"`
+	Severity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -136,7 +136,7 @@ func (o *ScanStatisticsIssueCategory) SetSeverity(v ENUMPROPERTIESASSETPROPERTIE
 }
 
 func (o ScanStatisticsIssueCategory) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -173,10 +173,10 @@ func (o *ScanStatisticsIssueCategory) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -239,3 +239,5 @@ func (v *NullableScanStatisticsIssueCategory) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

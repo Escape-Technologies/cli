@@ -378,7 +378,16 @@ func UpdateProfileConfiguration(ctx context.Context, profileID string, data []by
 		return nil, fmt.Errorf("api error: %w", humanizeAPIError(err))
 	}
 
-	return result, nil
+	// The generated client types free-form map values as *interface{}; unwrap them
+	// for the callers, which treat the configuration as a plain JSON object.
+	unwrapped := make(map[string]interface{}, len(result))
+	for key, value := range result {
+		if value != nil {
+			unwrapped[key] = *value
+		}
+	}
+
+	return unwrapped, nil
 }
 
 // CreateSchemaAsset turns a temporary upload object key into a SCHEMA asset.

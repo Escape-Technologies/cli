@@ -21,7 +21,7 @@ var _ MappedNullable = &TriggerIssueManualWorkflowRequest{}
 // TriggerIssueManualWorkflowRequest struct for TriggerIssueManualWorkflowRequest
 type TriggerIssueManualWorkflowRequest struct {
 	// The manual workflow ID to trigger
-	WorkflowId           string `json:"workflowId"`
+	WorkflowId string `json:"workflowId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -70,7 +70,7 @@ func (o *TriggerIssueManualWorkflowRequest) SetWorkflowId(v string) {
 }
 
 func (o TriggerIssueManualWorkflowRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -101,10 +101,10 @@ func (o *TriggerIssueManualWorkflowRequest) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -165,3 +165,5 @@ func (v *NullableTriggerIssueManualWorkflowRequest) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

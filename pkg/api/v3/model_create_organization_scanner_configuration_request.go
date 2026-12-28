@@ -20,7 +20,7 @@ var _ MappedNullable = &CreateOrganizationScannerConfigurationRequest{}
 // CreateOrganizationScannerConfigurationRequest struct for CreateOrganizationScannerConfigurationRequest
 type CreateOrganizationScannerConfigurationRequest struct {
 	// The organization-wide scanner configuration content. Defaults to an empty object.
-	Content              map[string]interface{} `json:"content,omitempty"`
+	Content map[string]*interface{} `json:"content,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -44,9 +44,9 @@ func NewCreateOrganizationScannerConfigurationRequestWithDefaults() *CreateOrgan
 }
 
 // GetContent returns the Content field value if set, zero value otherwise.
-func (o *CreateOrganizationScannerConfigurationRequest) GetContent() map[string]interface{} {
+func (o *CreateOrganizationScannerConfigurationRequest) GetContent() map[string]*interface{} {
 	if o == nil || IsNil(o.Content) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Content
@@ -54,9 +54,9 @@ func (o *CreateOrganizationScannerConfigurationRequest) GetContent() map[string]
 
 // GetContentOk returns a tuple with the Content field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateOrganizationScannerConfigurationRequest) GetContentOk() (map[string]interface{}, bool) {
+func (o *CreateOrganizationScannerConfigurationRequest) GetContentOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Content) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Content, true
 }
@@ -70,13 +70,13 @@ func (o *CreateOrganizationScannerConfigurationRequest) HasContent() bool {
 	return false
 }
 
-// SetContent gets a reference to the given map[string]interface{} and assigns it to the Content field.
-func (o *CreateOrganizationScannerConfigurationRequest) SetContent(v map[string]interface{}) {
+// SetContent gets a reference to the given map[string]*interface{} and assigns it to the Content field.
+func (o *CreateOrganizationScannerConfigurationRequest) SetContent(v map[string]*interface{}) {
 	o.Content = v
 }
 
 func (o CreateOrganizationScannerConfigurationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -152,3 +152,5 @@ func (v *NullableCreateOrganizationScannerConfigurationRequest) UnmarshalJSON(sr
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

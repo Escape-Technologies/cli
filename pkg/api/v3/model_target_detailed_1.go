@@ -25,16 +25,16 @@ type TargetDetailed1 struct {
 	// AI-generated summary of the exploration results for the target
 	AiExplorationSummary *string `json:"aiExplorationSummary,omitempty"`
 	// AI-generated pentesting summary for the target
-	AiPentestingSummary *string                  `json:"aiPentestingSummary,omitempty"`
-	ApiRoute            *ApiRouteDetailed        `json:"apiRoute,omitempty"`
-	CodeFile            *CodeFileDetailed        `json:"codeFile,omitempty"`
-	GraphqlResolver     *GraphqlResolverDetailed `json:"graphqlResolver,omitempty"`
+	AiPentestingSummary *string `json:"aiPentestingSummary,omitempty"`
+	ApiRoute *ApiRouteDetailed `json:"apiRoute,omitempty"`
+	CodeFile *CodeFileDetailed `json:"codeFile,omitempty"`
+	GraphqlResolver *GraphqlResolverDetailed `json:"graphqlResolver,omitempty"`
 	// The id of the target
-	Id                   string                 `json:"id"`
-	Port                 *PortDetailed          `json:"port,omitempty"`
-	WebPage              *WebPageDetailed       `json:"webPage,omitempty"`
-	WebCrawledUrl        *WebCrawledUrlDetailed `json:"webCrawledUrl,omitempty"`
-	Cve                  *CveDetailed           `json:"cve,omitempty"`
+	Id string `json:"id"`
+	Port *PortDetailed `json:"port,omitempty"`
+	WebPage *WebPageDetailed `json:"webPage,omitempty"`
+	WebCrawledUrl *WebCrawledUrlDetailed `json:"webCrawledUrl,omitempty"`
+	Cve *CveDetailed `json:"cve,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -396,7 +396,7 @@ func (o *TargetDetailed1) SetCve(v CveDetailed) {
 }
 
 func (o TargetDetailed1) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -456,10 +456,10 @@ func (o *TargetDetailed1) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -530,3 +530,5 @@ func (v *NullableTargetDetailed1) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

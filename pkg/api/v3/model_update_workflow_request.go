@@ -20,21 +20,22 @@ var _ MappedNullable = &UpdateWorkflowRequest{}
 // UpdateWorkflowRequest struct for UpdateWorkflowRequest
 type UpdateWorkflowRequest struct {
 	// The new name of the integration
-	Name    *string                                   `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	Trigger *ENUMPROPERTIESDATAITEMSPROPERTIESTRIGGER `json:"trigger,omitempty"`
 	// Set to true to pause the workflow, or false to resume it.
 	Paused *bool `json:"paused,omitempty"`
 	// The throttle in milliseconds for the workflow.
 	ThrottleMs *float32 `json:"throttleMs,omitempty"`
 	// Saved view to apply as the workflow filter.
-	ViewId *string                 `json:"viewId,omitempty"`
-	Filter NullableWorkflowFilter1 `json:"filter,omitempty"`
+	ViewId *string `json:"viewId,omitempty"`
+	Filter NullableWorkflowFilter `json:"filter,omitempty"`
 	// Deprecated. Use `viewId` and `filter` instead.
+	// Deprecated
 	Filters []CreateWorkflowRequestFiltersInner `json:"filters,omitempty"`
 	// The actions to update the workflow with, this will replace the existing actions
 	Actions []UpdateWorkflowRequestActionsInner `json:"actions,omitempty"`
 	// Optional list of project IDs to attach to the integration
-	ProjectIds           []string `json:"projectIds,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -218,9 +219,9 @@ func (o *UpdateWorkflowRequest) SetViewId(v string) {
 }
 
 // GetFilter returns the Filter field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *UpdateWorkflowRequest) GetFilter() WorkflowFilter1 {
+func (o *UpdateWorkflowRequest) GetFilter() WorkflowFilter {
 	if o == nil || IsNil(o.Filter.Get()) {
-		var ret WorkflowFilter1
+		var ret WorkflowFilter
 		return ret
 	}
 	return *o.Filter.Get()
@@ -229,7 +230,7 @@ func (o *UpdateWorkflowRequest) GetFilter() WorkflowFilter1 {
 // GetFilterOk returns a tuple with the Filter field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *UpdateWorkflowRequest) GetFilterOk() (*WorkflowFilter1, bool) {
+func (o *UpdateWorkflowRequest) GetFilterOk() (*WorkflowFilter, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -245,11 +246,10 @@ func (o *UpdateWorkflowRequest) HasFilter() bool {
 	return false
 }
 
-// SetFilter gets a reference to the given NullableWorkflowFilter1 and assigns it to the Filter field.
-func (o *UpdateWorkflowRequest) SetFilter(v WorkflowFilter1) {
+// SetFilter gets a reference to the given NullableWorkflowFilter and assigns it to the Filter field.
+func (o *UpdateWorkflowRequest) SetFilter(v WorkflowFilter) {
 	o.Filter.Set(&v)
 }
-
 // SetFilterNil sets the value for Filter to be an explicit nil
 func (o *UpdateWorkflowRequest) SetFilterNil() {
 	o.Filter.Set(nil)
@@ -261,6 +261,7 @@ func (o *UpdateWorkflowRequest) UnsetFilter() {
 }
 
 // GetFilters returns the Filters field value if set, zero value otherwise.
+// Deprecated
 func (o *UpdateWorkflowRequest) GetFilters() []CreateWorkflowRequestFiltersInner {
 	if o == nil || IsNil(o.Filters) {
 		var ret []CreateWorkflowRequestFiltersInner
@@ -271,6 +272,7 @@ func (o *UpdateWorkflowRequest) GetFilters() []CreateWorkflowRequestFiltersInner
 
 // GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *UpdateWorkflowRequest) GetFiltersOk() ([]CreateWorkflowRequestFiltersInner, bool) {
 	if o == nil || IsNil(o.Filters) {
 		return nil, false
@@ -288,6 +290,7 @@ func (o *UpdateWorkflowRequest) HasFilters() bool {
 }
 
 // SetFilters gets a reference to the given []CreateWorkflowRequestFiltersInner and assigns it to the Filters field.
+// Deprecated
 func (o *UpdateWorkflowRequest) SetFilters(v []CreateWorkflowRequestFiltersInner) {
 	o.Filters = v
 }
@@ -357,7 +360,7 @@ func (o *UpdateWorkflowRequest) SetProjectIds(v []string) {
 }
 
 func (o UpdateWorkflowRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -465,3 +468,5 @@ func (v *NullableUpdateWorkflowRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

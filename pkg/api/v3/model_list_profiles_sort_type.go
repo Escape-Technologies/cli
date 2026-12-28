@@ -21,9 +21,9 @@ type ListProfilesSortType string
 // List of ListProfilesSortType
 const (
 	LISTPROFILESSORTTYPE_LAST_SCAN ListProfilesSortType = "LAST_SCAN"
-	LISTPROFILESSORTTYPE_NAME      ListProfilesSortType = "NAME"
-	LISTPROFILESSORTTYPE_SCORE     ListProfilesSortType = "SCORE"
-	LISTPROFILESSORTTYPE_SEVERITY  ListProfilesSortType = "SEVERITY"
+	LISTPROFILESSORTTYPE_NAME ListProfilesSortType = "NAME"
+	LISTPROFILESSORTTYPE_SCORE ListProfilesSortType = "SCORE"
+	LISTPROFILESSORTTYPE_SEVERITY ListProfilesSortType = "SEVERITY"
 )
 
 // All allowed values of ListProfilesSortType enum
@@ -112,3 +112,4 @@ func (v *NullableListProfilesSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

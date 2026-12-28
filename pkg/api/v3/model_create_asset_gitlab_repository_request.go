@@ -21,29 +21,29 @@ var _ MappedNullable = &CreateAssetGITLABREPOSITORYRequest{}
 // CreateAssetGITLABREPOSITORYRequest struct for CreateAssetGITLABREPOSITORYRequest
 type CreateAssetGITLABREPOSITORYRequest struct {
 	// The list of project IDs bind the asset on.
-	ProjectIds           []string                                        `json:"projectIds,omitempty"`
-	Name                 *string                                         `json:"name,omitempty"`
-	AssetClass           ENUMREPOSITORY                                  `json:"asset_class"`
-	ExtraMetadata        map[string]interface{}                          `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key      *string                                         `json:"screenshot_s3_key,omitempty"`
-	Parents              []CreateAssetDNSRequestParentsInner             `json:"parents,omitempty"`
-	Childrens            []CreateAssetDNSRequestParentsInner             `json:"childrens,omitempty"`
-	AssetType            ENUMGITLABREPOSITORY                            `json:"asset_type"`
-	Url                  string                                          `json:"url"`
-	HttpUrlToRepo        *string                                         `json:"http_url_to_repo,omitempty"`
-	Description          *string                                         `json:"description,omitempty"`
-	LocationId           *string                                         `json:"location_id,omitempty"`
-	DefaultBranch        *string                                         `json:"default_branch,omitempty"`
-	BlobBaseUrl          *string                                         `json:"blob_base_url,omitempty"`
-	LastCommit           *CreateAssetGITLABREPOSITORYRequestLastCommit   `json:"last_commit,omitempty"`
-	Owners               []CreateAssetGITLABREPOSITORYRequestOwnersInner `json:"owners,omitempty"`
-	Languages            []ENUMPROPERTIESLANGUAGESITEMS                  `json:"languages,omitempty"`
-	GroupId              *float32                                        `json:"group_id,omitempty"`
-	GroupFullPath        *string                                         `json:"group_full_path,omitempty"`
-	GroupWebUrl          *string                                         `json:"group_web_url,omitempty"`
-	ProjectId            *float32                                        `json:"project_id,omitempty"`
-	Archived             *bool                                           `json:"archived,omitempty"`
-	Visibility           *ENUMPROPERTIESVISIBILITY                       `json:"visibility,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
+	Name *string `json:"name,omitempty"`
+	AssetClass ENUMREPOSITORY `json:"asset_class"`
+	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
+	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType ENUMGITLABREPOSITORY `json:"asset_type"`
+	Url string `json:"url"`
+	HttpUrlToRepo *string `json:"http_url_to_repo,omitempty"`
+	Description *string `json:"description,omitempty"`
+	LocationId *string `json:"location_id,omitempty"`
+	DefaultBranch *string `json:"default_branch,omitempty"`
+	BlobBaseUrl *string `json:"blob_base_url,omitempty"`
+	LastCommit *CreateAssetGITLABREPOSITORYRequestLastCommit `json:"last_commit,omitempty"`
+	Owners []CreateAssetGITLABREPOSITORYRequestOwnersInner `json:"owners,omitempty"`
+	Languages []ENUMPROPERTIESLANGUAGESITEMS `json:"languages,omitempty"`
+	GroupId *float32 `json:"group_id,omitempty"`
+	GroupFullPath *string `json:"group_full_path,omitempty"`
+	GroupWebUrl *string `json:"group_web_url,omitempty"`
+	ProjectId *float32 `json:"project_id,omitempty"`
+	Archived *bool `json:"archived,omitempty"`
+	Visibility *ENUMPROPERTIESVISIBILITY `json:"visibility,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -158,9 +158,9 @@ func (o *CreateAssetGITLABREPOSITORYRequest) SetAssetClass(v ENUMREPOSITORY) {
 }
 
 // GetExtraMetadata returns the ExtraMetadata field value if set, zero value otherwise.
-func (o *CreateAssetGITLABREPOSITORYRequest) GetExtraMetadata() map[string]interface{} {
+func (o *CreateAssetGITLABREPOSITORYRequest) GetExtraMetadata() map[string]*interface{} {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.ExtraMetadata
@@ -168,9 +168,9 @@ func (o *CreateAssetGITLABREPOSITORYRequest) GetExtraMetadata() map[string]inter
 
 // GetExtraMetadataOk returns a tuple with the ExtraMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAssetGITLABREPOSITORYRequest) GetExtraMetadataOk() (map[string]interface{}, bool) {
+func (o *CreateAssetGITLABREPOSITORYRequest) GetExtraMetadataOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.ExtraMetadata, true
 }
@@ -184,8 +184,8 @@ func (o *CreateAssetGITLABREPOSITORYRequest) HasExtraMetadata() bool {
 	return false
 }
 
-// SetExtraMetadata gets a reference to the given map[string]interface{} and assigns it to the ExtraMetadata field.
-func (o *CreateAssetGITLABREPOSITORYRequest) SetExtraMetadata(v map[string]interface{}) {
+// SetExtraMetadata gets a reference to the given map[string]*interface{} and assigns it to the ExtraMetadata field.
+func (o *CreateAssetGITLABREPOSITORYRequest) SetExtraMetadata(v map[string]*interface{}) {
 	o.ExtraMetadata = v
 }
 
@@ -782,7 +782,7 @@ func (o *CreateAssetGITLABREPOSITORYRequest) SetVisibility(v ENUMPROPERTIESVISIB
 }
 
 func (o CreateAssetGITLABREPOSITORYRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -877,10 +877,10 @@ func (o *CreateAssetGITLABREPOSITORYRequest) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -963,3 +963,5 @@ func (v *NullableCreateAssetGITLABREPOSITORYRequest) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -20,8 +20,8 @@ var _ MappedNullable = &UpdateProfileRequestLocationAnyOf1{}
 
 // UpdateProfileRequestLocationAnyOf1 struct for UpdateProfileRequestLocationAnyOf1
 type UpdateProfileRequestLocationAnyOf1 struct {
-	Region               ENUMPROPERTIESLOCATION1PROPERTIESREGION `json:"region"`
-	Type                 *ENUMPROPERTIESDEFAULTPROXYTYPE         `json:"type,omitempty"`
+	Region ENUMPROPERTIESLOCATION1PROPERTIESREGION `json:"region"`
+	Type *ENUMPROPERTIESDEFAULTPROXYTYPE `json:"type,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -102,7 +102,7 @@ func (o *UpdateProfileRequestLocationAnyOf1) SetType(v ENUMPROPERTIESDEFAULTPROX
 }
 
 func (o UpdateProfileRequestLocationAnyOf1) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -136,10 +136,10 @@ func (o *UpdateProfileRequestLocationAnyOf1) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -201,3 +201,5 @@ func (v *NullableUpdateProfileRequestLocationAnyOf1) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

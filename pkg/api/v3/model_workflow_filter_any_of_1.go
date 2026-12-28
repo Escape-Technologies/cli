@@ -19,53 +19,54 @@ var _ MappedNullable = &WorkflowFilterAnyOf1{}
 
 // WorkflowFilterAnyOf1 struct for WorkflowFilterAnyOf1
 type WorkflowFilterAnyOf1 struct {
-	Search                *string                                                                                              `json:"search,omitempty"`
-	Risks                 []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS                                         `json:"risks,omitempty"`
-	TagIds                []string                                                                                             `json:"tagIds,omitempty"`
-	ExactTagIds           []string                                                                                             `json:"exactTagIds,omitempty"`
-	NoTags                *bool                                                                                                `json:"noTags,omitempty"`
-	IntegrationIds        []string                                                                                             `json:"integrationIds,omitempty"`
-	Types                 []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE                                    `json:"types,omitempty"`
-	ExcludeTypes          []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE                                    `json:"excludeTypes,omitempty"`
-	Classes               []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS                                   `json:"classes,omitempty"`
-	ExcludeClasses        []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS                                   `json:"excludeClasses,omitempty"`
-	ProjectIds            []string                                                                                             `json:"projectIds,omitempty"`
-	ExactProjectIds       []string                                                                                             `json:"exactProjectIds,omitempty"`
-	NoProjects            *bool                                                                                                `json:"noProjects,omitempty"`
-	ApplicationIds        []string                                                                                             `json:"applicationIds,omitempty"`
-	FoundByProfileIds     []string                                                                                             `json:"foundByProfileIds,omitempty"`
-	FoundByIntegrationIds []string                                                                                             `json:"foundByIntegrationIds,omitempty"`
-	ScanIds               []string                                                                                             `json:"scanIds,omitempty"`
-	ScannerKinds          []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS                                                    `json:"scannerKinds,omitempty"`
-	WorkflowIds           []string                                                                                             `json:"workflowIds,omitempty"`
-	Domains               []string                                                                                             `json:"domains,omitempty"`
-	RootFQDNs             []string                                                                                             `json:"rootFQDNs,omitempty"`
-	NoRootFQDN            *bool                                                                                                `json:"noRootFQDN,omitempty"`
-	Environments          []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESENVIRONMENT                       `json:"environments,omitempty"`
-	CloudProviders        []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER                     `json:"cloudProviders,omitempty"`
-	WafProviders          []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESWAFPROVIDER                       `json:"wafProviders,omitempty"`
-	CaptchaProviders      []ENUMPROPERTIESCAPTCHAPROVIDER                                                                      `json:"captchaProviders,omitempty"`
-	Statuses              []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS                                  `json:"statuses,omitempty"`
-	Severities            []ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severities,omitempty"`
-	ParentLinks           []WorkflowFilterAnyOf1ParentLinksInner                                                               `json:"parentLinks,omitempty"`
-	ChildrenLinks         []WorkflowFilterAnyOf1ChildrenLinksInner                                                             `json:"childrenLinks,omitempty"`
-	SchemaIds             []string                                                                                             `json:"schemaIds,omitempty"`
-	AssetIds              []string                                                                                             `json:"assetIds,omitempty"`
-	BlacklistAssetIds     []string                                                                                             `json:"blacklistAssetIds,omitempty"`
-	ManuallyCreated       *bool                                                                                                `json:"manuallyCreated,omitempty"`
-	Sources               []WorkflowFilterAnyOf1SourcesInner                                                                   `json:"sources,omitempty"`
-	Visibility            []ENUMPROPERTIESVISIBILITY                                                                           `json:"visibility,omitempty"`
-	RepositoryArchived    *bool                                                                                                `json:"repositoryArchived,omitempty"`
-	Ports                 []float32                                                                                            `json:"ports,omitempty"`
-	Frameworks            []ENUMPROPERTIESWHEREPROPERTIESFRAMEWORKSITEMS                                                       `json:"frameworks,omitempty"`
-	PrioritizeFavorites   *bool                                                                                                `json:"prioritizeFavorites,omitempty"`
-	Languages             []string                                                                                             `json:"languages,omitempty"`
-	OwnerEmails           []string                                                                                             `json:"ownerEmails,omitempty"`
-	Uris                  []string                                                                                             `json:"uris,omitempty"`
-	TechnologyKeys        []string                                                                                             `json:"technologyKeys,omitempty"`
-	OwnTechnologyKeys     []string                                                                                             `json:"ownTechnologyKeys,omitempty"`
-	Dnf                   interface{}                                                                                          `json:"dnf,omitempty"`
-	AdditionalProperties  map[string]interface{}
+	Search *string `json:"search,omitempty"`
+	Risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks,omitempty"`
+	TagIds []string `json:"tagIds,omitempty"`
+	ExactTagIds []string `json:"exactTagIds,omitempty"`
+	NoTags *bool `json:"noTags,omitempty"`
+	IntegrationIds []string `json:"integrationIds,omitempty"`
+	Types []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"types,omitempty"`
+	ExcludeTypes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESTYPE `json:"excludeTypes,omitempty"`
+	Classes []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS `json:"classes,omitempty"`
+	ExcludeClasses []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESCLASS `json:"excludeClasses,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
+	ExactProjectIds []string `json:"exactProjectIds,omitempty"`
+	NoProjects *bool `json:"noProjects,omitempty"`
+	ApplicationIds []string `json:"applicationIds,omitempty"`
+	FoundByProfileIds []string `json:"foundByProfileIds,omitempty"`
+	FoundByIntegrationIds []string `json:"foundByIntegrationIds,omitempty"`
+	ScanIds []string `json:"scanIds,omitempty"`
+	ScannerKinds []ENUMPROPERTIESFILTERPROPERTIESSCANNERKINDSITEMS `json:"scannerKinds,omitempty"`
+	WorkflowIds []string `json:"workflowIds,omitempty"`
+	Domains []string `json:"domains,omitempty"`
+	RootFQDNs []string `json:"rootFQDNs,omitempty"`
+	NoRootFQDN *bool `json:"noRootFQDN,omitempty"`
+	Environments []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESENVIRONMENT `json:"environments,omitempty"`
+	CloudProviders []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER `json:"cloudProviders,omitempty"`
+	WafProviders []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESWAFPROVIDER `json:"wafProviders,omitempty"`
+	CaptchaProviders []ENUMPROPERTIESCAPTCHAPROVIDER `json:"captchaProviders,omitempty"`
+	Statuses []ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"statuses,omitempty"`
+	Severities []ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severities,omitempty"`
+	ParentLinks []WorkflowFilterAnyOf1ParentLinksInner `json:"parentLinks,omitempty"`
+	ChildrenLinks []WorkflowFilterAnyOf1ChildrenLinksInner `json:"childrenLinks,omitempty"`
+	SchemaIds []string `json:"schemaIds,omitempty"`
+	AssetIds []string `json:"assetIds,omitempty"`
+	BlacklistAssetIds []string `json:"blacklistAssetIds,omitempty"`
+	ManuallyCreated *bool `json:"manuallyCreated,omitempty"`
+	Sources []WorkflowFilterAnyOf1SourcesInner `json:"sources,omitempty"`
+	Visibility []ENUMPROPERTIESVISIBILITY `json:"visibility,omitempty"`
+	RepositoryArchived *bool `json:"repositoryArchived,omitempty"`
+	Ports []float32 `json:"ports,omitempty"`
+	Frameworks []ENUMPROPERTIESWHEREPROPERTIESFRAMEWORKSITEMS `json:"frameworks,omitempty"`
+	PrioritizeFavorites *bool `json:"prioritizeFavorites,omitempty"`
+	Languages []string `json:"languages,omitempty"`
+	OwnerEmails []string `json:"ownerEmails,omitempty"`
+	Uris []string `json:"uris,omitempty"`
+	TechnologyKeys []string `json:"technologyKeys,omitempty"`
+	OwnTechnologyKeys []string `json:"ownTechnologyKeys,omitempty"`
+	// DNF filter clauses.
+	Dnf interface{} `json:"dnf,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _WorkflowFilterAnyOf1 WorkflowFilterAnyOf1
@@ -1561,7 +1562,7 @@ func (o *WorkflowFilterAnyOf1) SetDnf(v interface{}) {
 }
 
 func (o WorkflowFilterAnyOf1) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -1817,3 +1818,5 @@ func (v *NullableWorkflowFilterAnyOf1) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

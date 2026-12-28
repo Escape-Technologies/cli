@@ -21,8 +21,8 @@ var _ MappedNullable = &GetScanEventsOverTime200Response{}
 // GetScanEventsOverTime200Response struct for GetScanEventsOverTime200Response
 type GetScanEventsOverTime200Response struct {
 	// The scan ID the series belongs to
-	ScanId               string                        `json:"scanId"`
-	Data                 []ScanStatisticsEventOverTime `json:"data"`
+	ScanId string `json:"scanId"`
+	Data []ScanStatisticsEventOverTime `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,7 +96,7 @@ func (o *GetScanEventsOverTime200Response) SetData(v []ScanStatisticsEventOverTi
 }
 
 func (o GetScanEventsOverTime200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -129,10 +129,10 @@ func (o *GetScanEventsOverTime200Response) UnmarshalJSON(data []byte) (err error
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -194,3 +194,5 @@ func (v *NullableGetScanEventsOverTime200Response) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -22,15 +22,15 @@ type UpdateViewRequest struct {
 	// The new name of the view
 	Name *string `json:"name,omitempty"`
 	// The new filters of the view. Pass null to clear them.
-	Filters map[string]interface{} `json:"filters,omitempty"`
+	Filters map[string]*interface{} `json:"filters,omitempty"`
 	// The new widget IDs of the view. Pass null to clear them.
 	Widgets []string `json:"widgets,omitempty"`
 	// The new column IDs of the view. Pass null to clear them.
 	Columns []string `json:"columns,omitempty"`
 	// The new group-by keys of the view. Pass null to clear them.
-	GroupBy              []string        `json:"groupBy,omitempty"`
-	Sort                 *ViewSortInput2 `json:"sort,omitempty"`
-	GroupSort            *ViewSortInput3 `json:"groupSort,omitempty"`
+	GroupBy []string `json:"groupBy,omitempty"`
+	Sort *ViewSortInput `json:"sort,omitempty"`
+	GroupSort *ViewSortInput `json:"groupSort,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -86,9 +86,9 @@ func (o *UpdateViewRequest) SetName(v string) {
 }
 
 // GetFilters returns the Filters field value if set, zero value otherwise.
-func (o *UpdateViewRequest) GetFilters() map[string]interface{} {
+func (o *UpdateViewRequest) GetFilters() map[string]*interface{} {
 	if o == nil || IsNil(o.Filters) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Filters
@@ -96,9 +96,9 @@ func (o *UpdateViewRequest) GetFilters() map[string]interface{} {
 
 // GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateViewRequest) GetFiltersOk() (map[string]interface{}, bool) {
+func (o *UpdateViewRequest) GetFiltersOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Filters) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Filters, true
 }
@@ -112,8 +112,8 @@ func (o *UpdateViewRequest) HasFilters() bool {
 	return false
 }
 
-// SetFilters gets a reference to the given map[string]interface{} and assigns it to the Filters field.
-func (o *UpdateViewRequest) SetFilters(v map[string]interface{}) {
+// SetFilters gets a reference to the given map[string]*interface{} and assigns it to the Filters field.
+func (o *UpdateViewRequest) SetFilters(v map[string]*interface{}) {
 	o.Filters = v
 }
 
@@ -214,9 +214,9 @@ func (o *UpdateViewRequest) SetGroupBy(v []string) {
 }
 
 // GetSort returns the Sort field value if set, zero value otherwise.
-func (o *UpdateViewRequest) GetSort() ViewSortInput2 {
+func (o *UpdateViewRequest) GetSort() ViewSortInput {
 	if o == nil || IsNil(o.Sort) {
-		var ret ViewSortInput2
+		var ret ViewSortInput
 		return ret
 	}
 	return *o.Sort
@@ -224,7 +224,7 @@ func (o *UpdateViewRequest) GetSort() ViewSortInput2 {
 
 // GetSortOk returns a tuple with the Sort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateViewRequest) GetSortOk() (*ViewSortInput2, bool) {
+func (o *UpdateViewRequest) GetSortOk() (*ViewSortInput, bool) {
 	if o == nil || IsNil(o.Sort) {
 		return nil, false
 	}
@@ -240,15 +240,15 @@ func (o *UpdateViewRequest) HasSort() bool {
 	return false
 }
 
-// SetSort gets a reference to the given ViewSortInput2 and assigns it to the Sort field.
-func (o *UpdateViewRequest) SetSort(v ViewSortInput2) {
+// SetSort gets a reference to the given ViewSortInput and assigns it to the Sort field.
+func (o *UpdateViewRequest) SetSort(v ViewSortInput) {
 	o.Sort = &v
 }
 
 // GetGroupSort returns the GroupSort field value if set, zero value otherwise.
-func (o *UpdateViewRequest) GetGroupSort() ViewSortInput3 {
+func (o *UpdateViewRequest) GetGroupSort() ViewSortInput {
 	if o == nil || IsNil(o.GroupSort) {
-		var ret ViewSortInput3
+		var ret ViewSortInput
 		return ret
 	}
 	return *o.GroupSort
@@ -256,7 +256,7 @@ func (o *UpdateViewRequest) GetGroupSort() ViewSortInput3 {
 
 // GetGroupSortOk returns a tuple with the GroupSort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *UpdateViewRequest) GetGroupSortOk() (*ViewSortInput3, bool) {
+func (o *UpdateViewRequest) GetGroupSortOk() (*ViewSortInput, bool) {
 	if o == nil || IsNil(o.GroupSort) {
 		return nil, false
 	}
@@ -272,13 +272,13 @@ func (o *UpdateViewRequest) HasGroupSort() bool {
 	return false
 }
 
-// SetGroupSort gets a reference to the given ViewSortInput3 and assigns it to the GroupSort field.
-func (o *UpdateViewRequest) SetGroupSort(v ViewSortInput3) {
+// SetGroupSort gets a reference to the given ViewSortInput and assigns it to the GroupSort field.
+func (o *UpdateViewRequest) SetGroupSort(v ViewSortInput) {
 	o.GroupSort = &v
 }
 
 func (o UpdateViewRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -378,3 +378,5 @@ func (v *NullableUpdateViewRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

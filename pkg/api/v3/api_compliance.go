@@ -19,14 +19,15 @@ import (
 	"strings"
 )
 
+
 // ComplianceAPIService ComplianceAPI service
 type ComplianceAPIService service
 
 type ApiGetCompliancePerApplicationRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ComplianceAPIService
-	cursor     *string
-	size       *int
+	cursor *string
+	size *int
 	profileIds *string
 }
 
@@ -57,25 +58,24 @@ GetCompliancePerApplication Get compliance statistics per application
 
 Get compliance statistics (failed/total items per framework) for each application. Optionally filter by profile IDs.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetCompliancePerApplicationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetCompliancePerApplicationRequest
 */
 func (a *ComplianceAPIService) GetCompliancePerApplication(ctx context.Context) ApiGetCompliancePerApplicationRequest {
 	return ApiGetCompliancePerApplicationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetCompliancePerApplication200Response
+//  @return GetCompliancePerApplication200Response
 func (a *ComplianceAPIService) GetCompliancePerApplicationExecute(r ApiGetCompliancePerApplicationRequest) (*GetCompliancePerApplication200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetCompliancePerApplication200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetCompliancePerApplication200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComplianceAPIService.GetCompliancePerApplication")
@@ -94,9 +94,6 @@ func (a *ComplianceAPIService) GetCompliancePerApplicationExecute(r ApiGetCompli
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.profileIds != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "profileIds", r.profileIds, "form", "")
@@ -161,8 +158,8 @@ func (a *ComplianceAPIService) GetCompliancePerApplicationExecute(r ApiGetCompli
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -180,7 +177,7 @@ func (a *ComplianceAPIService) GetCompliancePerApplicationExecute(r ApiGetCompli
 }
 
 type ApiGetCompliancePostureRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ComplianceAPIService
 }
 
@@ -193,25 +190,24 @@ GetCompliancePosture Get organization compliance posture
 
 Get the compliance posture for all frameworks at the organization level, including enabled status and the security tests mapped to each compliance item.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetCompliancePostureRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetCompliancePostureRequest
 */
 func (a *ComplianceAPIService) GetCompliancePosture(ctx context.Context) ApiGetCompliancePostureRequest {
 	return ApiGetCompliancePostureRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetCompliancePosture200Response
+//  @return GetCompliancePosture200Response
 func (a *ComplianceAPIService) GetCompliancePostureExecute(r ApiGetCompliancePostureRequest) (*GetCompliancePosture200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetCompliancePosture200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetCompliancePosture200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComplianceAPIService.GetCompliancePosture")
@@ -294,7 +290,7 @@ func (a *ComplianceAPIService) GetCompliancePostureExecute(r ApiGetCompliancePos
 }
 
 type ApiGetEnabledCompliancesRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ComplianceAPIService
 }
 
@@ -307,25 +303,24 @@ GetEnabledCompliances Get enabled compliance frameworks
 
 Get the list of compliance frameworks enabled for the organization.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetEnabledCompliancesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetEnabledCompliancesRequest
 */
 func (a *ComplianceAPIService) GetEnabledCompliances(ctx context.Context) ApiGetEnabledCompliancesRequest {
 	return ApiGetEnabledCompliancesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetEnabledCompliances200Response
+//  @return GetEnabledCompliances200Response
 func (a *ComplianceAPIService) GetEnabledCompliancesExecute(r ApiGetEnabledCompliancesRequest) (*GetEnabledCompliances200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetEnabledCompliances200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetEnabledCompliances200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComplianceAPIService.GetEnabledCompliances")
@@ -408,9 +403,9 @@ func (a *ComplianceAPIService) GetEnabledCompliancesExecute(r ApiGetEnabledCompl
 }
 
 type ApiGetScanComplianceRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ComplianceAPIService
-	scanId     string
+	scanId string
 }
 
 func (r ApiGetScanComplianceRequest) Execute() (*GetScanCompliance200Response, *http.Response, error) {
@@ -422,27 +417,26 @@ GetScanCompliance Get scan compliance posture
 
 Get the compliance posture for a scan: per-framework enabled status and the list of failed compliance items.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param scanId The scan ID
-	@return ApiGetScanComplianceRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param scanId The scan ID
+ @return ApiGetScanComplianceRequest
 */
 func (a *ComplianceAPIService) GetScanCompliance(ctx context.Context, scanId string) ApiGetScanComplianceRequest {
 	return ApiGetScanComplianceRequest{
 		ApiService: a,
-		ctx:        ctx,
-		scanId:     scanId,
+		ctx: ctx,
+		scanId: scanId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetScanCompliance200Response
+//  @return GetScanCompliance200Response
 func (a *ComplianceAPIService) GetScanComplianceExecute(r ApiGetScanComplianceRequest) (*GetScanCompliance200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetScanCompliance200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetScanCompliance200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComplianceAPIService.GetScanCompliance")
@@ -517,8 +511,8 @@ func (a *ComplianceAPIService) GetScanComplianceExecute(r ApiGetScanComplianceRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -536,8 +530,8 @@ func (a *ComplianceAPIService) GetScanComplianceExecute(r ApiGetScanComplianceRe
 }
 
 type ApiUpdateEnabledCompliancesRequest struct {
-	ctx                             context.Context
-	ApiService                      *ComplianceAPIService
+	ctx context.Context
+	ApiService *ComplianceAPIService
 	updateEnabledCompliancesRequest *UpdateEnabledCompliancesRequest
 }
 
@@ -557,25 +551,24 @@ Enable or disable compliance frameworks for the organization. Requires admin per
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiUpdateEnabledCompliancesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiUpdateEnabledCompliancesRequest
 */
 func (a *ComplianceAPIService) UpdateEnabledCompliances(ctx context.Context) ApiUpdateEnabledCompliancesRequest {
 	return ApiUpdateEnabledCompliancesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetEnabledCompliances200Response
+//  @return GetEnabledCompliances200Response
 func (a *ComplianceAPIService) UpdateEnabledCompliancesExecute(r ApiUpdateEnabledCompliancesRequest) (*GetEnabledCompliances200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetEnabledCompliances200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetEnabledCompliances200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ComplianceAPIService.UpdateEnabledCompliances")
@@ -651,8 +644,8 @@ func (a *ComplianceAPIService) UpdateEnabledCompliancesExecute(r ApiUpdateEnable
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -662,8 +655,8 @@ func (a *ComplianceAPIService) UpdateEnabledCompliancesExecute(r ApiUpdateEnable
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

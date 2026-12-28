@@ -20,19 +20,19 @@ var _ MappedNullable = &JobSummary{}
 
 // JobSummary Job status for list views.
 type JobSummary struct {
-	Id          string                                  `json:"id"`
-	Status      ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
-	Kind        ENUMPROPERTIESDATAITEMSPROPERTIESKIND   `json:"kind"`
-	Name        *string                                 `json:"name,omitempty"`
-	CreatedAt   string                                  `json:"createdAt"`
-	ScheduledAt *string                                 `json:"scheduledAt,omitempty"`
-	TriggeredAt *string                                 `json:"triggeredAt,omitempty"`
-	CompletedAt *string                                 `json:"completedAt,omitempty"`
-	Error       *JobSummaryError                        `json:"error,omitempty"`
+	Id string `json:"id"`
+	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
+	Kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
+	Name *string `json:"name,omitempty"`
+	CreatedAt string `json:"createdAt"`
+	ScheduledAt *string `json:"scheduledAt,omitempty"`
+	TriggeredAt *string `json:"triggeredAt,omitempty"`
+	CompletedAt *string `json:"completedAt,omitempty"`
+	Error *JobSummaryError `json:"error,omitempty"`
 	// Why the job was triggered.
-	Reason               *string  `json:"reason,omitempty"`
-	Retries              int      `json:"retries"`
-	RetriedAt            []string `json:"retriedAt"`
+	Reason *string `json:"reason,omitempty"`
+	Retries int `json:"retries"`
+	RetriedAt []string `json:"retriedAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -398,7 +398,7 @@ func (o *JobSummary) SetRetriedAt(v []string) {
 }
 
 func (o JobSummary) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -457,10 +457,10 @@ func (o *JobSummary) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -532,3 +532,5 @@ func (v *NullableJobSummary) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

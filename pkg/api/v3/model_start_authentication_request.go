@@ -22,10 +22,10 @@ type StartAuthenticationRequest struct {
 	// Profile whose saved configuration is used as the baseline. When omitted, `authentication` must be provided.
 	ProfileId *string `json:"profileId,omitempty"`
 	// Authentication object to validate. When `profileId` is also set, this replaces the profile saved authentication.
-	Authentication map[string]interface{} `json:"authentication,omitempty"`
+	Authentication map[string]*interface{} `json:"authentication,omitempty"`
 	// Force a specific Escape or private location (proxy) for this check
-	ProxyId              *string                         `json:"proxyId,omitempty"`
-	DefaultProxyType     *ENUMPROPERTIESDEFAULTPROXYTYPE `json:"defaultProxyType,omitempty"`
+	ProxyId *string `json:"proxyId,omitempty"`
+	DefaultProxyType *ENUMPROPERTIESDEFAULTPROXYTYPE `json:"defaultProxyType,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -81,9 +81,9 @@ func (o *StartAuthenticationRequest) SetProfileId(v string) {
 }
 
 // GetAuthentication returns the Authentication field value if set, zero value otherwise.
-func (o *StartAuthenticationRequest) GetAuthentication() map[string]interface{} {
+func (o *StartAuthenticationRequest) GetAuthentication() map[string]*interface{} {
 	if o == nil || IsNil(o.Authentication) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Authentication
@@ -91,9 +91,9 @@ func (o *StartAuthenticationRequest) GetAuthentication() map[string]interface{} 
 
 // GetAuthenticationOk returns a tuple with the Authentication field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StartAuthenticationRequest) GetAuthenticationOk() (map[string]interface{}, bool) {
+func (o *StartAuthenticationRequest) GetAuthenticationOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Authentication) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Authentication, true
 }
@@ -107,8 +107,8 @@ func (o *StartAuthenticationRequest) HasAuthentication() bool {
 	return false
 }
 
-// SetAuthentication gets a reference to the given map[string]interface{} and assigns it to the Authentication field.
-func (o *StartAuthenticationRequest) SetAuthentication(v map[string]interface{}) {
+// SetAuthentication gets a reference to the given map[string]*interface{} and assigns it to the Authentication field.
+func (o *StartAuthenticationRequest) SetAuthentication(v map[string]*interface{}) {
 	o.Authentication = v
 }
 
@@ -177,7 +177,7 @@ func (o *StartAuthenticationRequest) SetDefaultProxyType(v ENUMPROPERTIESDEFAULT
 }
 
 func (o StartAuthenticationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -265,3 +265,5 @@ func (v *NullableStartAuthenticationRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

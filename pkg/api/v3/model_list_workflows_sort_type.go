@@ -21,7 +21,7 @@ type ListWorkflowsSortType string
 // List of ListWorkflowsSortType
 const (
 	LISTWORKFLOWSSORTTYPE_CREATED_AT ListWorkflowsSortType = "CREATED_AT"
-	LISTWORKFLOWSSORTTYPE_NAME       ListWorkflowsSortType = "NAME"
+	LISTWORKFLOWSSORTTYPE_NAME ListWorkflowsSortType = "NAME"
 )
 
 // All allowed values of ListWorkflowsSortType enum
@@ -108,3 +108,4 @@ func (v *NullableListWorkflowsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

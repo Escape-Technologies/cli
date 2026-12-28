@@ -21,15 +21,16 @@ var _ MappedNullable = &GetValidation200Response{}
 // GetValidation200Response struct for GetValidation200Response
 type GetValidation200Response struct {
 	// Identifier of this validation
-	Id     string               `json:"id"`
+	Id string `json:"id"`
 	Status ENUMPROPERTIESSTATUS `json:"status"`
 	// Approximate progress between 0 and 1 while the validation is running
 	ProgressRatio float32 `json:"progressRatio"`
 	// When the validation was started
-	CreatedAt string      `json:"createdAt"`
-	Output    interface{} `json:"output,omitempty"`
+	CreatedAt string `json:"createdAt"`
+	// Null while the validation is running. When FINISHED, contains the validation result (reachable assets, authentication results, etc.)
+	Output interface{} `json:"output,omitempty"`
 	// Chronological messages from the validation, including errors
-	Events               []ValidationEvent `json:"events"`
+	Events []ValidationEvent `json:"events"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -211,7 +212,7 @@ func (o *GetValidation200Response) SetEvents(v []ValidationEvent) {
 }
 
 func (o GetValidation200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -253,10 +254,10 @@ func (o *GetValidation200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -322,3 +323,5 @@ func (v *NullableGetValidation200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

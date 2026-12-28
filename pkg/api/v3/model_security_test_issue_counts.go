@@ -29,7 +29,7 @@ type SecurityTestIssueCounts struct {
 	// Number of open LOW issues for this test
 	Low int `json:"low"`
 	// Number of open INFO issues for this test
-	Info                 int `json:"info"`
+	Info int `json:"info"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -178,7 +178,7 @@ func (o *SecurityTestIssueCounts) SetInfo(v int) {
 }
 
 func (o SecurityTestIssueCounts) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -217,10 +217,10 @@ func (o *SecurityTestIssueCounts) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -285,3 +285,5 @@ func (v *NullableSecurityTestIssueCounts) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

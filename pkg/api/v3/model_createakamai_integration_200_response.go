@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the CreateakamaiIntegration200Response type satisfies the MappedNullable interface at compile time
@@ -36,22 +36,24 @@ type CreateakamaiIntegration200Response struct {
 	// The date and time the integration was last validated
 	LastValidationAt *time.Time `json:"lastValidationAt,omitempty"`
 	// The date and time the integration was invalidated
-	InvalidatedAt *time.Time                            `json:"invalidatedAt,omitempty"`
-	Kind          ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
+	InvalidatedAt *time.Time `json:"invalidatedAt,omitempty"`
+	Kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
 	// Whether the integration is valid
 	Valid bool `json:"valid"`
 	// The validation errors of the integration
 	ValidationErrors []string `json:"validationErrors"`
 	// Named setup / health checks for this integration
-	Checks     []CreateakamaiIntegration200ResponseChecksInner `json:"checks"`
-	Parameters interface{}                                     `json:"parameters,omitempty"`
-	Meta       interface{}                                     `json:"meta,omitempty"`
+	Checks []CreateakamaiIntegration200ResponseChecksInner `json:"checks"`
+	// The non-secret parameters of the integration. Credential values (tokens, secrets, passwords, API keys) are redacted with `[REDACTED]`.
+	Parameters interface{} `json:"parameters,omitempty"`
+	// Non-secret metadata attached to the integration
+	Meta interface{} `json:"meta,omitempty"`
 	// The id of the organization the integration belongs to
 	OrganizationId string `json:"organizationId"`
 	// The projects of the integration
 	Projects []ListProjects200ResponseDataInner `json:"projects"`
 	// The tags of the integration
-	Tags     []TagDetail       `json:"tags"`
+	Tags []TagDetail `json:"tags"`
 	Location *LocationDetailed `json:"location,omitempty"`
 	// The id of the location used by the integration
 	ProxyId *string `json:"proxyId,omitempty"`
@@ -60,7 +62,7 @@ type CreateakamaiIntegration200Response struct {
 	// Deprecated
 	Proxy *LocationDetailed1 `json:"proxy,omitempty"`
 	// Deprecated
-	LastWorkflow         *CreateakamaiIntegration200ResponseLastWorkflow `json:"lastWorkflow,omitempty"`
+	LastWorkflow *CreateakamaiIntegration200ResponseLastWorkflow `json:"lastWorkflow,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -722,7 +724,7 @@ func (o *CreateakamaiIntegration200Response) SetLastWorkflow(v CreateakamaiInteg
 }
 
 func (o CreateakamaiIntegration200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -806,10 +808,10 @@ func (o *CreateakamaiIntegration200Response) UnmarshalJSON(data []byte) (err err
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -891,3 +893,5 @@ func (v *NullableCreateakamaiIntegration200Response) UnmarshalJSON(src []byte) e
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

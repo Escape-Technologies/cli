@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the StartValidationRequestAssetOneOf type satisfies the MappedNullable interface at compile time
@@ -20,27 +21,75 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf{}
 
 // StartValidationRequestAssetOneOf struct for StartValidationRequestAssetOneOf
 type StartValidationRequestAssetOneOf struct {
-	AssetClass           ENUMHOST                                  `json:"asset_class"`
-	ExtraMetadata        map[string]interface{}                    `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key      *string                                   `json:"screenshot_s3_key,omitempty"`
-	Parents              []CreateAssetDNSRequestParentsInner       `json:"parents,omitempty"`
-	Childrens            []CreateAssetDNSRequestParentsInner       `json:"childrens,omitempty"`
-	AssetType            ENUMDNS                                   `json:"asset_type"`
-	Address              string                                    `json:"address"`
-	Favicon              *string                                   `json:"favicon,omitempty"`
-	OpenPorts            []CreateAssetDNSRequestOpenPortsInner     `json:"open_ports,omitempty"`
-	PortsInsights        []float32                                 `json:"ports_insights,omitempty"`
-	PathsInsights        []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
-	Private              *bool                                     `json:"private,omitempty"`
-	ThirdParty           *ENUMPROPERTIESTHIRDPARTY                 `json:"third_party,omitempty"`
-	DnsRecords           []CreateAssetDNSRequestDnsRecordsInner    `json:"dns_records,omitempty"`
-	Ips                  []string                                  `json:"ips,omitempty"`
-	RegionCountryCodes   []string                                  `json:"region_country_codes,omitempty"`
-	Registrar            *string                                   `json:"registrar,omitempty"`
+	AssetClass ENUMHOST `json:"asset_class"`
+	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
+	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	AssetType ENUMDNS `json:"asset_type"`
+	Address string `json:"address"`
+	Favicon *string `json:"favicon,omitempty"`
+	OpenPorts []CreateAssetDNSRequestOpenPortsInner `json:"open_ports,omitempty"`
+	PortsInsights []float32 `json:"ports_insights,omitempty"`
+	PathsInsights []CreateAssetDNSRequestPathsInsightsInner `json:"paths_insights,omitempty"`
+	Private *bool `json:"private,omitempty"`
+	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
+	DnsRecords []CreateAssetDNSRequestDnsRecordsInner `json:"dns_records,omitempty"`
+	Ips []string `json:"ips,omitempty"`
+	RegionCountryCodes []string `json:"region_country_codes,omitempty"`
+	Registrar *string `json:"registrar,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _StartValidationRequestAssetOneOf StartValidationRequestAssetOneOf
+
+func (o *StartValidationRequestAssetOneOf) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		AssetClass json.RawMessage `json:"asset_class"`
+		AssetType json.RawMessage `json:"asset_type"`
+		ThirdParty json.RawMessage `json:"third_party,omitempty"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.AssetClass; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "asset_class")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "HOST" {
+			return fmt.Errorf("invalid value %q for property %s", value, "asset_class")
+		}
+	}
+	if raw := fields.AssetType; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "asset_type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "DNS" {
+			return fmt.Errorf("invalid value %q for property %s", value, "asset_type")
+		}
+	}
+	if raw := fields.ThirdParty; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "third_party")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "ADMINER" && value != "AIRFLOW" && value != "APIGEE" && value != "BACULA" && value != "BAREOS" && value != "CONFLUENCE" && value != "DOVECOT" && value != "DRONE" && value != "ELK_STACK" && value != "FREEAPI" && value != "GHOST" && value != "GITEA" && value != "GITHUB" && value != "GITLAB" && value != "GLUU_SERVER" && value != "GRAFANA" && value != "JENKINS" && value != "JIRA" && value != "KEYCLOAK" && value != "LEMONLDAP" && value != "MAILCOW" && value != "MATTERMOST" && value != "METABASE" && value != "MONGODB" && value != "MYSQL" && value != "NEXTCLOUD" && value != "OPENVPN" && value != "OWNCLOUD" && value != "PHP" && value != "PORTAINER" && value != "POSTFIX" && value != "POSTGRESQL" && value != "PROMETHEUS" && value != "RANCHER" && value != "REDMINE" && value != "RESTIC" && value != "ROCKET_CHAT" && value != "SEAFILE" && value != "SENTRY" && value != "SONAR" && value != "SPLUNK" && value != "TAIGA" && value != "TEAMCITY" && value != "VAULT" && value != "WIREGUARD" && value != "WORDPRESS" && value != "ZULIP" {
+			return fmt.Errorf("invalid value %q for property %s", value, "third_party")
+		}
+	}
+	return nil
+}
 
 // NewStartValidationRequestAssetOneOf instantiates a new StartValidationRequestAssetOneOf object
 // This constructor will assign default values to properties that have it defined,
@@ -87,9 +136,9 @@ func (o *StartValidationRequestAssetOneOf) SetAssetClass(v ENUMHOST) {
 }
 
 // GetExtraMetadata returns the ExtraMetadata field value if set, zero value otherwise.
-func (o *StartValidationRequestAssetOneOf) GetExtraMetadata() map[string]interface{} {
+func (o *StartValidationRequestAssetOneOf) GetExtraMetadata() map[string]*interface{} {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.ExtraMetadata
@@ -97,9 +146,9 @@ func (o *StartValidationRequestAssetOneOf) GetExtraMetadata() map[string]interfa
 
 // GetExtraMetadataOk returns a tuple with the ExtraMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StartValidationRequestAssetOneOf) GetExtraMetadataOk() (map[string]interface{}, bool) {
+func (o *StartValidationRequestAssetOneOf) GetExtraMetadataOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.ExtraMetadata, true
 }
@@ -113,8 +162,8 @@ func (o *StartValidationRequestAssetOneOf) HasExtraMetadata() bool {
 	return false
 }
 
-// SetExtraMetadata gets a reference to the given map[string]interface{} and assigns it to the ExtraMetadata field.
-func (o *StartValidationRequestAssetOneOf) SetExtraMetadata(v map[string]interface{}) {
+// SetExtraMetadata gets a reference to the given map[string]*interface{} and assigns it to the ExtraMetadata field.
+func (o *StartValidationRequestAssetOneOf) SetExtraMetadata(v map[string]*interface{}) {
 	o.ExtraMetadata = v
 }
 
@@ -583,7 +632,7 @@ func (o *StartValidationRequestAssetOneOf) SetRegistrar(v string) {
 }
 
 func (o StartValidationRequestAssetOneOf) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -646,6 +695,9 @@ func (o StartValidationRequestAssetOneOf) ToMap() (map[string]interface{}, error
 }
 
 func (o *StartValidationRequestAssetOneOf) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -660,11 +712,22 @@ func (o *StartValidationRequestAssetOneOf) UnmarshalJSON(data []byte) (err error
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -740,3 +803,5 @@ func (v *NullableStartValidationRequestAssetOneOf) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

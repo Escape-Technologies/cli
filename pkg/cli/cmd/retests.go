@@ -732,13 +732,14 @@ func applyRetestScalarFilters(filter *v3.StartRetestRequestFilter, input startRe
 }
 
 // parseDnfFilter parses the --dnf flag into the JSON object the API expects.
-func parseDnfFilter(value string) (map[string]interface{}, error) {
+// The generated request model types free-form map values as *interface{}.
+func parseDnfFilter(value string) (map[string]*interface{}, error) {
 	trimmed := strings.TrimSpace(value)
 	if trimmed == "" {
 		return nil, errors.New("--dnf must be a JSON object")
 	}
 
-	var dnf map[string]interface{}
+	var dnf map[string]*interface{}
 	if err := json.Unmarshal([]byte(trimmed), &dnf); err != nil {
 		return nil, fmt.Errorf("invalid --dnf JSON: %w", err)
 	}

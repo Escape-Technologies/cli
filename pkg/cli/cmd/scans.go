@@ -153,10 +153,10 @@ ID                                      PROFILE ID                              
 		// still prints the scan array, so -o schema has to match that shape.
 		// MCP always pages and keeps Page in CommandSchemaRegistry.
 		if singlePageRequested(cmd) {
-			if out.Schema(Page[v3.ScanSummarized2]{}) {
+			if out.Schema(Page[v3.ScanSummarized1]{}) {
 				return nil
 			}
-		} else if out.Schema([]v3.ScanSummarized2{}) {
+		} else if out.Schema([]v3.ScanSummarized1{}) {
 			return nil
 		}
 
@@ -185,7 +185,7 @@ ID                                      PROFILE ID                              
 		}
 		// --size or --cursor is one page. --limit only caps the full walk.
 		if singlePageRequested(cmd) {
-			if err := runPagedList(cmd, scanListPage, func(ctx context.Context, cursor string, size int) ([]v3.ScanSummarized2, *string, int, error) {
+			if err := runPagedList(cmd, scanListPage, func(ctx context.Context, cursor string, size int) ([]v3.ScanSummarized1, *string, int, error) {
 				return escape.ListScans(ctx, cursor, filters, size)
 			}, scanSummariesTable); err != nil {
 				return fmt.Errorf("unable to list scans: %w", err)
@@ -214,7 +214,7 @@ ID                                      PROFILE ID                              
 	},
 }
 
-func scanSummariesTable(scans []v3.ScanSummarized2) []string {
+func scanSummariesTable(scans []v3.ScanSummarized1) []string {
 	res := []string{"ID\tPROFILE ID\tASSET ID\tCREATED AT\tKIND\tSTATUS\tPROGRESS\tLINK"}
 	for _, scan := range scans {
 		res = append(res, fmt.Sprintf("%s\t%s\t%s\t%s\t%s\t%s\t%f\t%s", scan.GetId(), scan.GetProfileId(), scan.GetAssetId(), scan.GetCreatedAt(), scan.GetKind(), scan.GetStatus(), scan.GetProgressRatio(), scan.GetLinks().ScanIssues))
@@ -1460,8 +1460,8 @@ func fetchAllScans(
 	filters *escape.ListScansFilters,
 	limit int,
 	progress bool,
-) ([]v3.ScanSummarized2, error) {
-	var allScans []v3.ScanSummarized2
+) ([]v3.ScanSummarized1, error) {
+	var allScans []v3.ScanSummarized1
 	next := ""
 	page := 0
 	for {

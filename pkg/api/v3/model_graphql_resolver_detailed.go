@@ -31,19 +31,19 @@ type GraphqlResolverDetailed struct {
 	// The name of the graphql resolver
 	Name string `json:"name"`
 	// The parameters of the graphql resolver
-	Parameters map[string]string `json:"parameters,omitempty"`
+	Parameters *map[string]string `json:"parameters,omitempty"`
 	// The request count for this resolver
 	RequestCount float32 `json:"requestCount"`
 	// Mean duration for this resolver in milliseconds, when available
-	MeanDuration *float32                                    `json:"meanDuration,omitempty"`
-	Coverage     *ENUMPROPERTIESISSUEPROPERTIESCOVERAGEITEMS `json:"coverage,omitempty"`
+	MeanDuration *float32 `json:"meanDuration,omitempty"`
+	Coverage *ENUMPROPERTIESISSUEPROPERTIESCOVERAGEITEMS `json:"coverage,omitempty"`
 	// Per-user or per-session coverage breakdown when available
 	CoverageByUser []CoverageByUserEntry `json:"coverageByUser,omitempty"`
 	// GraphQL parent type (query, mutation, or subscription)
 	Parent string `json:"parent"`
 	// The return type of the graphql resolver
-	ReturnType           *string                                                   `json:"returnType,omitempty"`
-	Source               ENUMPROPERTIESDATAITEMSPROPERTIESAPIROUTEPROPERTIESSOURCE `json:"source"`
+	ReturnType *string `json:"returnType,omitempty"`
+	Source ENUMPROPERTIESDATAITEMSPROPERTIESAPIROUTEPROPERTIESSOURCE `json:"source"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -200,14 +200,14 @@ func (o *GraphqlResolverDetailed) GetParameters() map[string]string {
 		var ret map[string]string
 		return ret
 	}
-	return o.Parameters
+	return *o.Parameters
 }
 
 // GetParametersOk returns a tuple with the Parameters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GraphqlResolverDetailed) GetParametersOk() (map[string]string, bool) {
+func (o *GraphqlResolverDetailed) GetParametersOk() (*map[string]string, bool) {
 	if o == nil || IsNil(o.Parameters) {
-		return map[string]string{}, false
+		return nil, false
 	}
 	return o.Parameters, true
 }
@@ -223,7 +223,7 @@ func (o *GraphqlResolverDetailed) HasParameters() bool {
 
 // SetParameters gets a reference to the given map[string]string and assigns it to the Parameters field.
 func (o *GraphqlResolverDetailed) SetParameters(v map[string]string) {
-	o.Parameters = v
+	o.Parameters = &v
 }
 
 // GetRequestCount returns the RequestCount field value
@@ -427,7 +427,7 @@ func (o *GraphqlResolverDetailed) SetSource(v ENUMPROPERTIESDATAITEMSPROPERTIESA
 }
 
 func (o GraphqlResolverDetailed) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -487,10 +487,10 @@ func (o *GraphqlResolverDetailed) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -563,3 +563,5 @@ func (v *NullableGraphqlResolverDetailed) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

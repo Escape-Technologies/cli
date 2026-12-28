@@ -20,9 +20,9 @@ var _ MappedNullable = &ListScanScenarios200Response{}
 
 // ListScanScenarios200Response struct for ListScanScenarios200Response
 type ListScanScenarios200Response struct {
-	NextCursor           *string           `json:"nextCursor,omitempty"`
-	TotalCount           *int              `json:"totalCount,omitempty"`
-	Data                 []PentestScenario `json:"data"`
+	NextCursor *string `json:"nextCursor,omitempty"`
+	TotalCount *int `json:"totalCount,omitempty"`
+	Data []PentestScenario `json:"data"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -139,7 +139,7 @@ func (o *ListScanScenarios200Response) SetData(v []PentestScenario) {
 }
 
 func (o ListScanScenarios200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -176,10 +176,10 @@ func (o *ListScanScenarios200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -242,3 +242,5 @@ func (v *NullableListScanScenarios200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

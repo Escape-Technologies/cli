@@ -143,7 +143,7 @@ func ListAssets(ctx context.Context, next string, filters *ListAssetsFilters, si
 }
 
 // GetAsset gets an asset by ID
-func GetAsset(ctx context.Context, id string) (*v3.AssetDetailed1, error) {
+func GetAsset(ctx context.Context, id string) (*v3.AssetDetailed, error) {
 	client, err := newAPIV3Client()
 	if err != nil {
 		return nil, fmt.Errorf("unable to init client: %w", err)

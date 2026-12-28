@@ -85,7 +85,7 @@ func TestFormatAssetTechnology(t *testing.T) {
 func TestFormatAssetPorts(t *testing.T) {
 	t.Parallel()
 
-	asset := &v3.AssetDetailed1{
+	asset := &v3.AssetDetailed{
 		Host: &v3.AssetHostDetailed{
 			Ports: []v3.AssetHostDetailedPortsInner{
 				{Port: 80, Protocols: []string{"tcp"}},
@@ -98,7 +98,7 @@ func TestFormatAssetPorts(t *testing.T) {
 		t.Fatalf("ports = %q, want %q", got, want)
 	}
 
-	if got := formatAssetPorts(&v3.AssetDetailed1{}); got != "" {
+	if got := formatAssetPorts(&v3.AssetDetailed{}); got != "" {
 		t.Fatalf("hostless ports = %q", got)
 	}
 }

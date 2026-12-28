@@ -20,9 +20,9 @@ type ListViewIssuesSortType string
 
 // List of ListViewIssuesSortType
 const (
-	LISTVIEWISSUESSORTTYPE_ASSET     ListViewIssuesSortType = "ASSET"
+	LISTVIEWISSUESSORTTYPE_ASSET ListViewIssuesSortType = "ASSET"
 	LISTVIEWISSUESSORTTYPE_LAST_SEEN ListViewIssuesSortType = "LAST_SEEN"
-	LISTVIEWISSUESSORTTYPE_SEVERITY  ListViewIssuesSortType = "SEVERITY"
+	LISTVIEWISSUESSORTTYPE_SEVERITY ListViewIssuesSortType = "SEVERITY"
 )
 
 // All allowed values of ListViewIssuesSortType enum
@@ -110,3 +110,4 @@ func (v *NullableListViewIssuesSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

@@ -373,7 +373,7 @@ func formatAssetTechnology(technology *v3.AssetTechnologyDetailed) string {
 
 // formatAssetPorts renders a host's open ports as a single cell, e.g.
 // "80/tcp,443/tcp+udp". Empty for assets without a host or ports.
-func formatAssetPorts(asset *v3.AssetDetailed1) string {
+func formatAssetPorts(asset *v3.AssetDetailed) string {
 	host, ok := asset.GetHostOk()
 	if !ok {
 		return ""

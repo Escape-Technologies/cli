@@ -31,8 +31,8 @@ type GetProfile200Response struct {
 	// The date and time the profile was created
 	CreatedAt string `json:"createdAt"`
 	// The date and time the profile was updated
-	UpdatedAt string           `json:"updatedAt"`
-	Schedule  *ProfileSchedule `json:"schedule,omitempty"`
+	UpdatedAt string `json:"updatedAt"`
+	Schedule *ProfileSchedule `json:"schedule,omitempty"`
 	// Deprecated: use `schedule.cron` instead.
 	// Deprecated
 	Cron *string `json:"cron,omitempty"`
@@ -43,28 +43,28 @@ type GetProfile200Response struct {
 	// The coverage of the profile
 	Coverage *float32 `json:"coverage,omitempty"`
 	// Maximum scan duration in minutes.
-	MaxDurationMinutes *int                               `json:"maxDurationMinutes,omitempty"`
-	Configuration      GetProfile200ResponseConfiguration `json:"configuration"`
+	MaxDurationMinutes *int `json:"maxDurationMinutes,omitempty"`
+	Configuration GetProfile200ResponseConfiguration `json:"configuration"`
 	// Schema asset id derived from the first `extraAssets` entry with class SCHEMA, a request hint when the link is not yet visible in `extraAssets` (e.g. immediately after a mutation), or the legacy `assetSchemaId` while migration/backfill is incomplete.
 	SchemaAssetId *string `json:"schemaAssetId,omitempty"`
 	// Assets linked to the profile, including API schemas (`class === \"SCHEMA\"`). A profile can reference multiple schema assets; every schema is used by scans.
 	ExtraAssets []ProfileExtraAsset `json:"extraAssets"`
-	Asset       AssetDetailed       `json:"asset"`
+	Asset AssetDetailed `json:"asset"`
 	// The ID of the last scan of the profile
 	LastScanId *string `json:"lastScanId,omitempty"`
 	// The ID of the last successful scan of the profile
-	LastSuccessfulScanId *string        `json:"lastSuccessfulScanId,omitempty"`
-	LastScan             *ScanDetailed  `json:"lastScan,omitempty"`
-	LastSuccessfulScan   *ScanDetailed1 `json:"lastSuccessfulScan,omitempty"`
+	LastSuccessfulScanId *string `json:"lastSuccessfulScanId,omitempty"`
+	LastScan *ScanDetailed `json:"lastScan,omitempty"`
+	LastSuccessfulScan *ScanDetailed `json:"lastSuccessfulScan,omitempty"`
 	// Deprecated
-	LastResourceScan *ScanDetailed2 `json:"lastResourceScan,omitempty"`
+	LastResourceScan *ScanDetailed1 `json:"lastResourceScan,omitempty"`
 	// Deprecated
-	LastSuccessfulResourceScan *ScanDetailed3 `json:"lastSuccessfulResourceScan,omitempty"`
+	LastSuccessfulResourceScan *ScanDetailed1 `json:"lastSuccessfulResourceScan,omitempty"`
 	// The risks of the profile
-	Risks                []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks"`
-	Statistics           StatisticsDetailed                                           `json:"statistics"`
-	Pentest              *ProfilePentest                                              `json:"pentest,omitempty"`
-	Links                ProfileSummarizedLinks                                       `json:"links"`
+	Risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS `json:"risks"`
+	Statistics StatisticsDetailed `json:"statistics"`
+	Pentest *ProfilePentest `json:"pentest,omitempty"`
+	Links ProfileSummarizedLinks `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -639,9 +639,9 @@ func (o *GetProfile200Response) SetLastScan(v ScanDetailed) {
 }
 
 // GetLastSuccessfulScan returns the LastSuccessfulScan field value if set, zero value otherwise.
-func (o *GetProfile200Response) GetLastSuccessfulScan() ScanDetailed1 {
+func (o *GetProfile200Response) GetLastSuccessfulScan() ScanDetailed {
 	if o == nil || IsNil(o.LastSuccessfulScan) {
-		var ret ScanDetailed1
+		var ret ScanDetailed
 		return ret
 	}
 	return *o.LastSuccessfulScan
@@ -649,7 +649,7 @@ func (o *GetProfile200Response) GetLastSuccessfulScan() ScanDetailed1 {
 
 // GetLastSuccessfulScanOk returns a tuple with the LastSuccessfulScan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GetProfile200Response) GetLastSuccessfulScanOk() (*ScanDetailed1, bool) {
+func (o *GetProfile200Response) GetLastSuccessfulScanOk() (*ScanDetailed, bool) {
 	if o == nil || IsNil(o.LastSuccessfulScan) {
 		return nil, false
 	}
@@ -665,16 +665,16 @@ func (o *GetProfile200Response) HasLastSuccessfulScan() bool {
 	return false
 }
 
-// SetLastSuccessfulScan gets a reference to the given ScanDetailed1 and assigns it to the LastSuccessfulScan field.
-func (o *GetProfile200Response) SetLastSuccessfulScan(v ScanDetailed1) {
+// SetLastSuccessfulScan gets a reference to the given ScanDetailed and assigns it to the LastSuccessfulScan field.
+func (o *GetProfile200Response) SetLastSuccessfulScan(v ScanDetailed) {
 	o.LastSuccessfulScan = &v
 }
 
 // GetLastResourceScan returns the LastResourceScan field value if set, zero value otherwise.
 // Deprecated
-func (o *GetProfile200Response) GetLastResourceScan() ScanDetailed2 {
+func (o *GetProfile200Response) GetLastResourceScan() ScanDetailed1 {
 	if o == nil || IsNil(o.LastResourceScan) {
-		var ret ScanDetailed2
+		var ret ScanDetailed1
 		return ret
 	}
 	return *o.LastResourceScan
@@ -683,7 +683,7 @@ func (o *GetProfile200Response) GetLastResourceScan() ScanDetailed2 {
 // GetLastResourceScanOk returns a tuple with the LastResourceScan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *GetProfile200Response) GetLastResourceScanOk() (*ScanDetailed2, bool) {
+func (o *GetProfile200Response) GetLastResourceScanOk() (*ScanDetailed1, bool) {
 	if o == nil || IsNil(o.LastResourceScan) {
 		return nil, false
 	}
@@ -699,17 +699,17 @@ func (o *GetProfile200Response) HasLastResourceScan() bool {
 	return false
 }
 
-// SetLastResourceScan gets a reference to the given ScanDetailed2 and assigns it to the LastResourceScan field.
+// SetLastResourceScan gets a reference to the given ScanDetailed1 and assigns it to the LastResourceScan field.
 // Deprecated
-func (o *GetProfile200Response) SetLastResourceScan(v ScanDetailed2) {
+func (o *GetProfile200Response) SetLastResourceScan(v ScanDetailed1) {
 	o.LastResourceScan = &v
 }
 
 // GetLastSuccessfulResourceScan returns the LastSuccessfulResourceScan field value if set, zero value otherwise.
 // Deprecated
-func (o *GetProfile200Response) GetLastSuccessfulResourceScan() ScanDetailed3 {
+func (o *GetProfile200Response) GetLastSuccessfulResourceScan() ScanDetailed1 {
 	if o == nil || IsNil(o.LastSuccessfulResourceScan) {
-		var ret ScanDetailed3
+		var ret ScanDetailed1
 		return ret
 	}
 	return *o.LastSuccessfulResourceScan
@@ -718,7 +718,7 @@ func (o *GetProfile200Response) GetLastSuccessfulResourceScan() ScanDetailed3 {
 // GetLastSuccessfulResourceScanOk returns a tuple with the LastSuccessfulResourceScan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // Deprecated
-func (o *GetProfile200Response) GetLastSuccessfulResourceScanOk() (*ScanDetailed3, bool) {
+func (o *GetProfile200Response) GetLastSuccessfulResourceScanOk() (*ScanDetailed1, bool) {
 	if o == nil || IsNil(o.LastSuccessfulResourceScan) {
 		return nil, false
 	}
@@ -734,9 +734,9 @@ func (o *GetProfile200Response) HasLastSuccessfulResourceScan() bool {
 	return false
 }
 
-// SetLastSuccessfulResourceScan gets a reference to the given ScanDetailed3 and assigns it to the LastSuccessfulResourceScan field.
+// SetLastSuccessfulResourceScan gets a reference to the given ScanDetailed1 and assigns it to the LastSuccessfulResourceScan field.
 // Deprecated
-func (o *GetProfile200Response) SetLastSuccessfulResourceScan(v ScanDetailed3) {
+func (o *GetProfile200Response) SetLastSuccessfulResourceScan(v ScanDetailed1) {
 	o.LastSuccessfulResourceScan = &v
 }
 
@@ -845,7 +845,7 @@ func (o *GetProfile200Response) SetLinks(v ProfileSummarizedLinks) {
 }
 
 func (o GetProfile200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -940,10 +940,10 @@ func (o *GetProfile200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -1029,3 +1029,5 @@ func (v *NullableGetProfile200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -23,18 +23,18 @@ type CreateDastRestProfileRequest struct {
 	// The asset ID for the profile
 	AssetId string `json:"assetId"`
 	// The scan configuration encoded as a JSON string (legacy public API contract).
-	Configuration       *string                                          `json:"configuration,omitempty"`
+	Configuration *string `json:"configuration,omitempty"`
 	ConfigurationObject *CreateDastRestProfileRequestConfigurationObject `json:"configurationObject,omitempty"`
 	// Deprecated: use `schedule.cron` instead.
 	// Deprecated
-	Cron     *string                     `json:"cron,omitempty"`
+	Cron *string `json:"cron,omitempty"`
 	Schedule *ProfileScheduleCreateInput `json:"schedule,omitempty"`
 	// The name of the profile
 	Name string `json:"name"`
 	// The description of the profile
 	Description *string `json:"description,omitempty"`
 	// The proxy ID (private location) for the profile. Omit and set `defaultProxyType` to `PRIVATE` to auto-select any healthy private location at scan time.
-	ProxyId          *string                         `json:"proxyId,omitempty"`
+	ProxyId *string `json:"proxyId,omitempty"`
 	DefaultProxyType *ENUMPROPERTIESDEFAULTPROXYTYPE `json:"defaultProxyType,omitempty"`
 	// Deprecated: use `extraAssetIds` instead. Legacy single-schema shortcut; when set, the ID is merged into `extraAssetIds` on create. Prefer sending all schema asset IDs in `extraAssetIds` to link multiple schemas to one profile.
 	// Deprecated
@@ -44,12 +44,12 @@ type CreateDastRestProfileRequest struct {
 	// Asset IDs to link to the profile. For REST and GraphQL profiles this is the primary way to attach one or more OpenAPI/GraphQL schema assets (class `SCHEMA`) created via [POST /assets/schema](#tag/assets/POST/assets/schema). Pass every schema asset ID when a profile should scan against multiple API definitions. On create, a legacy `schemaId` (if present) is prepended to this list. On update, use [PUT /profiles/:profileId](#tag/profiles/PUT/profiles/:profileId) with this field.
 	ExtraAssetIds []string `json:"extraAssetIds,omitempty"`
 	// Whether to use all available extra assets for the profile
-	UseAllAvailableExtraAssets *bool                                      `json:"useAllAvailableExtraAssets,omitempty"`
-	Mode                       *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE `json:"mode,omitempty"`
+	UseAllAvailableExtraAssets *bool `json:"useAllAvailableExtraAssets,omitempty"`
+	Mode *ENUMPROPERTIESCONFIGURATIONPROPERTIESMODE `json:"mode,omitempty"`
 	// Maximum scan duration in minutes.
 	MaxDurationMinutes *int `json:"maxDurationMinutes,omitempty"`
 	// Whether to start the scan immediately. Omitted, it starts when the caller can run scans.
-	Start                *bool `json:"start,omitempty"`
+	Start *bool `json:"start,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -577,7 +577,7 @@ func (o *CreateDastRestProfileRequest) SetStart(v bool) {
 }
 
 func (o CreateDastRestProfileRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -652,10 +652,10 @@ func (o *CreateDastRestProfileRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -731,3 +731,5 @@ func (v *NullableCreateDastRestProfileRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -33,10 +33,11 @@ type StartScanRequest struct {
 	// The commit author profile picture link to scan
 	CommitAuthorProfilePictureLink *string `json:"commitAuthorProfilePictureLink,omitempty"`
 	// Bypass the lock that prevents concurrent scans of the same profile
-	ForceLockBypass       *bool                    `json:"forceLockBypass,omitempty"`
-	ConfigurationOverride interface{}              `json:"configurationOverride,omitempty"`
-	Initiator             *ENUMPROPERTIESINITIATOR `json:"initiator,omitempty"`
-	AdditionalProperties  map[string]interface{}
+	ForceLockBypass *bool `json:"forceLockBypass,omitempty"`
+	// The configuration override to use
+	ConfigurationOverride interface{} `json:"configurationOverride,omitempty"`
+	Initiator *ENUMPROPERTIESINITIATOR `json:"initiator,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _StartScanRequest StartScanRequest
@@ -341,7 +342,7 @@ func (o *StartScanRequest) SetInitiator(v ENUMPROPERTIESINITIATOR) {
 }
 
 func (o StartScanRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -396,10 +397,10 @@ func (o *StartScanRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -468,3 +469,5 @@ func (v *NullableStartScanRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

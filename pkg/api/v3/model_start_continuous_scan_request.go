@@ -23,9 +23,9 @@ type StartContinuousScanRequest struct {
 	// The AI pentest profile with continuous set up
 	ProfileId string `json:"profileId"`
 	// Indicative commit SHA stored as a tag on the scan. Does not change continuous behavior.
-	CommitHash           *string                               `json:"commitHash,omitempty"`
-	Continuous           *StartContinuousScanRequestContinuous `json:"continuous,omitempty"`
-	Initiator            *ENUMPROPERTIESINITIATOR              `json:"initiator,omitempty"`
+	CommitHash *string `json:"commitHash,omitempty"`
+	Continuous *StartContinuousScanRequestContinuous `json:"continuous,omitempty"`
+	Initiator *ENUMPROPERTIESINITIATOR `json:"initiator,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -170,7 +170,7 @@ func (o *StartContinuousScanRequest) SetInitiator(v ENUMPROPERTIESINITIATOR) {
 }
 
 func (o StartContinuousScanRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -210,10 +210,10 @@ func (o *StartContinuousScanRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -277,3 +277,5 @@ func (v *NullableStartContinuousScanRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

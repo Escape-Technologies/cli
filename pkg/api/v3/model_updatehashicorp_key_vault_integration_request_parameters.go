@@ -20,11 +20,11 @@ var _ MappedNullable = &UpdatehashicorpKeyVaultIntegrationRequestParameters{}
 
 // UpdatehashicorpKeyVaultIntegrationRequestParameters The new parameters of the integration
 type UpdatehashicorpKeyVaultIntegrationRequestParameters struct {
-	VaultUrl             string  `json:"vault_url"`
-	Namespace            *string `json:"namespace,omitempty"`
-	MountPath            *string `json:"mount_path,omitempty"`
-	RoleId               string  `json:"role_id"`
-	SecretId             string  `json:"secret_id"`
+	VaultUrl string `json:"vault_url"`
+	Namespace *string `json:"namespace,omitempty"`
+	MountPath *string `json:"mount_path,omitempty"`
+	RoleId string `json:"role_id"`
+	SecretId string `json:"secret_id"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -187,7 +187,7 @@ func (o *UpdatehashicorpKeyVaultIntegrationRequestParameters) SetSecretId(v stri
 }
 
 func (o UpdatehashicorpKeyVaultIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -228,10 +228,10 @@ func (o *UpdatehashicorpKeyVaultIntegrationRequestParameters) UnmarshalJSON(data
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -296,3 +296,5 @@ func (v *NullableUpdatehashicorpKeyVaultIntegrationRequestParameters) UnmarshalJ
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

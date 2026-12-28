@@ -18,7 +18,7 @@ import (
 
 // CreatelinearIntegrationRequestParametersCredentials - struct for CreatelinearIntegrationRequestParametersCredentials
 type CreatelinearIntegrationRequestParametersCredentials struct {
-	CreatelinearIntegrationRequestParametersCredentialsOneOf  *CreatelinearIntegrationRequestParametersCredentialsOneOf
+	CreatelinearIntegrationRequestParametersCredentialsOneOf *CreatelinearIntegrationRequestParametersCredentialsOneOf
 	CreatelinearIntegrationRequestParametersCredentialsOneOf1 *CreatelinearIntegrationRequestParametersCredentialsOneOf1
 }
 
@@ -35,6 +35,7 @@ func CreatelinearIntegrationRequestParametersCredentialsOneOf1AsCreatelinearInte
 		CreatelinearIntegrationRequestParametersCredentialsOneOf1: v,
 	}
 }
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CreatelinearIntegrationRequestParametersCredentials) UnmarshalJSON(data []byte) error {
@@ -83,6 +84,10 @@ func (dst *CreatelinearIntegrationRequestParametersCredentials) UnmarshalJSON(da
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(CreatelinearIntegrationRequestParametersCredentials): %v", err)
+		}
+
 		return fmt.Errorf("data failed to match schemas in oneOf(CreatelinearIntegrationRequestParametersCredentials)")
 	}
 }
@@ -101,7 +106,7 @@ func (src CreatelinearIntegrationRequestParametersCredentials) MarshalJSON() ([]
 }
 
 // Get the actual instance
-func (obj *CreatelinearIntegrationRequestParametersCredentials) GetActualInstance() interface{} {
+func (obj *CreatelinearIntegrationRequestParametersCredentials) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
@@ -118,7 +123,7 @@ func (obj *CreatelinearIntegrationRequestParametersCredentials) GetActualInstanc
 }
 
 // Get the actual instance value
-func (obj CreatelinearIntegrationRequestParametersCredentials) GetActualInstanceValue() interface{} {
+func (obj CreatelinearIntegrationRequestParametersCredentials) GetActualInstanceValue() (interface{}) {
 	if obj.CreatelinearIntegrationRequestParametersCredentialsOneOf != nil {
 		return *obj.CreatelinearIntegrationRequestParametersCredentialsOneOf
 	}
@@ -166,3 +171,5 @@ func (v *NullableCreatelinearIntegrationRequestParametersCredentials) UnmarshalJ
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

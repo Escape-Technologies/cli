@@ -20,7 +20,7 @@ type ListRetestsSortType string
 
 // List of ListRetestsSortType
 const (
-	LISTRETESTSSORTTYPE_SEVERITY   ListRetestsSortType = "SEVERITY"
+	LISTRETESTSSORTTYPE_SEVERITY ListRetestsSortType = "SEVERITY"
 	LISTRETESTSSORTTYPE_CREATED_AT ListRetestsSortType = "createdAt"
 )
 
@@ -108,3 +108,4 @@ func (v *NullableListRetestsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

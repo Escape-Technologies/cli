@@ -21,12 +21,12 @@ var _ MappedNullable = &CreatecustomIntegrationRequest{}
 // CreatecustomIntegrationRequest struct for CreatecustomIntegrationRequest
 type CreatecustomIntegrationRequest struct {
 	// The name of the integration
-	Name       string                                   `json:"name"`
+	Name string `json:"name"`
 	Parameters CreatecustomIntegrationRequestParameters `json:"parameters"`
 	// Optional proxy ID to create the integration for
 	ProxyId *string `json:"proxyId,omitempty"`
 	// Optional list of project IDs to create the integration for
-	ProjectIds           []string `json:"projectIds,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -164,7 +164,7 @@ func (o *CreatecustomIntegrationRequest) SetProjectIds(v []string) {
 }
 
 func (o CreatecustomIntegrationRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -203,10 +203,10 @@ func (o *CreatecustomIntegrationRequest) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -270,3 +270,5 @@ func (v *NullableCreatecustomIntegrationRequest) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

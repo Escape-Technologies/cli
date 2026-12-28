@@ -20,9 +20,9 @@ var _ MappedNullable = &UpdateazureKeyVaultIntegrationRequestParameters{}
 
 // UpdateazureKeyVaultIntegrationRequestParameters The new parameters of the integration
 type UpdateazureKeyVaultIntegrationRequestParameters struct {
-	TenantId             string `json:"tenant_id"`
-	ClientId             string `json:"client_id"`
-	ClientSecret         string `json:"client_secret"`
+	TenantId string `json:"tenant_id"`
+	ClientId string `json:"client_id"`
+	ClientSecret string `json:"client_secret"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -121,7 +121,7 @@ func (o *UpdateazureKeyVaultIntegrationRequestParameters) SetClientSecret(v stri
 }
 
 func (o UpdateazureKeyVaultIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -156,10 +156,10 @@ func (o *UpdateazureKeyVaultIntegrationRequestParameters) UnmarshalJSON(data []b
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -222,3 +222,5 @@ func (v *NullableUpdateazureKeyVaultIntegrationRequestParameters) UnmarshalJSON(
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

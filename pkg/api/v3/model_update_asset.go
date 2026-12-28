@@ -22,13 +22,13 @@ type UpdateAsset struct {
 	TagIds *UpdateAssetTagIds `json:"tagIds,omitempty"`
 	Owners *UpdateAssetOwners `json:"owners,omitempty"`
 	// The project IDs of the asset
-	ProjectIds []string                                                           `json:"projectIds,omitempty"`
-	Framework  *ENUMPROPERTIESFRAMEWORK                                           `json:"framework,omitempty"`
-	Status     *ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status,omitempty"`
+	ProjectIds []string `json:"projectIds,omitempty"`
+	Framework *ENUMPROPERTIESFRAMEWORK `json:"framework,omitempty"`
+	Status *ENUMPROPERTIESDATAITEMSPROPERTIESEXTRAASSETSITEMSPROPERTIESSTATUS `json:"status,omitempty"`
 	// The description of the asset
 	Description *string `json:"description,omitempty"`
 	// The custom name of the asset
-	Name        *string                                                                       `json:"name,omitempty"`
+	Name *string `json:"name,omitempty"`
 	Environment *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESENVIRONMENT `json:"environment,omitempty"`
 	// Whether the status was manually set
 	ManuallySetStatus *bool `json:"manuallySetStatus,omitempty"`
@@ -41,9 +41,9 @@ type UpdateAsset struct {
 	// The ID of the best schema (for API_SERVICE assets)
 	BestSchemaId *string `json:"bestSchemaId,omitempty"`
 	// The IDs of the schemas (for API_SERVICE assets)
-	SchemaIds            []string                `json:"schemaIds,omitempty"`
-	ParentLinks          *UpdateAssetParentLinks `json:"parentLinks,omitempty"`
-	ChildLinks           *UpdateAssetChildLinks  `json:"childLinks,omitempty"`
+	SchemaIds []string `json:"schemaIds,omitempty"`
+	ParentLinks *UpdateAssetParentLinks `json:"parentLinks,omitempty"`
+	ChildLinks *UpdateAssetChildLinks `json:"childLinks,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -579,7 +579,7 @@ func (o *UpdateAsset) SetChildLinks(v UpdateAssetChildLinks) {
 }
 
 func (o UpdateAsset) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -715,3 +715,5 @@ func (v *NullableUpdateAsset) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

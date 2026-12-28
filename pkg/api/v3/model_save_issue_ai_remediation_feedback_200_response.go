@@ -22,7 +22,7 @@ var _ MappedNullable = &SaveIssueAiRemediationFeedback200Response{}
 type SaveIssueAiRemediationFeedback200Response struct {
 	Kind ENUMPROPERTIESKIND `json:"kind"`
 	// Whether the feedback was saved
-	Saved                bool `json:"saved"`
+	Saved bool `json:"saved"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,7 +96,7 @@ func (o *SaveIssueAiRemediationFeedback200Response) SetSaved(v bool) {
 }
 
 func (o SaveIssueAiRemediationFeedback200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -129,10 +129,10 @@ func (o *SaveIssueAiRemediationFeedback200Response) UnmarshalJSON(data []byte) (
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -194,3 +194,5 @@ func (v *NullableSaveIssueAiRemediationFeedback200Response) UnmarshalJSON(src []
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

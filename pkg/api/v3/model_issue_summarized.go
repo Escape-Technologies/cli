@@ -25,12 +25,12 @@ type IssueSummarized struct {
 	// The name of the issue
 	Name string `json:"name"`
 	// The full name of the issue
-	FullName string                                                                                             `json:"fullName"`
-	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY                                     `json:"category"`
+	FullName string `json:"fullName"`
+	Category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY `json:"category"`
 	Severity ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"severity"`
 	// Whether the severity has been manually overridden
-	ManualSeverity bool                                      `json:"manualSeverity"`
-	Status         ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status"`
+	ManualSeverity bool `json:"manualSeverity"`
+	Status ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS `json:"status"`
 	// The context of the issue
 	Context string `json:"context"`
 	// Array of risk types associated with the issue
@@ -38,16 +38,16 @@ type IssueSummarized struct {
 	// Unique identifier for the alert
 	AlertUid string `json:"alertUid"`
 	// When the issue was first created
-	CreatedAt string           `json:"createdAt"`
-	Asset     AssetSummarized1 `json:"asset"`
+	CreatedAt string `json:"createdAt"`
+	Asset AssetSummarized `json:"asset"`
 	// ID of the last scan where this issue was seen
-	LastSeenScanId *string          `json:"lastSeenScanId,omitempty"`
-	LastSeenScan   *ScanSummarized3 `json:"lastSeenScan,omitempty"`
+	LastSeenScanId *string `json:"lastSeenScanId,omitempty"`
+	LastSeenScan *ScanSummarized `json:"lastSeenScan,omitempty"`
 	// ID of the first scan where this issue was seen
 	FirstSeenScanId *string `json:"firstSeenScanId,omitempty"`
 	// ID of the custom rule if this is a custom issue
-	CustomRuleId         *string              `json:"customRuleId,omitempty"`
-	Links                IssueSummarizedLinks `json:"links"`
+	CustomRuleId *string `json:"customRuleId,omitempty"`
+	Links IssueSummarizedLinks `json:"links"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -57,7 +57,7 @@ type _IssueSummarized IssueSummarized
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIssueSummarized(id string, name string, fullName string, category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY, severity ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY, manualSeverity bool, status ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS, context string, risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS, alertUid string, createdAt string, asset AssetSummarized1, links IssueSummarizedLinks) *IssueSummarized {
+func NewIssueSummarized(id string, name string, fullName string, category ENUMPROPERTIESISSUEPROPERTIESCATEGORIESITEMSPROPERTIESCATEGORY, severity ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY, manualSeverity bool, status ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS, context string, risks []ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESRISKSITEMS, alertUid string, createdAt string, asset AssetSummarized, links IssueSummarizedLinks) *IssueSummarized {
 	this := IssueSummarized{}
 	this.Id = id
 	this.Name = name
@@ -348,9 +348,9 @@ func (o *IssueSummarized) SetCreatedAt(v string) {
 }
 
 // GetAsset returns the Asset field value
-func (o *IssueSummarized) GetAsset() AssetSummarized1 {
+func (o *IssueSummarized) GetAsset() AssetSummarized {
 	if o == nil {
-		var ret AssetSummarized1
+		var ret AssetSummarized
 		return ret
 	}
 
@@ -359,7 +359,7 @@ func (o *IssueSummarized) GetAsset() AssetSummarized1 {
 
 // GetAssetOk returns a tuple with the Asset field value
 // and a boolean to check if the value has been set.
-func (o *IssueSummarized) GetAssetOk() (*AssetSummarized1, bool) {
+func (o *IssueSummarized) GetAssetOk() (*AssetSummarized, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -367,7 +367,7 @@ func (o *IssueSummarized) GetAssetOk() (*AssetSummarized1, bool) {
 }
 
 // SetAsset sets field value
-func (o *IssueSummarized) SetAsset(v AssetSummarized1) {
+func (o *IssueSummarized) SetAsset(v AssetSummarized) {
 	o.Asset = v
 }
 
@@ -404,9 +404,9 @@ func (o *IssueSummarized) SetLastSeenScanId(v string) {
 }
 
 // GetLastSeenScan returns the LastSeenScan field value if set, zero value otherwise.
-func (o *IssueSummarized) GetLastSeenScan() ScanSummarized3 {
+func (o *IssueSummarized) GetLastSeenScan() ScanSummarized {
 	if o == nil || IsNil(o.LastSeenScan) {
-		var ret ScanSummarized3
+		var ret ScanSummarized
 		return ret
 	}
 	return *o.LastSeenScan
@@ -414,7 +414,7 @@ func (o *IssueSummarized) GetLastSeenScan() ScanSummarized3 {
 
 // GetLastSeenScanOk returns a tuple with the LastSeenScan field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IssueSummarized) GetLastSeenScanOk() (*ScanSummarized3, bool) {
+func (o *IssueSummarized) GetLastSeenScanOk() (*ScanSummarized, bool) {
 	if o == nil || IsNil(o.LastSeenScan) {
 		return nil, false
 	}
@@ -430,8 +430,8 @@ func (o *IssueSummarized) HasLastSeenScan() bool {
 	return false
 }
 
-// SetLastSeenScan gets a reference to the given ScanSummarized3 and assigns it to the LastSeenScan field.
-func (o *IssueSummarized) SetLastSeenScan(v ScanSummarized3) {
+// SetLastSeenScan gets a reference to the given ScanSummarized and assigns it to the LastSeenScan field.
+func (o *IssueSummarized) SetLastSeenScan(v ScanSummarized) {
 	o.LastSeenScan = &v
 }
 
@@ -524,7 +524,7 @@ func (o *IssueSummarized) SetLinks(v IssueSummarizedLinks) {
 }
 
 func (o IssueSummarized) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -591,10 +591,10 @@ func (o *IssueSummarized) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -671,3 +671,5 @@ func (v *NullableIssueSummarized) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

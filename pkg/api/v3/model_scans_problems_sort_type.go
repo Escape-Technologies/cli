@@ -20,7 +20,7 @@ type ScansProblemsSortType string
 
 // List of ScansProblemsSortType
 const (
-	SCANSPROBLEMSSORTTYPE_SEVERITY   ScansProblemsSortType = "SEVERITY"
+	SCANSPROBLEMSSORTTYPE_SEVERITY ScansProblemsSortType = "SEVERITY"
 	SCANSPROBLEMSSORTTYPE_CREATED_AT ScansProblemsSortType = "createdAt"
 )
 
@@ -108,3 +108,4 @@ func (v *NullableScansProblemsSortType) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

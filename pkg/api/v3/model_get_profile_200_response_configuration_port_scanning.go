@@ -19,8 +19,8 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationPortScanning{}
 
 // GetProfile200ResponseConfigurationPortScanning struct for GetProfile200ResponseConfigurationPortScanning
 type GetProfile200ResponseConfigurationPortScanning struct {
-	Ports                []float32 `json:"ports,omitempty"`
-	ProbesPerSecond      *float32  `json:"probes_per_second,omitempty"`
+	Ports []float32 `json:"ports,omitempty"`
+	ProbesPerSecond *float32 `json:"probes_per_second,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,7 +108,7 @@ func (o *GetProfile200ResponseConfigurationPortScanning) SetProbesPerSecond(v fl
 }
 
 func (o GetProfile200ResponseConfigurationPortScanning) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -188,3 +188,5 @@ func (v *NullableGetProfile200ResponseConfigurationPortScanning) UnmarshalJSON(s
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

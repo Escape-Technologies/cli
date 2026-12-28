@@ -23,7 +23,7 @@ type ScanStatisticsRequestTypeCount struct {
 	// The HTTP method or GraphQL operation
 	Operation string `json:"operation"`
 	// The number of requests observed for the operation
-	Count                int `json:"count"`
+	Count int `json:"count"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,7 +97,7 @@ func (o *ScanStatisticsRequestTypeCount) SetCount(v int) {
 }
 
 func (o ScanStatisticsRequestTypeCount) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -130,10 +130,10 @@ func (o *ScanStatisticsRequestTypeCount) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -195,3 +195,5 @@ func (v *NullableScanStatisticsRequestTypeCount) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

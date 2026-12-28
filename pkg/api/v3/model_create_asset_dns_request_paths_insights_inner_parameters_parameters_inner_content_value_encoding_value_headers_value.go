@@ -19,15 +19,15 @@ var _ MappedNullable = &CreateAssetDNSRequestPathsInsightsInnerParametersParamet
 
 // CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue struct for CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue
 type CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue struct {
-	Required             *bool                                                                                    `json:"required,omitempty"`
-	Deprecated           *bool                                                                                    `json:"deprecated,omitempty"`
-	Description          *string                                                                                  `json:"description,omitempty"`
-	Style                *string                                                                                  `json:"style,omitempty"`
-	Explode              *bool                                                                                    `json:"explode,omitempty"`
-	AllowReserved        *bool                                                                                    `json:"allowReserved,omitempty"`
-	Schema               map[string]interface{}                                                                   `json:"schema,omitempty"`
-	Example              NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample          `json:"example,omitempty"`
-	Examples             map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExamplesValue `json:"examples,omitempty"`
+	Required *bool `json:"required,omitempty"`
+	Deprecated *bool `json:"deprecated,omitempty"`
+	Description *string `json:"description,omitempty"`
+	Style *string `json:"style,omitempty"`
+	Explode *bool `json:"explode,omitempty"`
+	AllowReserved *bool `json:"allowReserved,omitempty"`
+	Schema map[string]*interface{} `json:"schema,omitempty"`
+	Example NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample `json:"example,omitempty"`
+	Examples map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExamplesValue `json:"examples,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -243,9 +243,9 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 }
 
 // GetSchema returns the Schema field value if set, zero value otherwise.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) GetSchema() map[string]interface{} {
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) GetSchema() map[string]*interface{} {
 	if o == nil || IsNil(o.Schema) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Schema
@@ -253,9 +253,9 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 
 // GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) GetSchemaOk() (map[string]interface{}, bool) {
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) GetSchemaOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Schema) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Schema, true
 }
@@ -269,8 +269,8 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 	return false
 }
 
-// SetSchema gets a reference to the given map[string]interface{} and assigns it to the Schema field.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) SetSchema(v map[string]interface{}) {
+// SetSchema gets a reference to the given map[string]*interface{} and assigns it to the Schema field.
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) SetSchema(v map[string]*interface{}) {
 	o.Schema = v
 }
 
@@ -306,7 +306,6 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) SetExample(v CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample) {
 	o.Example.Set(&v)
 }
-
 // SetExampleNil sets the value for Example to be an explicit nil
 func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) SetExampleNil() {
 	o.Example.Set(nil)
@@ -350,7 +349,7 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 }
 
 func (o CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValueHeadersValue) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -458,3 +457,5 @@ func (v *NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

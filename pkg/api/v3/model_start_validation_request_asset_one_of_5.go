@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the StartValidationRequestAssetOneOf5 type satisfies the MappedNullable interface at compile time
@@ -20,32 +21,158 @@ var _ MappedNullable = &StartValidationRequestAssetOneOf5{}
 
 // StartValidationRequestAssetOneOf5 struct for StartValidationRequestAssetOneOf5
 type StartValidationRequestAssetOneOf5 struct {
-	AssetClass                ENUMAPISERVICE                                                                   `json:"asset_class"`
-	ExtraMetadata             map[string]interface{}                                                           `json:"extra_metadata,omitempty"`
-	ScreenshotS3Key           *string                                                                          `json:"screenshot_s3_key,omitempty"`
-	Parents                   []CreateAssetDNSRequestParentsInner                                              `json:"parents,omitempty"`
-	Childrens                 []CreateAssetDNSRequestParentsInner                                              `json:"childrens,omitempty"`
-	Url                       string                                                                           `json:"url"`
-	ReachableVia              []string                                                                         `json:"reachable_via,omitempty"`
-	ReachableViaExternalProxy *bool                                                                            `json:"reachable_via_external_proxy,omitempty"`
-	AssetType                 ENUMGRAPHQL                                                                      `json:"asset_type"`
-	Favicon                   *string                                                                          `json:"favicon,omitempty"`
-	Private                   *bool                                                                            `json:"private,omitempty"`
-	PrivateLocationId         *string                                                                          `json:"private_location_id,omitempty"`
-	Environment               *ENUMPROPERTIESENVIRONMENT                                                       `json:"environment,omitempty"`
-	CloudProvider             *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER  `json:"cloud_provider,omitempty"`
-	WafProvider               *ENUMPROPERTIESWAFPROVIDER                                                       `json:"waf_provider,omitempty"`
-	AuthProtocol              *ENUMPROPERTIESAUTHPROTOCOL                                                      `json:"auth_protocol,omitempty"`
-	AuthTechnology            *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESAUTHTECHNOLOGY `json:"auth_technology,omitempty"`
-	ThirdParty                *ENUMPROPERTIESTHIRDPARTY                                                        `json:"third_party,omitempty"`
-	Ips                       []string                                                                         `json:"ips,omitempty"`
-	RegionCountryCodes        []string                                                                         `json:"region_country_codes,omitempty"`
-	Framework                 *ENUMPROPERTIESFRAMEWORK                                                         `json:"framework,omitempty"`
-	Operations                []CreateAssetGRAPHQLRequestOperationsInner                                       `json:"operations,omitempty"`
-	AdditionalProperties      map[string]interface{}
+	AssetClass ENUMAPISERVICE `json:"asset_class"`
+	ExtraMetadata map[string]*interface{} `json:"extra_metadata,omitempty"`
+	ScreenshotS3Key *string `json:"screenshot_s3_key,omitempty"`
+	Parents []CreateAssetDNSRequestParentsInner `json:"parents,omitempty"`
+	Childrens []CreateAssetDNSRequestParentsInner `json:"childrens,omitempty"`
+	Url string `json:"url"`
+	ReachableVia []string `json:"reachable_via,omitempty"`
+	ReachableViaExternalProxy *bool `json:"reachable_via_external_proxy,omitempty"`
+	AssetType ENUMGRAPHQL `json:"asset_type"`
+	Favicon *string `json:"favicon,omitempty"`
+	Private *bool `json:"private,omitempty"`
+	PrivateLocationId *string `json:"private_location_id,omitempty"`
+	Environment *ENUMPROPERTIESENVIRONMENT `json:"environment,omitempty"`
+	CloudProvider *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESCLOUDPROVIDER `json:"cloud_provider,omitempty"`
+	WafProvider *ENUMPROPERTIESWAFPROVIDER `json:"waf_provider,omitempty"`
+	AuthProtocol *ENUMPROPERTIESAUTHPROTOCOL `json:"auth_protocol,omitempty"`
+	AuthTechnology *ENUMPROPERTIESDATAITEMSPROPERTIESASSETPROPERTIESSERVICEPROPERTIESAUTHTECHNOLOGY `json:"auth_technology,omitempty"`
+	ThirdParty *ENUMPROPERTIESTHIRDPARTY `json:"third_party,omitempty"`
+	Ips []string `json:"ips,omitempty"`
+	RegionCountryCodes []string `json:"region_country_codes,omitempty"`
+	Framework *ENUMPROPERTIESFRAMEWORK `json:"framework,omitempty"`
+	Operations []CreateAssetGRAPHQLRequestOperationsInner `json:"operations,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _StartValidationRequestAssetOneOf5 StartValidationRequestAssetOneOf5
+
+func (o *StartValidationRequestAssetOneOf5) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		AssetClass json.RawMessage `json:"asset_class"`
+		AssetType json.RawMessage `json:"asset_type"`
+		Environment json.RawMessage `json:"environment,omitempty"`
+		CloudProvider json.RawMessage `json:"cloud_provider,omitempty"`
+		WafProvider json.RawMessage `json:"waf_provider,omitempty"`
+		AuthProtocol json.RawMessage `json:"auth_protocol,omitempty"`
+		AuthTechnology json.RawMessage `json:"auth_technology,omitempty"`
+		ThirdParty json.RawMessage `json:"third_party,omitempty"`
+		Framework json.RawMessage `json:"framework,omitempty"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.AssetClass; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "asset_class")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "API_SERVICE" {
+			return fmt.Errorf("invalid value %q for property %s", value, "asset_class")
+		}
+	}
+	if raw := fields.AssetType; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "asset_type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "GRAPHQL" && value != "graphql" {
+			return fmt.Errorf("invalid value %q for property %s", value, "asset_type")
+		}
+	}
+	if raw := fields.Environment; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "environment")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "DEVELOPMENT" && value != "PRODUCTION" && value != "STAGING" {
+			return fmt.Errorf("invalid value %q for property %s", value, "environment")
+		}
+	}
+	if raw := fields.CloudProvider; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "cloud_provider")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "AKAMAI" && value != "ALIBABA" && value != "AWS" && value != "AZURE" && value != "CLOUDFLARE" && value != "DIGITALOCEAN" && value != "FASTLY" && value != "GCP" && value != "GRAVITEE" && value != "HEROKU" && value != "IBM" && value != "LINODE" && value != "ORACLE" && value != "OVH" && value != "SCALEWAY" && value != "TENCENT" && value != "UCLOUD" && value != "UNKNOWN" && value != "VERCEL" {
+			return fmt.Errorf("invalid value %q for property %s", value, "cloud_provider")
+		}
+	}
+	if raw := fields.WafProvider; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "waf_provider")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "ACE_XML_GATEWAY" && value != "AESECURE" && value != "AIREECDN" && value != "AIRLOCK" && value != "ALERT_LOGIC" && value != "ALIYUNDUN" && value != "ANQUANBAO" && value != "ANYU" && value != "APPROACH" && value != "APPWALL" && value != "ARMOR_DEFENSE" && value != "ARVANCLOUD" && value != "ASPA_FIREWALL" && value != "ASP_NET_GENERIC" && value != "ASP_NET_WAF" && value != "ASTRA" && value != "AWS_ELASTIC_LOAD_BALANCER" && value != "AZIONCDN" && value != "AZURE_FRONT_DOOR" && value != "BARIKODE" && value != "BARRACUDA" && value != "BEKCHY" && value != "BELUGA_CDN" && value != "BINARYSEC" && value != "BITNINJA" && value != "BLOCKDOS" && value != "BLUEDON" && value != "BULLETPROOF_SECURITY_PRO" && value != "CACHEFLY_CDN" && value != "CACHEWALL" && value != "CDNNS_APPLICATION_GATEWAY" && value != "CHINACACHE_LOAD_BALANCER" && value != "CHUANG_YU_SHIELD" && value != "CLOUDBRIC" && value != "CLOUDFLARE" && value != "CLOUDFLOOR" && value != "CLOUDFRONT" && value != "COMODO_CWATCH" && value != "CRAWLPROTECT" && value != "DATADOME" && value != "DATAPOWER" && value != "DENYALL" && value != "DISTIL" && value != "DOSARREST" && value != "DOTDEFENDER" && value != "DYNAMICWEB_INJECTION_CHECK" && value != "EDGECAST" && value != "EEYE_SECUREIIS" && value != "EISOO_CLOUD_FIREWALL" && value != "EXPRESSION_ENGINE" && value != "FASTLY" && value != "FIREPASS" && value != "FORTIWEB" && value != "GODADDY_WEBSITE_PROTECTION" && value != "GOOGLE_CLOUD_APP_ARMOR" && value != "GREYWIZARD" && value != "HUAWEI_CLOUD_FIREWALL" && value != "HYPERGUARD" && value != "IMUNIFY360" && value != "INCAPSULA" && value != "INDUSGUARD" && value != "INSTART_DX" && value != "ISA_SERVER" && value != "JANUSEC_APPLICATION_GATEWAY" && value != "JIASULE" && value != "KEYCDN" && value != "KONA_SITEDEFENDER" && value != "KS_WAF" && value != "LIMELIGHT_CDN" && value != "LITESPEED" && value != "MALCARE" && value != "MAXCDN" && value != "MISSION_CONTROL_SHIELD" && value != "MODSECURITY" && value != "NAXSI" && value != "NEMESIDA" && value != "NETCONTINUUM" && value != "NETSCALER_APPFIREWALL" && value != "NEVISPROXY" && value != "NEWDEFEND" && value != "NEXUSGUARD_FIREWALL" && value != "NINJAFIREWALL" && value != "NSFOCUS" && value != "NULLDDOS_PROTECTION" && value != "ONMESSAGE_SHIELD" && value != "OPEN_RESTY_LUA_NGINX" && value != "ORACLE_CLOUD" && value != "PALO_ALTO_NEXT_GEN_FIREWALL" && value != "PENTAWAF" && value != "PERIMETERX" && value != "PKSECURITY_IDS" && value != "POWERCDN" && value != "PROFENSE" && value != "PT_APPLICATION_FIREWALL" && value != "PUHUI" && value != "QCLOUD" && value != "QINIU" && value != "RAYWAF" && value != "REBLAZE" && value != "RSFIREWALL" && value != "SABRE_FIREWALL" && value != "SAFE3_WEB_FIREWALL" && value != "SAFEDOG" && value != "SAFELINE" && value != "SECKING" && value != "SECUPRESS_WP_SECURITY" && value != "SECURESPHERE" && value != "SECURE_ENTRY" && value != "SENGINX" && value != "SERVERDEFENDER_VP" && value != "SHADOW_DAEMON" && value != "SHIELD_SECURITY" && value != "SITEGROUND" && value != "SITEGUARD" && value != "SITELOCK" && value != "SONICWALL" && value != "SQUARESPACE" && value != "SQUIDPROXY_IDS" && value != "STACKPATH" && value != "SUCURI_CLOUDPROXY" && value != "TENCENT_CLOUD_FIREWALL" && value != "TEROS" && value != "TRAFFICSHIELD" && value != "TRANSIP_WEB_FIREWALL" && value != "UEWAF" && value != "UNKNOWN" && value != "URLMASTER_SECURITYCHECK" && value != "URLSCAN" && value != "UTM_WEB_PROTECTION" && value != "VARNISH" && value != "VIETTEL" && value != "VIRUSDIE" && value != "WALLARM" && value != "WATCHGUARD" && value != "WEBARX" && value != "WEBKNIGHT" && value != "WEBLAND" && value != "WEBSEAL" && value != "WEBTOTEM" && value != "WEST263_CDN" && value != "WORDFENCE" && value != "WPMUDEV_WAF" && value != "WP_CERBER_SECURITY" && value != "WTS_WAF" && value != "XLABS_SECURITY_WAF" && value != "XUANWUDUN" && value != "YUNDUN" && value != "YUNJIASU" && value != "YUNSUO" && value != "YXLINK" && value != "ZENEDGE" && value != "ZSCALER" {
+			return fmt.Errorf("invalid value %q for property %s", value, "waf_provider")
+		}
+	}
+	if raw := fields.AuthProtocol; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "auth_protocol")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "API_KEY" && value != "BASIC" && value != "DIGEST" && value != "HMAC" && value != "LDAP" && value != "MTLS" && value != "OAUTH" && value != "OIDC" && value != "SAML" && value != "UNKNOWN" {
+			return fmt.Errorf("invalid value %q for property %s", value, "auth_protocol")
+		}
+	}
+	if raw := fields.AuthTechnology; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "auth_technology")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "AUTH0" && value != "AWS_IAM" && value != "AZURE_ACTIVE_DIRECTORY" && value != "COGNITO" && value != "KEYCLOAK" && value != "UNKNOWN" {
+			return fmt.Errorf("invalid value %q for property %s", value, "auth_technology")
+		}
+	}
+	if raw := fields.ThirdParty; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "third_party")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "ADMINER" && value != "AIRFLOW" && value != "APIGEE" && value != "BACULA" && value != "BAREOS" && value != "CONFLUENCE" && value != "DOVECOT" && value != "DRONE" && value != "ELK_STACK" && value != "FREEAPI" && value != "GHOST" && value != "GITEA" && value != "GITHUB" && value != "GITLAB" && value != "GLUU_SERVER" && value != "GRAFANA" && value != "JENKINS" && value != "JIRA" && value != "KEYCLOAK" && value != "LEMONLDAP" && value != "MAILCOW" && value != "MATTERMOST" && value != "METABASE" && value != "MONGODB" && value != "MYSQL" && value != "NEXTCLOUD" && value != "OPENVPN" && value != "OWNCLOUD" && value != "PHP" && value != "PORTAINER" && value != "POSTFIX" && value != "POSTGRESQL" && value != "PROMETHEUS" && value != "RANCHER" && value != "REDMINE" && value != "RESTIC" && value != "ROCKET_CHAT" && value != "SEAFILE" && value != "SENTRY" && value != "SONAR" && value != "SPLUNK" && value != "TAIGA" && value != "TEAMCITY" && value != "VAULT" && value != "WIREGUARD" && value != "WORDPRESS" && value != "ZULIP" {
+			return fmt.Errorf("invalid value %q for property %s", value, "third_party")
+		}
+	}
+	if raw := fields.Framework; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "framework")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "BITSIGHT" && value != "CRA" && value != "CWE" && value != "DORA" && value != "FEDRAMP" && value != "FRONTEND_ANGULAR" && value != "FRONTEND_DJANGO" && value != "FRONTEND_JAVASCRIPT" && value != "FRONTEND_JQUERY" && value != "FRONTEND_REACT" && value != "FRONTEND_SVELTE" && value != "FRONTEND_VUE" && value != "GDPR" && value != "GRAPHQL_APOLLO" && value != "GRAPHQL_GRAPHQLYOGA" && value != "HIPAA" && value != "HITRUST_CSF" && value != "IEC62443" && value != "ISO27001" && value != "MITRE_ATTACK" && value != "NIS2" && value != "NIST" && value != "OWASP" && value != "OWASP_ASVS" && value != "OWASP_LLM" && value != "PCI_DSS" && value != "PSD2" && value != "REST_ASP_NET" && value != "REST_CLOJURE" && value != "REST_DJANGO" && value != "REST_EXPRESS_JS" && value != "REST_FASTAPI" && value != "REST_FLASK" && value != "REST_GIN" && value != "REST_HONO" && value != "REST_LARAVEL" && value != "REST_NESTJS" && value != "REST_NEXTJS" && value != "REST_NUXTJS" && value != "REST_RUBY_ON_RAILS" && value != "REST_SCALA_PLAY" && value != "REST_SPRING_BOOT" && value != "REST_SYMFONY" && value != "SECURITY_SCORECARD" && value != "SOC2" && value != "UNKNOWN" && value != "WASC" {
+			return fmt.Errorf("invalid value %q for property %s", value, "framework")
+		}
+	}
+	return nil
+}
 
 // NewStartValidationRequestAssetOneOf5 instantiates a new StartValidationRequestAssetOneOf5 object
 // This constructor will assign default values to properties that have it defined,
@@ -92,9 +219,9 @@ func (o *StartValidationRequestAssetOneOf5) SetAssetClass(v ENUMAPISERVICE) {
 }
 
 // GetExtraMetadata returns the ExtraMetadata field value if set, zero value otherwise.
-func (o *StartValidationRequestAssetOneOf5) GetExtraMetadata() map[string]interface{} {
+func (o *StartValidationRequestAssetOneOf5) GetExtraMetadata() map[string]*interface{} {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.ExtraMetadata
@@ -102,9 +229,9 @@ func (o *StartValidationRequestAssetOneOf5) GetExtraMetadata() map[string]interf
 
 // GetExtraMetadataOk returns a tuple with the ExtraMetadata field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *StartValidationRequestAssetOneOf5) GetExtraMetadataOk() (map[string]interface{}, bool) {
+func (o *StartValidationRequestAssetOneOf5) GetExtraMetadataOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.ExtraMetadata) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.ExtraMetadata, true
 }
@@ -118,8 +245,8 @@ func (o *StartValidationRequestAssetOneOf5) HasExtraMetadata() bool {
 	return false
 }
 
-// SetExtraMetadata gets a reference to the given map[string]interface{} and assigns it to the ExtraMetadata field.
-func (o *StartValidationRequestAssetOneOf5) SetExtraMetadata(v map[string]interface{}) {
+// SetExtraMetadata gets a reference to the given map[string]*interface{} and assigns it to the ExtraMetadata field.
+func (o *StartValidationRequestAssetOneOf5) SetExtraMetadata(v map[string]*interface{}) {
 	o.ExtraMetadata = v
 }
 
@@ -748,7 +875,7 @@ func (o *StartValidationRequestAssetOneOf5) SetOperations(v []CreateAssetGRAPHQL
 }
 
 func (o StartValidationRequestAssetOneOf5) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -826,6 +953,9 @@ func (o StartValidationRequestAssetOneOf5) ToMap() (map[string]interface{}, erro
 }
 
 func (o *StartValidationRequestAssetOneOf5) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -840,11 +970,22 @@ func (o *StartValidationRequestAssetOneOf5) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -925,3 +1066,5 @@ func (v *NullableStartValidationRequestAssetOneOf5) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

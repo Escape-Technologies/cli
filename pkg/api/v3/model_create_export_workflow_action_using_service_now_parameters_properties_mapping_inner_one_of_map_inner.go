@@ -22,7 +22,7 @@ type CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOn
 	// The value of the Escape field, stored as a json value to be parsed into a specific format depending on the Escape field type.
 	EscapeValue *string `json:"escapeValue,omitempty"`
 	// The value written on the incident: a choice value, or the sys_id of a referenced record.
-	IncidentValue        *string `json:"incidentValue,omitempty"`
+	IncidentValue *string `json:"incidentValue,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInn
 }
 
 func (o CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInnerOneOfMapInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,3 +190,5 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNowParametersPropertiesMa
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

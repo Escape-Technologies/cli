@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the SyncAkamaiIntegration200Response type satisfies the MappedNullable interface at compile time
@@ -22,9 +22,9 @@ var _ MappedNullable = &SyncAkamaiIntegration200Response{}
 // SyncAkamaiIntegration200Response struct for SyncAkamaiIntegration200Response
 type SyncAkamaiIntegration200Response struct {
 	// The id of the run
-	Id     string                                `json:"id"`
-	Kind   ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
-	Status ENUMPROPERTIESSTATUS                  `json:"status"`
+	Id string `json:"id"`
+	Kind ENUMPROPERTIESDATAITEMSPROPERTIESKIND `json:"kind"`
+	Status ENUMPROPERTIESSTATUS `json:"status"`
 	// The date and time the run was created
 	CreatedAt time.Time `json:"createdAt"`
 	// The date and time the run finished
@@ -32,7 +32,7 @@ type SyncAkamaiIntegration200Response struct {
 	// The duration of the run in milliseconds
 	Duration float32 `json:"duration"`
 	// The progress ratio of the run, between 0 and 1
-	ProgressRatio        float32 `json:"progressRatio"`
+	ProgressRatio float32 `json:"progressRatio"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -238,7 +238,7 @@ func (o *SyncAkamaiIntegration200Response) SetProgressRatio(v float32) {
 }
 
 func (o SyncAkamaiIntegration200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -282,10 +282,10 @@ func (o *SyncAkamaiIntegration200Response) UnmarshalJSON(data []byte) (err error
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -352,3 +352,5 @@ func (v *NullableSyncAkamaiIntegration200Response) UnmarshalJSON(src []byte) err
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

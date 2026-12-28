@@ -23,7 +23,7 @@ type GetStatisticsTrends200Response struct {
 	// Time series of open vs resolved issue counts
 	OpenResolved []GetStatisticsTrends200ResponseOpenResolvedInner `json:"openResolved"`
 	// Time series of average API health scores
-	AverageApiHealth     []GetStatisticsTrends200ResponseAverageApiHealthInner `json:"averageApiHealth"`
+	AverageApiHealth []GetStatisticsTrends200ResponseAverageApiHealthInner `json:"averageApiHealth"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -97,7 +97,7 @@ func (o *GetStatisticsTrends200Response) SetAverageApiHealth(v []GetStatisticsTr
 }
 
 func (o GetStatisticsTrends200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -130,10 +130,10 @@ func (o *GetStatisticsTrends200Response) UnmarshalJSON(data []byte) (err error) 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -195,3 +195,5 @@ func (v *NullableGetStatisticsTrends200Response) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

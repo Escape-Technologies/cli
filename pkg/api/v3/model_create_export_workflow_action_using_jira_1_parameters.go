@@ -20,14 +20,14 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingJira1Parameters{}
 
 // CreateExportWorkflowActionUsingJira1Parameters struct for CreateExportWorkflowActionUsingJira1Parameters
 type CreateExportWorkflowActionUsingJira1Parameters struct {
-	ProjectId               string                                                                      `json:"projectId"`
-	IssueType               string                                                                      `json:"issueType"`
-	PropertiesMapping       []CreateExportWorkflowActionUsingJiraParametersPropertiesMappingInner       `json:"propertiesMapping"`
+	ProjectId string `json:"projectId"`
+	IssueType string `json:"issueType"`
+	PropertiesMapping []CreateExportWorkflowActionUsingJiraParametersPropertiesMappingInner `json:"propertiesMapping"`
 	StaticPropertiesMapping []CreateExportWorkflowActionUsingJiraParametersStaticPropertiesMappingInner `json:"staticPropertiesMapping,omitempty"`
-	ParentKey               *string                                                                     `json:"parentKey,omitempty"`
-	DisableDefaultMappings  *bool                                                                       `json:"disableDefaultMappings,omitempty"`
-	StatusMapping           *CreateExportWorkflowActionUsingJiraParametersStatusMapping                 `json:"statusMapping,omitempty"`
-	AdditionalProperties    map[string]interface{}
+	ParentKey *string `json:"parentKey,omitempty"`
+	DisableDefaultMappings *bool `json:"disableDefaultMappings,omitempty"`
+	StatusMapping *CreateExportWorkflowActionUsingJira1ParametersStatusMapping `json:"statusMapping,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateExportWorkflowActionUsingJira1Parameters CreateExportWorkflowActionUsingJira1Parameters
@@ -221,9 +221,9 @@ func (o *CreateExportWorkflowActionUsingJira1Parameters) SetDisableDefaultMappin
 }
 
 // GetStatusMapping returns the StatusMapping field value if set, zero value otherwise.
-func (o *CreateExportWorkflowActionUsingJira1Parameters) GetStatusMapping() CreateExportWorkflowActionUsingJiraParametersStatusMapping {
+func (o *CreateExportWorkflowActionUsingJira1Parameters) GetStatusMapping() CreateExportWorkflowActionUsingJira1ParametersStatusMapping {
 	if o == nil || IsNil(o.StatusMapping) {
-		var ret CreateExportWorkflowActionUsingJiraParametersStatusMapping
+		var ret CreateExportWorkflowActionUsingJira1ParametersStatusMapping
 		return ret
 	}
 	return *o.StatusMapping
@@ -231,7 +231,7 @@ func (o *CreateExportWorkflowActionUsingJira1Parameters) GetStatusMapping() Crea
 
 // GetStatusMappingOk returns a tuple with the StatusMapping field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateExportWorkflowActionUsingJira1Parameters) GetStatusMappingOk() (*CreateExportWorkflowActionUsingJiraParametersStatusMapping, bool) {
+func (o *CreateExportWorkflowActionUsingJira1Parameters) GetStatusMappingOk() (*CreateExportWorkflowActionUsingJira1ParametersStatusMapping, bool) {
 	if o == nil || IsNil(o.StatusMapping) {
 		return nil, false
 	}
@@ -247,13 +247,13 @@ func (o *CreateExportWorkflowActionUsingJira1Parameters) HasStatusMapping() bool
 	return false
 }
 
-// SetStatusMapping gets a reference to the given CreateExportWorkflowActionUsingJiraParametersStatusMapping and assigns it to the StatusMapping field.
-func (o *CreateExportWorkflowActionUsingJira1Parameters) SetStatusMapping(v CreateExportWorkflowActionUsingJiraParametersStatusMapping) {
+// SetStatusMapping gets a reference to the given CreateExportWorkflowActionUsingJira1ParametersStatusMapping and assigns it to the StatusMapping field.
+func (o *CreateExportWorkflowActionUsingJira1Parameters) SetStatusMapping(v CreateExportWorkflowActionUsingJira1ParametersStatusMapping) {
 	o.StatusMapping = &v
 }
 
 func (o CreateExportWorkflowActionUsingJira1Parameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -300,10 +300,10 @@ func (o *CreateExportWorkflowActionUsingJira1Parameters) UnmarshalJSON(data []by
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -370,3 +370,5 @@ func (v *NullableCreateExportWorkflowActionUsingJira1Parameters) UnmarshalJSON(s
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

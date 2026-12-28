@@ -22,7 +22,7 @@ type CreateExportWorkflowActionUsingServiceNow1ParametersResolution struct {
 	// close_code choice value. Null writes Solution provided.
 	Code *string `json:"code,omitempty"`
 	// close_notes. Null writes a generated note.
-	Notes                *string `json:"notes,omitempty"`
+	Notes *string `json:"notes,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *CreateExportWorkflowActionUsingServiceNow1ParametersResolution) SetNote
 }
 
 func (o CreateExportWorkflowActionUsingServiceNow1ParametersResolution) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,3 +190,5 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNow1ParametersResolution)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

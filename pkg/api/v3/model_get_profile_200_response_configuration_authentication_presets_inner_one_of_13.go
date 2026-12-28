@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 type satisfies the MappedNullable interface at compile time
@@ -20,16 +21,51 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationPresetsI
 
 // GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 struct for GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13
 type GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 struct {
-	Type                 ENUMCUSTOMBPCE                                                                                                                                  `json:"type"`
-	Users                []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13UsersInner                                                                 `json:"users"`
-	Environment          ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPROCEDURESITEMSPROPERTIESOPERATIONSITEMS4PROPERTIESPARAMETERSPROPERTIESENVIRONMENT `json:"environment"`
-	EnvironmentOverrides *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides                             `json:"environment_overrides,omitempty"`
-	Extractions          []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfExtractionsInner                                           `json:"extractions,omitempty"`
-	Injections           []GetProfile200ResponseConfigurationAuthenticationProceduresInnerInjectionsAnyOfInner                                                           `json:"injections,omitempty"`
+	Type ENUMCUSTOMBPCE `json:"type"`
+	Users []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13UsersInner `json:"users"`
+	Environment ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPROCEDURESITEMSPROPERTIESOPERATIONSITEMS4PROPERTIESPARAMETERSPROPERTIESENVIRONMENT `json:"environment"`
+	EnvironmentOverrides *GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOf4ParametersEnvironmentOverrides `json:"environment_overrides,omitempty"`
+	Extractions []GetProfile200ResponseConfigurationAuthenticationProceduresInnerOperationsInnerOneOfExtractionsInner `json:"extractions,omitempty"`
+	Injections []GetProfile200ResponseConfigurationAuthenticationProceduresInnerInjectionsAnyOfInner `json:"injections,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13
+
+func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type json.RawMessage `json:"type"`
+		Environment json.RawMessage `json:"environment"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "custom_bpce" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.Environment; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "environment")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "BP" && value != "CE" {
+			return fmt.Errorf("invalid value %q for property %s", value, "environment")
+		}
+	}
+	return nil
+}
 
 // NewGetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 instantiates a new GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13 object
 // This constructor will assign default values to properties that have it defined,
@@ -220,7 +256,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) Se
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -250,6 +286,9 @@ func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) ToM
 }
 
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -264,11 +303,22 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf13) Un
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -333,3 +383,5 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationPresetsInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

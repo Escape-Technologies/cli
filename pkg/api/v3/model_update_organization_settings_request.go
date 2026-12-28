@@ -22,7 +22,7 @@ type UpdateOrganizationSettingsRequest struct {
 	// The organization-wide AI system prompt. Pass an empty string to clear it.
 	AiSystemPrompt *string `json:"aiSystemPrompt,omitempty"`
 	// The issue SLA policy entries to update, keyed by severity
-	Slas                 []UpdateOrganizationSettingsRequestSlasInner `json:"slas,omitempty"`
+	Slas []UpdateOrganizationSettingsRequestSlasInner `json:"slas,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -110,7 +110,7 @@ func (o *UpdateOrganizationSettingsRequest) SetSlas(v []UpdateOrganizationSettin
 }
 
 func (o UpdateOrganizationSettingsRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -190,3 +190,5 @@ func (v *NullableUpdateOrganizationSettingsRequest) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

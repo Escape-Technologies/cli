@@ -20,8 +20,8 @@ var _ MappedNullable = &WorkflowFilterAnyOf1ParentLinksInner{}
 
 // WorkflowFilterAnyOf1ParentLinksInner struct for WorkflowFilterAnyOf1ParentLinksInner
 type WorkflowFilterAnyOf1ParentLinksInner struct {
-	ParentId             *string                                                   `json:"parentId,omitempty"`
-	Verb                 ENUMPROPERTIESPARENTLINKSPROPERTIESSETITEMSPROPERTIESVERB `json:"verb"`
+	ParentId *string `json:"parentId,omitempty"`
+	Verb ENUMPROPERTIESPARENTLINKSPROPERTIESSETITEMSPROPERTIESVERB `json:"verb"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -102,7 +102,7 @@ func (o *WorkflowFilterAnyOf1ParentLinksInner) SetVerb(v ENUMPROPERTIESPARENTLIN
 }
 
 func (o WorkflowFilterAnyOf1ParentLinksInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -136,10 +136,10 @@ func (o *WorkflowFilterAnyOf1ParentLinksInner) UnmarshalJSON(data []byte) (err e
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -201,3 +201,5 @@ func (v *NullableWorkflowFilterAnyOf1ParentLinksInner) UnmarshalJSON(src []byte)
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -23,7 +23,7 @@ func TestCommandSchemaRegistryIncludesDestructiveCommands(t *testing.T) {
 	// types, not the providedSchema wrapper they happen to share.
 	wantOutput := map[string]any{
 		"escape-cli profiles delete":         outputWithDryRun(v3.DeleteProfile200Response{}, v3.GetProfile200Response{}),
-		"escape-cli assets delete":           outputWithDryRun(v3.DeleteProfile200Response{}, v3.AssetDetailed1{}),
+		"escape-cli assets delete":           outputWithDryRun(v3.DeleteProfile200Response{}, v3.AssetDetailed{}),
 		"escape-cli assets bulk-delete":      outputWithDryRun(escape.BulkOperationResult{}, out.Message{}),
 		"escape-cli assets bulk-update":      outputWithDryRun(escape.BulkOperationResult{}, out.Message{}),
 		"escape-cli tags delete":             outputWithDryRun(v3.DeleteProfile200Response{}, v3.CreateTag200Response{}),

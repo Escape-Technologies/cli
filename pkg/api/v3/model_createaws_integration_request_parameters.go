@@ -21,8 +21,8 @@ var _ MappedNullable = &CreateawsIntegrationRequestParameters{}
 // CreateawsIntegrationRequestParameters The parameters of the integration
 type CreateawsIntegrationRequestParameters struct {
 	ExternalIntegrationRoleArn string `json:"external_integration_role_arn"`
-	ExternalId                 string `json:"external_id"`
-	AdditionalProperties       map[string]interface{}
+	ExternalId string `json:"external_id"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateawsIntegrationRequestParameters CreateawsIntegrationRequestParameters
@@ -95,7 +95,7 @@ func (o *CreateawsIntegrationRequestParameters) SetExternalId(v string) {
 }
 
 func (o CreateawsIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -128,10 +128,10 @@ func (o *CreateawsIntegrationRequestParameters) UnmarshalJSON(data []byte) (err 
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -193,3 +193,5 @@ func (v *NullableCreateawsIntegrationRequestParameters) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

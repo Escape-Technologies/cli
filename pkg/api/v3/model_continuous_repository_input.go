@@ -25,7 +25,7 @@ type ContinuousRepositoryInput struct {
 	// The branch to watch
 	Branch string `json:"branch"`
 	// Integration that reads the tip and supplies the clone credential
-	IntegrationId        string `json:"integrationId"`
+	IntegrationId string `json:"integrationId"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -124,7 +124,7 @@ func (o *ContinuousRepositoryInput) SetIntegrationId(v string) {
 }
 
 func (o ContinuousRepositoryInput) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -159,10 +159,10 @@ func (o *ContinuousRepositoryInput) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -225,3 +225,5 @@ func (v *NullableContinuousRepositoryInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

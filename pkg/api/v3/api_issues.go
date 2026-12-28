@@ -16,16 +16,17 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"reflect"
 	"strings"
+	"reflect"
 )
+
 
 // IssuesAPIService IssuesAPI service
 type IssuesAPIService service
 
 type ApiBulkTriggerIssueWorkflowsRequest struct {
-	ctx                              context.Context
-	ApiService                       *IssuesAPIService
+	ctx context.Context
+	ApiService *IssuesAPIService
 	bulkTriggerIssueWorkflowsRequest *BulkTriggerIssueWorkflowsRequest
 }
 
@@ -43,25 +44,24 @@ BulkTriggerIssueWorkflows Bulk trigger manual workflows on issues
 
 Trigger one or more manual workflows on every issue matching a filter predicate. For example, export all issues on a given asset to Jira. A non-empty `where` or `all: true` is required. Set `dryRun` to preview the matching issue IDs without triggering anything. Requests matching more than 10,000 issues are rejected: narrow the filter.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiBulkTriggerIssueWorkflowsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiBulkTriggerIssueWorkflowsRequest
 */
 func (a *IssuesAPIService) BulkTriggerIssueWorkflows(ctx context.Context) ApiBulkTriggerIssueWorkflowsRequest {
 	return ApiBulkTriggerIssueWorkflowsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return BulkTriggerIssueWorkflows200Response
+//  @return BulkTriggerIssueWorkflows200Response
 func (a *IssuesAPIService) BulkTriggerIssueWorkflowsExecute(r ApiBulkTriggerIssueWorkflowsRequest) (*BulkTriggerIssueWorkflows200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *BulkTriggerIssueWorkflows200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *BulkTriggerIssueWorkflows200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.BulkTriggerIssueWorkflows")
@@ -137,8 +137,8 @@ func (a *IssuesAPIService) BulkTriggerIssueWorkflowsExecute(r ApiBulkTriggerIssu
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -156,8 +156,8 @@ func (a *IssuesAPIService) BulkTriggerIssueWorkflowsExecute(r ApiBulkTriggerIssu
 }
 
 type ApiBulkUpdateIssuesRequest struct {
-	ctx                     context.Context
-	ApiService              *IssuesAPIService
+	ctx context.Context
+	ApiService *IssuesAPIService
 	bulkUpdateIssuesRequest *BulkUpdateIssuesRequest
 }
 
@@ -175,25 +175,24 @@ BulkUpdateIssues Bulk update issues
 
 Update the status and/or severity of multiple issues matching a filter predicate. For example, mark all LOW severity issues on a given asset as IGNORED, or reset severities to scanner values. A non-empty `where` or `all: true` is required. Matching issues you cannot edit are skipped, and the request is refused when you can edit none of them. Set `dryRun` to preview the IDs that would be updated without changing anything. Requests matching more than 10,000 issues are rejected: narrow the filter.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiBulkUpdateIssuesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiBulkUpdateIssuesRequest
 */
 func (a *IssuesAPIService) BulkUpdateIssues(ctx context.Context) ApiBulkUpdateIssuesRequest {
 	return ApiBulkUpdateIssuesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return BulkUpdateIssues200Response
+//  @return BulkUpdateIssues200Response
 func (a *IssuesAPIService) BulkUpdateIssuesExecute(r ApiBulkUpdateIssuesRequest) (*BulkUpdateIssues200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *BulkUpdateIssues200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *BulkUpdateIssues200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.BulkUpdateIssues")
@@ -269,8 +268,8 @@ func (a *IssuesAPIService) BulkUpdateIssuesExecute(r ApiBulkUpdateIssuesRequest)
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -288,9 +287,9 @@ func (a *IssuesAPIService) BulkUpdateIssuesExecute(r ApiBulkUpdateIssuesRequest)
 }
 
 type ApiCreateIssueCommentRequest struct {
-	ctx                       context.Context
-	ApiService                *IssuesAPIService
-	issueId                   string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	createAssetCommentRequest *CreateAssetCommentRequest
 }
 
@@ -309,27 +308,26 @@ CreateIssueComment Comment on an issue
 
 Add a comment to an issue.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiCreateIssueCommentRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiCreateIssueCommentRequest
 */
 func (a *IssuesAPIService) CreateIssueComment(ctx context.Context, issueId string) ApiCreateIssueCommentRequest {
 	return ApiCreateIssueCommentRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return CreateAssetComment200Response
+//  @return CreateAssetComment200Response
 func (a *IssuesAPIService) CreateIssueCommentExecute(r ApiCreateIssueCommentRequest) (*CreateAssetComment200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *CreateAssetComment200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *CreateAssetComment200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.CreateIssueComment")
@@ -406,8 +404,8 @@ func (a *IssuesAPIService) CreateIssueCommentExecute(r ApiCreateIssueCommentRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -417,8 +415,8 @@ func (a *IssuesAPIService) CreateIssueCommentExecute(r ApiCreateIssueCommentRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -428,8 +426,8 @@ func (a *IssuesAPIService) CreateIssueCommentExecute(r ApiCreateIssueCommentRequ
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -447,9 +445,9 @@ func (a *IssuesAPIService) CreateIssueCommentExecute(r ApiCreateIssueCommentRequ
 }
 
 type ApiExportIssuesCsvRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *IssuesAPIService
-	where      *string
+	where *string
 }
 
 // Filter predicate as a JSON-encoded IssueWhereInput string.
@@ -469,25 +467,24 @@ Export issues as a CSV file, optionally filtered by a JSON-encoded IssueWhereInp
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiExportIssuesCsvRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiExportIssuesCsvRequest
 */
 func (a *IssuesAPIService) ExportIssuesCsv(ctx context.Context) ApiExportIssuesCsvRequest {
 	return ApiExportIssuesCsvRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return string
+//  @return string
 func (a *IssuesAPIService) ExportIssuesCsvExecute(r ApiExportIssuesCsvRequest) (string, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue string
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  string
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.ExportIssuesCsv")
@@ -564,8 +561,8 @@ func (a *IssuesAPIService) ExportIssuesCsvExecute(r ApiExportIssuesCsvRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -575,8 +572,8 @@ func (a *IssuesAPIService) ExportIssuesCsvExecute(r ApiExportIssuesCsvRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -586,8 +583,8 @@ func (a *IssuesAPIService) ExportIssuesCsvExecute(r ApiExportIssuesCsvRequest) (
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -605,9 +602,9 @@ func (a *IssuesAPIService) ExportIssuesCsvExecute(r ApiExportIssuesCsvRequest) (
 }
 
 type ApiExportIssuesSarifRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *IssuesAPIService
-	where      *string
+	where *string
 }
 
 // Filter predicate as a JSON-encoded IssueWhereInput string.
@@ -627,25 +624,24 @@ Export issues as a SARIF 2.1.0 JSON file, optionally filtered by a JSON-encoded 
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiExportIssuesSarifRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiExportIssuesSarifRequest
 */
 func (a *IssuesAPIService) ExportIssuesSarif(ctx context.Context) ApiExportIssuesSarifRequest {
 	return ApiExportIssuesSarifRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return interface{}
+//  @return interface{}
 func (a *IssuesAPIService) ExportIssuesSarifExecute(r ApiExportIssuesSarifRequest) (interface{}, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue interface{}
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  interface{}
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.ExportIssuesSarif")
@@ -722,8 +718,8 @@ func (a *IssuesAPIService) ExportIssuesSarifExecute(r ApiExportIssuesSarifReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 401 {
@@ -733,8 +729,8 @@ func (a *IssuesAPIService) ExportIssuesSarifExecute(r ApiExportIssuesSarifReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 500 {
@@ -744,8 +740,8 @@ func (a *IssuesAPIService) ExportIssuesSarifExecute(r ApiExportIssuesSarifReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -763,9 +759,9 @@ func (a *IssuesAPIService) ExportIssuesSarifExecute(r ApiExportIssuesSarifReques
 }
 
 type ApiGenerateIssueAiRemediationRequest struct {
-	ctx                               context.Context
-	ApiService                        *IssuesAPIService
-	issueId                           string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	generateIssueAiRemediationRequest *GenerateIssueAiRemediationRequest
 }
 
@@ -783,27 +779,26 @@ GenerateIssueAiRemediation Generate AI remediation for an issue
 
 Trigger the asynchronous generation of AI remediation for an issue. Generation only schedules a job: read the result back with GET /v3/issues/{issueId}, on `remediation` for the full issue-panel remediation or on `aiRemediationSummary` for the short overview summary. Generating the full remediation clears the previous remediation and its feedback immediately. Generating the summary replaces the previous summary, and resets its rating, only once the generation job succeeds. Identical requests repeated within a short window are ignored and return `generated: false`.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiGenerateIssueAiRemediationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiGenerateIssueAiRemediationRequest
 */
 func (a *IssuesAPIService) GenerateIssueAiRemediation(ctx context.Context, issueId string) ApiGenerateIssueAiRemediationRequest {
 	return ApiGenerateIssueAiRemediationRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GenerateIssueAiRemediation200Response
+//  @return GenerateIssueAiRemediation200Response
 func (a *IssuesAPIService) GenerateIssueAiRemediationExecute(r ApiGenerateIssueAiRemediationRequest) (*GenerateIssueAiRemediation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GenerateIssueAiRemediation200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GenerateIssueAiRemediation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.GenerateIssueAiRemediation")
@@ -880,8 +875,8 @@ func (a *IssuesAPIService) GenerateIssueAiRemediationExecute(r ApiGenerateIssueA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -891,8 +886,8 @@ func (a *IssuesAPIService) GenerateIssueAiRemediationExecute(r ApiGenerateIssueA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -910,9 +905,9 @@ func (a *IssuesAPIService) GenerateIssueAiRemediationExecute(r ApiGenerateIssueA
 }
 
 type ApiGetIssueRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *IssuesAPIService
-	issueId    string
+	issueId string
 }
 
 func (r ApiGetIssueRequest) Execute() (*GetIssue200Response, *http.Response, error) {
@@ -924,27 +919,26 @@ GetIssue Get an issue
 
 Get an issue by ID
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiGetIssueRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiGetIssueRequest
 */
 func (a *IssuesAPIService) GetIssue(ctx context.Context, issueId string) ApiGetIssueRequest {
 	return ApiGetIssueRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetIssue200Response
+//  @return GetIssue200Response
 func (a *IssuesAPIService) GetIssueExecute(r ApiGetIssueRequest) (*GetIssue200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetIssue200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetIssue200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.GetIssue")
@@ -1019,8 +1013,8 @@ func (a *IssuesAPIService) GetIssueExecute(r ApiGetIssueRequest) (*GetIssue200Re
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1038,7 +1032,7 @@ func (a *IssuesAPIService) GetIssueExecute(r ApiGetIssueRequest) (*GetIssue200Re
 }
 
 type ApiGetIssueFunnelRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *IssuesAPIService
 	projectIds *GetIssueFunnelProjectIdsParameter
 }
@@ -1049,7 +1043,7 @@ func (r ApiGetIssueFunnelRequest) ProjectIds(projectIds GetIssueFunnelProjectIds
 	return r
 }
 
-func (r ApiGetIssueFunnelRequest) Execute() ([]GetIssueFunnel200ResponseInner, *http.Response, error) {
+func (r ApiGetIssueFunnelRequest) Execute() ([]IssueFunnelInner, *http.Response, error) {
 	return r.ApiService.GetIssueFunnelExecute(r)
 }
 
@@ -1058,25 +1052,24 @@ GetIssueFunnel Get issue funnel
 
 Get issue funnel data showing how issues distribute across severity/exposure steps: ALL → OPEN_ISSUES → EXPOSED → UNAUTHENTICATED → HIGH_BUSINESS_IMPACT → CRITICAL.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetIssueFunnelRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetIssueFunnelRequest
 */
 func (a *IssuesAPIService) GetIssueFunnel(ctx context.Context) ApiGetIssueFunnelRequest {
 	return ApiGetIssueFunnelRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return []GetIssueFunnel200ResponseInner
-func (a *IssuesAPIService) GetIssueFunnelExecute(r ApiGetIssueFunnelRequest) ([]GetIssueFunnel200ResponseInner, *http.Response, error) {
+//  @return []IssueFunnelInner
+func (a *IssuesAPIService) GetIssueFunnelExecute(r ApiGetIssueFunnelRequest) ([]IssueFunnelInner, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue []GetIssueFunnel200ResponseInner
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []IssueFunnelInner
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.GetIssueFunnel")
@@ -1162,13 +1155,13 @@ func (a *IssuesAPIService) GetIssueFunnelExecute(r ApiGetIssueFunnelRequest) ([]
 }
 
 type ApiGetIssueTrendsRequest struct {
-	ctx            context.Context
-	ApiService     *IssuesAPIService
-	after          *string
-	before         *string
-	interval       *string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	after *string
+	before *string
+	interval *string
 	applicationIds *GetIssueTrendsApplicationIdsParameter
-	projectIds     *ListProfilesProjectIdsParameter
+	projectIds *ListProfilesProjectIdsParameter
 }
 
 // Start date (ISO 8601)
@@ -1201,7 +1194,7 @@ func (r ApiGetIssueTrendsRequest) ProjectIds(projectIds ListProfilesProjectIdsPa
 	return r
 }
 
-func (r ApiGetIssueTrendsRequest) Execute() ([]GetIssueTrends200ResponseInner, *http.Response, error) {
+func (r ApiGetIssueTrendsRequest) Execute() ([]IssueTrendsInner, *http.Response, error) {
 	return r.ApiService.GetIssueTrendsExecute(r)
 }
 
@@ -1210,25 +1203,24 @@ GetIssueTrends Get issue severity trends
 
 Get time-bucketed issue counts by severity. Useful for tracking security posture over time.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiGetIssueTrendsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiGetIssueTrendsRequest
 */
 func (a *IssuesAPIService) GetIssueTrends(ctx context.Context) ApiGetIssueTrendsRequest {
 	return ApiGetIssueTrendsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return []GetIssueTrends200ResponseInner
-func (a *IssuesAPIService) GetIssueTrendsExecute(r ApiGetIssueTrendsRequest) ([]GetIssueTrends200ResponseInner, *http.Response, error) {
+//  @return []IssueTrendsInner
+func (a *IssuesAPIService) GetIssueTrendsExecute(r ApiGetIssueTrendsRequest) ([]IssueTrendsInner, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue []GetIssueTrends200ResponseInner
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []IssueTrendsInner
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.GetIssueTrends")
@@ -1252,9 +1244,6 @@ func (a *IssuesAPIService) GetIssueTrendsExecute(r ApiGetIssueTrendsRequest) ([]
 	parameterAddToHeaderOrQuery(localVarQueryParams, "before", r.before, "form", "")
 	if r.interval != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "interval", r.interval, "form", "")
-	} else {
-		var defaultValue string = "1 day"
-		r.interval = &defaultValue
 	}
 	if r.applicationIds != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "applicationIds", r.applicationIds, "form", "")
@@ -1331,9 +1320,9 @@ func (a *IssuesAPIService) GetIssueTrendsExecute(r ApiGetIssueTrendsRequest) ([]
 }
 
 type ApiListIssueActivitiesRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *IssuesAPIService
-	issueId    string
+	issueId string
 }
 
 func (r ApiListIssueActivitiesRequest) Execute() ([]ActivitySummarized, *http.Response, error) {
@@ -1345,27 +1334,26 @@ ListIssueActivities List activities of an issue
 
 List activities related to a specific issue.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiListIssueActivitiesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiListIssueActivitiesRequest
 */
 func (a *IssuesAPIService) ListIssueActivities(ctx context.Context, issueId string) ApiListIssueActivitiesRequest {
 	return ApiListIssueActivitiesRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return []ActivitySummarized
+//  @return []ActivitySummarized
 func (a *IssuesAPIService) ListIssueActivitiesExecute(r ApiListIssueActivitiesRequest) ([]ActivitySummarized, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue []ActivitySummarized
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  []ActivitySummarized
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.ListIssueActivities")
@@ -1440,8 +1428,8 @@ func (a *IssuesAPIService) ListIssueActivitiesExecute(r ApiListIssueActivitiesRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1459,38 +1447,38 @@ func (a *IssuesAPIService) ListIssueActivitiesExecute(r ApiListIssueActivitiesRe
 }
 
 type ApiListIssuesRequest struct {
-	ctx              context.Context
-	ApiService       *IssuesAPIService
-	cursor           *string
-	size             *int
-	sortType         *string
-	sortDirection    *string
-	profileIds       *string
-	assetIds         *string
-	domains          *string
-	ids              *string
-	names            *ListIssuesNamesParameter
-	scanIds          *string
-	tagIds           *string
-	projectIds       *ListScansProjectIdsParameter
-	targetIds        *ListIssuesTargetIdsParameter
+	ctx context.Context
+	ApiService *IssuesAPIService
+	cursor *string
+	size *int
+	sortType *string
+	sortDirection *string
+	profileIds *string
+	assetIds *string
+	domains *string
+	ids *string
+	names *ListIssuesNamesParameter
+	scanIds *string
+	tagIds *string
+	projectIds *ListScansProjectIdsParameter
+	targetIds *ListIssuesTargetIdsParameter
 	securityTestUids *ListIssuesSecurityTestUidsParameter
-	blacklistedIds   *ListIssuesBlacklistedIdsParameter
+	blacklistedIds *ListIssuesBlacklistedIdsParameter
 	blacklistedNames *ListIssuesBlacklistedNamesParameter
-	search           *string
-	jiraTicket       *string
-	noTags           *string
-	aiFalsePositive  *string
-	agentic          *string
-	risks            *[]string
-	assetClasses     *[]string
-	categories       *[]string
-	assetTypes       *[]string
-	assetStatuses    *[]string
-	scannerKinds     *[]string
-	severities       *[]string
-	status           *[]string
-	dnf              *string
+	search *string
+	jiraTicket *string
+	noTags *string
+	aiFalsePositive *string
+	agentic *string
+	risks *[]string
+	assetClasses *[]string
+	categories *[]string
+	assetTypes *[]string
+	assetStatuses *[]string
+	scannerKinds *[]string
+	severities *[]string
+	status *[]string
+	dnf *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -1682,25 +1670,24 @@ ListIssues List issues
 
 List and search issues of the organization.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListIssuesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListIssuesRequest
 */
 func (a *IssuesAPIService) ListIssues(ctx context.Context) ApiListIssuesRequest {
 	return ApiListIssuesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListIssues200Response
+//  @return ListIssues200Response
 func (a *IssuesAPIService) ListIssuesExecute(r ApiListIssuesRequest) (*ListIssues200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListIssues200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListIssues200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.ListIssues")
@@ -1719,18 +1706,12 @@ func (a *IssuesAPIService) ListIssuesExecute(r ApiListIssuesRequest) (*ListIssue
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.profileIds != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "profileIds", r.profileIds, "form", "")
@@ -1934,8 +1915,8 @@ func (a *IssuesAPIService) ListIssuesExecute(r ApiListIssuesRequest) (*ListIssue
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -1953,9 +1934,9 @@ func (a *IssuesAPIService) ListIssuesExecute(r ApiListIssuesRequest) (*ListIssue
 }
 
 type ApiNotifyIssueOwnersRequest struct {
-	ctx                      context.Context
-	ApiService               *IssuesAPIService
-	issueId                  string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	notifyIssueOwnersRequest *NotifyIssueOwnersRequest
 }
 
@@ -1973,27 +1954,26 @@ NotifyIssueOwners Notify issue owners
 
 Send an email notification to the owners of the asset associated with this issue.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiNotifyIssueOwnersRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiNotifyIssueOwnersRequest
 */
 func (a *IssuesAPIService) NotifyIssueOwners(ctx context.Context, issueId string) ApiNotifyIssueOwnersRequest {
 	return ApiNotifyIssueOwnersRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return NotifyIssueOwners200Response
+//  @return NotifyIssueOwners200Response
 func (a *IssuesAPIService) NotifyIssueOwnersExecute(r ApiNotifyIssueOwnersRequest) (*NotifyIssueOwners200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *NotifyIssueOwners200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *NotifyIssueOwners200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.NotifyIssueOwners")
@@ -2070,8 +2050,8 @@ func (a *IssuesAPIService) NotifyIssueOwnersExecute(r ApiNotifyIssueOwnersReques
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2089,9 +2069,9 @@ func (a *IssuesAPIService) NotifyIssueOwnersExecute(r ApiNotifyIssueOwnersReques
 }
 
 type ApiSaveIssueAiRemediationFeedbackRequest struct {
-	ctx                                   context.Context
-	ApiService                            *IssuesAPIService
-	issueId                               string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	saveIssueAiRemediationFeedbackRequest *SaveIssueAiRemediationFeedbackRequest
 }
 
@@ -2109,27 +2089,26 @@ SaveIssueAiRemediationFeedback Send feedback on AI remediation
 
 Record whether an AI remediation artefact was useful. Use `kind` to choose the full issue-panel remediation (`aiRemediationFeedback`) or the short overview summary (`aiRemediationSummaryFeedback`). Pass `feedback: null` to clear a previous rating.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiSaveIssueAiRemediationFeedbackRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiSaveIssueAiRemediationFeedbackRequest
 */
 func (a *IssuesAPIService) SaveIssueAiRemediationFeedback(ctx context.Context, issueId string) ApiSaveIssueAiRemediationFeedbackRequest {
 	return ApiSaveIssueAiRemediationFeedbackRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return SaveIssueAiRemediationFeedback200Response
+//  @return SaveIssueAiRemediationFeedback200Response
 func (a *IssuesAPIService) SaveIssueAiRemediationFeedbackExecute(r ApiSaveIssueAiRemediationFeedbackRequest) (*SaveIssueAiRemediationFeedback200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *SaveIssueAiRemediationFeedback200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *SaveIssueAiRemediationFeedback200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.SaveIssueAiRemediationFeedback")
@@ -2206,8 +2185,8 @@ func (a *IssuesAPIService) SaveIssueAiRemediationFeedbackExecute(r ApiSaveIssueA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2217,8 +2196,8 @@ func (a *IssuesAPIService) SaveIssueAiRemediationFeedbackExecute(r ApiSaveIssueA
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2236,9 +2215,9 @@ func (a *IssuesAPIService) SaveIssueAiRemediationFeedbackExecute(r ApiSaveIssueA
 }
 
 type ApiTriggerIssueManualWorkflowRequest struct {
-	ctx                               context.Context
-	ApiService                        *IssuesAPIService
-	issueId                           string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	triggerIssueManualWorkflowRequest *TriggerIssueManualWorkflowRequest
 }
 
@@ -2256,27 +2235,26 @@ TriggerIssueManualWorkflow Trigger a manual workflow on an issue
 
 Trigger a manual workflow for a specific issue, such as exporting the issue to Jira.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiTriggerIssueManualWorkflowRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiTriggerIssueManualWorkflowRequest
 */
 func (a *IssuesAPIService) TriggerIssueManualWorkflow(ctx context.Context, issueId string) ApiTriggerIssueManualWorkflowRequest {
 	return ApiTriggerIssueManualWorkflowRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return TriggerIssueManualWorkflow200Response
+//  @return TriggerIssueManualWorkflow200Response
 func (a *IssuesAPIService) TriggerIssueManualWorkflowExecute(r ApiTriggerIssueManualWorkflowRequest) (*TriggerIssueManualWorkflow200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *TriggerIssueManualWorkflow200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *TriggerIssueManualWorkflow200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.TriggerIssueManualWorkflow")
@@ -2353,8 +2331,8 @@ func (a *IssuesAPIService) TriggerIssueManualWorkflowExecute(r ApiTriggerIssueMa
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -2372,9 +2350,9 @@ func (a *IssuesAPIService) TriggerIssueManualWorkflowExecute(r ApiTriggerIssueMa
 }
 
 type ApiUpdateIssueRequest struct {
-	ctx                context.Context
-	ApiService         *IssuesAPIService
-	issueId            string
+	ctx context.Context
+	ApiService *IssuesAPIService
+	issueId string
 	updateIssueRequest *UpdateIssueRequest
 }
 
@@ -2393,27 +2371,26 @@ UpdateIssue Update an issue
 
 Update an issue by ID
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param issueId The issue ID
-	@return ApiUpdateIssueRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param issueId The issue ID
+ @return ApiUpdateIssueRequest
 */
 func (a *IssuesAPIService) UpdateIssue(ctx context.Context, issueId string) ApiUpdateIssueRequest {
 	return ApiUpdateIssueRequest{
 		ApiService: a,
-		ctx:        ctx,
-		issueId:    issueId,
+		ctx: ctx,
+		issueId: issueId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return UpdateIssue200Response
+//  @return UpdateIssue200Response
 func (a *IssuesAPIService) UpdateIssueExecute(r ApiUpdateIssueRequest) (*UpdateIssue200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *UpdateIssue200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UpdateIssue200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "IssuesAPIService.UpdateIssue")
@@ -2490,8 +2467,8 @@ func (a *IssuesAPIService) UpdateIssueExecute(r ApiUpdateIssueRequest) (*UpdateI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -2501,8 +2478,8 @@ func (a *IssuesAPIService) UpdateIssueExecute(r ApiUpdateIssueRequest) (*UpdateI
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

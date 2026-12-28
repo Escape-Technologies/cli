@@ -16,15 +16,16 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"reflect"
 	"strings"
+	"reflect"
 )
+
 
 // ScenarioTemplatesAPIService ScenarioTemplatesAPI service
 type ScenarioTemplatesAPIService service
 
 type ApiDeleteScenarioTemplateRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScenarioTemplatesAPIService
 	templateId string
 }
@@ -40,27 +41,26 @@ Deletes one Security Intelligence scenario template. Requires AI pentesting and 
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateId The scenario template id
-	@return ApiDeleteScenarioTemplateRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param templateId The scenario template id
+ @return ApiDeleteScenarioTemplateRequest
 */
 func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplate(ctx context.Context, templateId string) ApiDeleteScenarioTemplateRequest {
 	return ApiDeleteScenarioTemplateRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		templateId: templateId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return DeleteScenarioTemplate200Response
+//  @return DeleteScenarioTemplate200Response
 func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplateExecute(r ApiDeleteScenarioTemplateRequest) (*DeleteScenarioTemplate200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodDelete
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *DeleteScenarioTemplate200Response
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *DeleteScenarioTemplate200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScenarioTemplatesAPIService.DeleteScenarioTemplate")
@@ -135,8 +135,8 @@ func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplateExecute(r ApiDeleteS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -146,8 +146,8 @@ func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplateExecute(r ApiDeleteS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -157,8 +157,8 @@ func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplateExecute(r ApiDeleteS
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -176,7 +176,7 @@ func (a *ScenarioTemplatesAPIService) DeleteScenarioTemplateExecute(r ApiDeleteS
 }
 
 type ApiGetScenarioTemplateRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScenarioTemplatesAPIService
 	templateId string
 }
@@ -192,27 +192,26 @@ Returns one Security Intelligence scenario template, including its steps and the
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateId The scenario template id
-	@return ApiGetScenarioTemplateRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param templateId The scenario template id
+ @return ApiGetScenarioTemplateRequest
 */
 func (a *ScenarioTemplatesAPIService) GetScenarioTemplate(ctx context.Context, templateId string) ApiGetScenarioTemplateRequest {
 	return ApiGetScenarioTemplateRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		templateId: templateId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetScenarioTemplate200Response
+//  @return GetScenarioTemplate200Response
 func (a *ScenarioTemplatesAPIService) GetScenarioTemplateExecute(r ApiGetScenarioTemplateRequest) (*GetScenarioTemplate200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetScenarioTemplate200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetScenarioTemplate200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScenarioTemplatesAPIService.GetScenarioTemplate")
@@ -287,8 +286,8 @@ func (a *ScenarioTemplatesAPIService) GetScenarioTemplateExecute(r ApiGetScenari
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -306,10 +305,10 @@ func (a *ScenarioTemplatesAPIService) GetScenarioTemplateExecute(r ApiGetScenari
 }
 
 type ApiLinkScenarioTemplateProfileRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScenarioTemplatesAPIService
 	templateId string
-	profileId  string
+	profileId string
 }
 
 func (r ApiLinkScenarioTemplateProfileRequest) Execute() (*LinkScenarioTemplateProfile200Response, *http.Response, error) {
@@ -323,29 +322,28 @@ Enables a Security Intelligence scenario template on an AI pentest profile. The 
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateId The scenario template id
-	@param profileId The AI pentest profile id
-	@return ApiLinkScenarioTemplateProfileRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param templateId The scenario template id
+ @param profileId The AI pentest profile id
+ @return ApiLinkScenarioTemplateProfileRequest
 */
 func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfile(ctx context.Context, templateId string, profileId string) ApiLinkScenarioTemplateProfileRequest {
 	return ApiLinkScenarioTemplateProfileRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		templateId: templateId,
-		profileId:  profileId,
+		profileId: profileId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return LinkScenarioTemplateProfile200Response
+//  @return LinkScenarioTemplateProfile200Response
 func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfileExecute(r ApiLinkScenarioTemplateProfileRequest) (*LinkScenarioTemplateProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPut
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *LinkScenarioTemplateProfile200Response
+		localVarHTTPMethod   = http.MethodPut
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *LinkScenarioTemplateProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScenarioTemplatesAPIService.LinkScenarioTemplateProfile")
@@ -421,8 +419,8 @@ func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfileExecute(r ApiLi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -432,8 +430,8 @@ func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfileExecute(r ApiLi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -443,8 +441,8 @@ func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfileExecute(r ApiLi
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -462,12 +460,12 @@ func (a *ScenarioTemplatesAPIService) LinkScenarioTemplateProfileExecute(r ApiLi
 }
 
 type ApiListScenarioTemplatesRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScenarioTemplatesAPIService
-	cursor     *string
-	size       *int
-	status     *[]string
-	search     *string
+	cursor *string
+	size *int
+	status *[]string
+	search *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -505,25 +503,24 @@ List the Security Intelligence scenario templates of the organization. The respo
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListScenarioTemplatesRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListScenarioTemplatesRequest
 */
 func (a *ScenarioTemplatesAPIService) ListScenarioTemplates(ctx context.Context) ApiListScenarioTemplatesRequest {
 	return ApiListScenarioTemplatesRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListScenarioTemplates200Response
+//  @return ListScenarioTemplates200Response
 func (a *ScenarioTemplatesAPIService) ListScenarioTemplatesExecute(r ApiListScenarioTemplatesRequest) (*ListScenarioTemplates200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListScenarioTemplates200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListScenarioTemplates200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScenarioTemplatesAPIService.ListScenarioTemplates")
@@ -542,9 +539,6 @@ func (a *ScenarioTemplatesAPIService) ListScenarioTemplatesExecute(r ApiListScen
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.status != nil {
 		t := *r.status
@@ -620,8 +614,8 @@ func (a *ScenarioTemplatesAPIService) ListScenarioTemplatesExecute(r ApiListScen
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -631,8 +625,8 @@ func (a *ScenarioTemplatesAPIService) ListScenarioTemplatesExecute(r ApiListScen
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -650,10 +644,10 @@ func (a *ScenarioTemplatesAPIService) ListScenarioTemplatesExecute(r ApiListScen
 }
 
 type ApiUnlinkScenarioTemplateProfileRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *ScenarioTemplatesAPIService
 	templateId string
-	profileId  string
+	profileId string
 }
 
 func (r ApiUnlinkScenarioTemplateProfileRequest) Execute() (*UnlinkScenarioTemplateProfile200Response, *http.Response, error) {
@@ -667,29 +661,28 @@ Disables a Security Intelligence scenario template on an AI pentest profile. Unl
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param templateId The scenario template id
-	@param profileId The AI pentest profile id
-	@return ApiUnlinkScenarioTemplateProfileRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param templateId The scenario template id
+ @param profileId The AI pentest profile id
+ @return ApiUnlinkScenarioTemplateProfileRequest
 */
 func (a *ScenarioTemplatesAPIService) UnlinkScenarioTemplateProfile(ctx context.Context, templateId string, profileId string) ApiUnlinkScenarioTemplateProfileRequest {
 	return ApiUnlinkScenarioTemplateProfileRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 		templateId: templateId,
-		profileId:  profileId,
+		profileId: profileId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return UnlinkScenarioTemplateProfile200Response
+//  @return UnlinkScenarioTemplateProfile200Response
 func (a *ScenarioTemplatesAPIService) UnlinkScenarioTemplateProfileExecute(r ApiUnlinkScenarioTemplateProfileRequest) (*UnlinkScenarioTemplateProfile200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodDelete
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *UnlinkScenarioTemplateProfile200Response
+		localVarHTTPMethod   = http.MethodDelete
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *UnlinkScenarioTemplateProfile200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ScenarioTemplatesAPIService.UnlinkScenarioTemplateProfile")
@@ -765,8 +758,8 @@ func (a *ScenarioTemplatesAPIService) UnlinkScenarioTemplateProfileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 403 {
@@ -776,8 +769,8 @@ func (a *ScenarioTemplatesAPIService) UnlinkScenarioTemplateProfileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -787,8 +780,8 @@ func (a *ScenarioTemplatesAPIService) UnlinkScenarioTemplateProfileExecute(r Api
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

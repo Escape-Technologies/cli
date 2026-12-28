@@ -21,8 +21,8 @@ var _ MappedNullable = &StartValidation200Response{}
 // StartValidation200Response struct for StartValidation200Response
 type StartValidation200Response struct {
 	// Identifier for this validation; use it when polling for status
-	Id                   string               `json:"id"`
-	Status               ENUMPROPERTIESSTATUS `json:"status"`
+	Id string `json:"id"`
+	Status ENUMPROPERTIESSTATUS `json:"status"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,7 +96,7 @@ func (o *StartValidation200Response) SetStatus(v ENUMPROPERTIESSTATUS) {
 }
 
 func (o StartValidation200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -129,10 +129,10 @@ func (o *StartValidation200Response) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -194,3 +194,5 @@ func (v *NullableStartValidation200Response) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

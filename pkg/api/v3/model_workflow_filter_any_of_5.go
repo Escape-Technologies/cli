@@ -19,10 +19,11 @@ var _ MappedNullable = &WorkflowFilterAnyOf5{}
 
 // WorkflowFilterAnyOf5 struct for WorkflowFilterAnyOf5
 type WorkflowFilterAnyOf5 struct {
-	Search               *string                          `json:"search,omitempty"`
-	Enabled              *bool                            `json:"enabled,omitempty"`
-	Type                 []ENUMPROPERTIESDEFAULTPROXYTYPE `json:"type,omitempty"`
-	Dnf                  interface{}                      `json:"dnf,omitempty"`
+	Search *string `json:"search,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
+	Type []ENUMPROPERTIESDEFAULTPROXYTYPE `json:"type,omitempty"`
+	// DNF filter clauses.
+	Dnf interface{} `json:"dnf,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -175,7 +176,7 @@ func (o *WorkflowFilterAnyOf5) SetDnf(v interface{}) {
 }
 
 func (o WorkflowFilterAnyOf5) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -263,3 +264,5 @@ func (v *NullableWorkflowFilterAnyOf5) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

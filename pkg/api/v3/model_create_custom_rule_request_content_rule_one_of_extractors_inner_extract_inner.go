@@ -18,7 +18,7 @@ import (
 
 // CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner - struct for CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner
 type CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner struct {
-	CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf  *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf
+	CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf
 	CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf1 *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf1
 	CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf2 *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf2
 	CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf3 *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf3
@@ -91,6 +91,7 @@ func CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf8AsC
 		CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf8: v,
 	}
 }
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) UnmarshalJSON(data []byte) error {
@@ -265,6 +266,10 @@ func (dst *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) U
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner): %v", err)
+		}
+
 		return fmt.Errorf("data failed to match schemas in oneOf(CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner)")
 	}
 }
@@ -311,7 +316,7 @@ func (src CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) Ma
 }
 
 // Get the actual instance
-func (obj *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) GetActualInstance() interface{} {
+func (obj *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
@@ -356,7 +361,7 @@ func (obj *CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) G
 }
 
 // Get the actual instance value
-func (obj CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) GetActualInstanceValue() interface{} {
+func (obj CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInner) GetActualInstanceValue() (interface{}) {
 	if obj.CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf != nil {
 		return *obj.CreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractInnerOneOf
 	}
@@ -432,3 +437,5 @@ func (v *NullableCreateCustomRuleRequestContentRuleOneOfExtractorsInnerExtractIn
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -19,11 +19,11 @@ var _ MappedNullable = &CreateExportWorkflowActionUsingServiceNow1Parameters{}
 
 // CreateExportWorkflowActionUsingServiceNow1Parameters struct for CreateExportWorkflowActionUsingServiceNow1Parameters
 type CreateExportWorkflowActionUsingServiceNow1Parameters struct {
-	PropertiesMapping       []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInner       `json:"propertiesMapping,omitempty"`
+	PropertiesMapping []CreateExportWorkflowActionUsingServiceNowParametersPropertiesMappingInner `json:"propertiesMapping,omitempty"`
 	StaticPropertiesMapping []CreateExportWorkflowActionUsingServiceNowParametersStaticPropertiesMappingInner `json:"staticPropertiesMapping,omitempty"`
-	StatusMapping           *CreateExportWorkflowActionUsingServiceNowParametersStatusMapping                 `json:"statusMapping,omitempty"`
-	Resolution              *CreateExportWorkflowActionUsingServiceNow1ParametersResolution                   `json:"resolution,omitempty"`
-	AdditionalProperties    map[string]interface{}
+	StatusMapping *CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping `json:"statusMapping,omitempty"`
+	Resolution *CreateExportWorkflowActionUsingServiceNow1ParametersResolution `json:"resolution,omitempty"`
+	AdditionalProperties map[string]interface{}
 }
 
 type _CreateExportWorkflowActionUsingServiceNow1Parameters CreateExportWorkflowActionUsingServiceNow1Parameters
@@ -110,9 +110,9 @@ func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) SetStaticProperti
 }
 
 // GetStatusMapping returns the StatusMapping field value if set, zero value otherwise.
-func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) GetStatusMapping() CreateExportWorkflowActionUsingServiceNowParametersStatusMapping {
+func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) GetStatusMapping() CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping {
 	if o == nil || IsNil(o.StatusMapping) {
-		var ret CreateExportWorkflowActionUsingServiceNowParametersStatusMapping
+		var ret CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping
 		return ret
 	}
 	return *o.StatusMapping
@@ -120,7 +120,7 @@ func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) GetStatusMapping(
 
 // GetStatusMappingOk returns a tuple with the StatusMapping field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) GetStatusMappingOk() (*CreateExportWorkflowActionUsingServiceNowParametersStatusMapping, bool) {
+func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) GetStatusMappingOk() (*CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping, bool) {
 	if o == nil || IsNil(o.StatusMapping) {
 		return nil, false
 	}
@@ -136,8 +136,8 @@ func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) HasStatusMapping(
 	return false
 }
 
-// SetStatusMapping gets a reference to the given CreateExportWorkflowActionUsingServiceNowParametersStatusMapping and assigns it to the StatusMapping field.
-func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) SetStatusMapping(v CreateExportWorkflowActionUsingServiceNowParametersStatusMapping) {
+// SetStatusMapping gets a reference to the given CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping and assigns it to the StatusMapping field.
+func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) SetStatusMapping(v CreateExportWorkflowActionUsingServiceNow1ParametersStatusMapping) {
 	o.StatusMapping = &v
 }
 
@@ -174,7 +174,7 @@ func (o *CreateExportWorkflowActionUsingServiceNow1Parameters) SetResolution(v C
 }
 
 func (o CreateExportWorkflowActionUsingServiceNow1Parameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -262,3 +262,5 @@ func (v *NullableCreateExportWorkflowActionUsingServiceNow1Parameters) Unmarshal
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

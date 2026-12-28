@@ -21,8 +21,8 @@ var _ MappedNullable = &ViewSortInput{}
 // ViewSortInput The sort of the view
 type ViewSortInput struct {
 	// The key to sort by.
-	Id                   string                                                   `json:"id"`
-	Direction            ENUMPROPERTIESDATAITEMSPROPERTIESSORTPROPERTIESDIRECTION `json:"direction"`
+	Id string `json:"id"`
+	Direction ENUMPROPERTIESDATAITEMSPROPERTIESSORTPROPERTIESDIRECTION `json:"direction"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -96,7 +96,7 @@ func (o *ViewSortInput) SetDirection(v ENUMPROPERTIESDATAITEMSPROPERTIESSORTPROP
 }
 
 func (o ViewSortInput) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -129,10 +129,10 @@ func (o *ViewSortInput) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -194,3 +194,5 @@ func (v *NullableViewSortInput) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

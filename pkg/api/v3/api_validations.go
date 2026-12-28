@@ -19,12 +19,13 @@ import (
 	"strings"
 )
 
+
 // ValidationsAPIService ValidationsAPI service
 type ValidationsAPIService service
 
 type ApiGetValidationRequest struct {
-	ctx          context.Context
-	ApiService   *ValidationsAPIService
+	ctx context.Context
+	ApiService *ValidationsAPIService
 	validationId string
 }
 
@@ -39,27 +40,26 @@ Returns the current status, progress, output, and events for a validation starte
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param validationId Identifier returned by the start endpoint
-	@return ApiGetValidationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param validationId Identifier returned by the start endpoint
+ @return ApiGetValidationRequest
 */
 func (a *ValidationsAPIService) GetValidation(ctx context.Context, validationId string) ApiGetValidationRequest {
 	return ApiGetValidationRequest{
-		ApiService:   a,
-		ctx:          ctx,
+		ApiService: a,
+		ctx: ctx,
 		validationId: validationId,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetValidation200Response
+//  @return GetValidation200Response
 func (a *ValidationsAPIService) GetValidationExecute(r ApiGetValidationRequest) (*GetValidation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetValidation200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetValidation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ValidationsAPIService.GetValidation")
@@ -134,8 +134,8 @@ func (a *ValidationsAPIService) GetValidationExecute(r ApiGetValidationRequest) 
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -153,8 +153,8 @@ func (a *ValidationsAPIService) GetValidationExecute(r ApiGetValidationRequest) 
 }
 
 type ApiStartValidationRequest struct {
-	ctx                    context.Context
-	ApiService             *ValidationsAPIService
+	ctx context.Context
+	ApiService *ValidationsAPIService
 	startValidationRequest *StartValidationRequest
 }
 
@@ -174,25 +174,24 @@ Validates that a target (asset) is reachable and in scope without running a full
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiStartValidationRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiStartValidationRequest
 */
 func (a *ValidationsAPIService) StartValidation(ctx context.Context) ApiStartValidationRequest {
 	return ApiStartValidationRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return StartValidation200Response
+//  @return StartValidation200Response
 func (a *ValidationsAPIService) StartValidationExecute(r ApiStartValidationRequest) (*StartValidation200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *StartValidation200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StartValidation200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ValidationsAPIService.StartValidation")
@@ -268,8 +267,8 @@ func (a *ValidationsAPIService) StartValidationExecute(r ApiStartValidationReque
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

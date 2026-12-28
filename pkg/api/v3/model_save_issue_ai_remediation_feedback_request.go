@@ -21,7 +21,7 @@ var _ MappedNullable = &SaveIssueAiRemediationFeedbackRequest{}
 type SaveIssueAiRemediationFeedbackRequest struct {
 	Kind *ENUMPROPERTIESKIND `json:"kind,omitempty"`
 	// Whether the remediation was useful. Pass null to clear the feedback.
-	Feedback             *bool `json:"feedback,omitempty"`
+	Feedback *bool `json:"feedback,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -109,7 +109,7 @@ func (o *SaveIssueAiRemediationFeedbackRequest) SetFeedback(v bool) {
 }
 
 func (o SaveIssueAiRemediationFeedbackRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -189,3 +189,5 @@ func (v *NullableSaveIssueAiRemediationFeedbackRequest) UnmarshalJSON(src []byte
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

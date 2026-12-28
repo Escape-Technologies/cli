@@ -19,15 +19,16 @@ import (
 	"strings"
 )
 
+
 // RetestsAPIService RetestsAPI service
 type RetestsAPIService service
 
 type ApiGetRetestRequest struct {
-	ctx        context.Context
+	ctx context.Context
 	ApiService *RetestsAPIService
-	id         string
-	cursor     *string
-	size       *int
+	id string
+	cursor *string
+	size *int
 }
 
 // The cursor to start the reports page from. Returned as nextCursor on the previous response.
@@ -53,27 +54,26 @@ Get a retest by scan ID. Reports are cursor-paginated. Returns 404 if the scan i
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@param id The scan ID of the retest
-	@return ApiGetRetestRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id The scan ID of the retest
+ @return ApiGetRetestRequest
 */
 func (a *RetestsAPIService) GetRetest(ctx context.Context, id string) ApiGetRetestRequest {
 	return ApiGetRetestRequest{
 		ApiService: a,
-		ctx:        ctx,
-		id:         id,
+		ctx: ctx,
+		id: id,
 	}
 }
 
 // Execute executes the request
-//
-//	@return GetRetest200Response
+//  @return GetRetest200Response
 func (a *RetestsAPIService) GetRetestExecute(r ApiGetRetestRequest) (*GetRetest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *GetRetest200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *GetRetest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RetestsAPIService.GetRetest")
@@ -93,9 +93,6 @@ func (a *RetestsAPIService) GetRetestExecute(r ApiGetRetestRequest) (*GetRetest2
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
@@ -157,8 +154,8 @@ func (a *RetestsAPIService) GetRetestExecute(r ApiGetRetestRequest) (*GetRetest2
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 404 {
@@ -168,8 +165,8 @@ func (a *RetestsAPIService) GetRetestExecute(r ApiGetRetestRequest) (*GetRetest2
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -187,13 +184,13 @@ func (a *RetestsAPIService) GetRetestExecute(r ApiGetRetestRequest) (*GetRetest2
 }
 
 type ApiListRetestsRequest struct {
-	ctx           context.Context
-	ApiService    *RetestsAPIService
-	cursor        *string
-	size          *int
-	sortType      *string
+	ctx context.Context
+	ApiService *RetestsAPIService
+	cursor *string
+	size *int
+	sortType *string
 	sortDirection *string
-	profileIds    *string
+	profileIds *string
 }
 
 // The cursor to start the pagination from. Returned by the previous page response. If not provided, the first page will be returned.
@@ -237,25 +234,24 @@ List issue retests of the organization. The id of each item is the scan id.
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiListRetestsRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiListRetestsRequest
 */
 func (a *RetestsAPIService) ListRetests(ctx context.Context) ApiListRetestsRequest {
 	return ApiListRetestsRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return ListRetests200Response
+//  @return ListRetests200Response
 func (a *RetestsAPIService) ListRetestsExecute(r ApiListRetestsRequest) (*ListRetests200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodGet
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *ListRetests200Response
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *ListRetests200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RetestsAPIService.ListRetests")
@@ -274,18 +270,12 @@ func (a *RetestsAPIService) ListRetestsExecute(r ApiListRetestsRequest) (*ListRe
 	}
 	if r.size != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "size", r.size, "form", "")
-	} else {
-		var defaultValue int = 50
-		r.size = &defaultValue
 	}
 	if r.sortType != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortType", r.sortType, "form", "")
 	}
 	if r.sortDirection != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "sortDirection", r.sortDirection, "form", "")
-	} else {
-		var defaultValue string = "asc"
-		r.sortDirection = &defaultValue
 	}
 	if r.profileIds != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "profileIds", r.profileIds, "form", "")
@@ -350,8 +340,8 @@ func (a *RetestsAPIService) ListRetestsExecute(r ApiListRetestsRequest) (*ListRe
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}
@@ -369,8 +359,8 @@ func (a *RetestsAPIService) ListRetestsExecute(r ApiListRetestsRequest) (*ListRe
 }
 
 type ApiStartRetestRequest struct {
-	ctx                context.Context
-	ApiService         *RetestsAPIService
+	ctx context.Context
+	ApiService *RetestsAPIService
 	startRetestRequest *StartRetestRequest
 }
 
@@ -391,25 +381,24 @@ Start an issue retest on a DAST, AI pentest, network pentest or mobile pentest p
 
 Beta: subject to change.
 
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiStartRetestRequest
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @return ApiStartRetestRequest
 */
 func (a *RetestsAPIService) StartRetest(ctx context.Context) ApiStartRetestRequest {
 	return ApiStartRetestRequest{
 		ApiService: a,
-		ctx:        ctx,
+		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//
-//	@return StartRetest200Response
+//  @return StartRetest200Response
 func (a *RetestsAPIService) StartRetestExecute(r ApiStartRetestRequest) (*StartRetest200Response, *http.Response, error) {
 	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *StartRetest200Response
+		localVarHTTPMethod   = http.MethodPost
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *StartRetest200Response
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "RetestsAPIService.StartRetest")
@@ -485,8 +474,8 @@ func (a *RetestsAPIService) StartRetestExecute(r ApiStartRetestRequest) (*StartR
 				newErr.error = err.Error()
 				return localVarReturnValue, localVarHTTPResponse, newErr
 			}
-			newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
-			newErr.model = v
+					newErr.error = formatErrorMessage(localVarHTTPResponse.Status, &v)
+					newErr.model = v
 		}
 		return localVarReturnValue, localVarHTTPResponse, newErr
 	}

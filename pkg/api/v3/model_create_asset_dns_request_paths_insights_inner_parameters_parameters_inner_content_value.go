@@ -19,10 +19,10 @@ var _ MappedNullable = &CreateAssetDNSRequestPathsInsightsInnerParametersParamet
 
 // CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue struct for CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue
 type CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue struct {
-	Schema               map[string]interface{}                                                                               `json:"schema,omitempty"`
-	Example              NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample                      `json:"example,omitempty"`
-	Examples             map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExamplesValue             `json:"examples,omitempty"`
-	Encoding             map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValue `json:"encoding,omitempty"`
+	Schema map[string]*interface{} `json:"schema,omitempty"`
+	Example NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample `json:"example,omitempty"`
+	Examples map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExamplesValue `json:"examples,omitempty"`
+	Encoding map[string]CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValueEncodingValue `json:"encoding,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -46,9 +46,9 @@ func NewCreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentV
 }
 
 // GetSchema returns the Schema field value if set, zero value otherwise.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) GetSchema() map[string]interface{} {
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) GetSchema() map[string]*interface{} {
 	if o == nil || IsNil(o.Schema) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Schema
@@ -56,9 +56,9 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 
 // GetSchemaOk returns a tuple with the Schema field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) GetSchemaOk() (map[string]interface{}, bool) {
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) GetSchemaOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Schema) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Schema, true
 }
@@ -72,8 +72,8 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 	return false
 }
 
-// SetSchema gets a reference to the given map[string]interface{} and assigns it to the Schema field.
-func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) SetSchema(v map[string]interface{}) {
+// SetSchema gets a reference to the given map[string]*interface{} and assigns it to the Schema field.
+func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) SetSchema(v map[string]*interface{}) {
 	o.Schema = v
 }
 
@@ -109,7 +109,6 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) SetExample(v CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerExample) {
 	o.Example.Set(&v)
 }
-
 // SetExampleNil sets the value for Example to be an explicit nil
 func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) SetExampleNil() {
 	o.Example.Set(nil)
@@ -185,7 +184,7 @@ func (o *CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContent
 }
 
 func (o CreateAssetDNSRequestPathsInsightsInnerParametersParametersInnerContentValue) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -273,3 +272,5 @@ func (v *NullableCreateAssetDNSRequestPathsInsightsInnerParametersParametersInne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

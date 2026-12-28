@@ -20,8 +20,8 @@ var _ MappedNullable = &UpdateservicenowIntegrationRequestParameters{}
 
 // UpdateservicenowIntegrationRequestParameters The new parameters of the integration
 type UpdateservicenowIntegrationRequestParameters struct {
-	InstanceUrl          string                                                  `json:"instance_url"`
-	Credentials          CreateservicenowIntegrationRequestParametersCredentials `json:"credentials"`
+	InstanceUrl string `json:"instance_url"`
+	Credentials CreateservicenowIntegrationRequestParametersCredentials `json:"credentials"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -95,7 +95,7 @@ func (o *UpdateservicenowIntegrationRequestParameters) SetCredentials(v Createse
 }
 
 func (o UpdateservicenowIntegrationRequestParameters) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -128,10 +128,10 @@ func (o *UpdateservicenowIntegrationRequestParameters) UnmarshalJSON(data []byte
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -193,3 +193,5 @@ func (v *NullableUpdateservicenowIntegrationRequestParameters) UnmarshalJSON(src
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

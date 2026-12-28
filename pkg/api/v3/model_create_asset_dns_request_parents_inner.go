@@ -20,8 +20,8 @@ var _ MappedNullable = &CreateAssetDNSRequestParentsInner{}
 
 // CreateAssetDNSRequestParentsInner struct for CreateAssetDNSRequestParentsInner
 type CreateAssetDNSRequestParentsInner struct {
-	AssetUri             string                                   `json:"asset_uri"`
-	Verb                 ENUMPROPERTIESPARENTSITEMSPROPERTIESVERB `json:"verb"`
+	AssetUri string `json:"asset_uri"`
+	Verb ENUMPROPERTIESPARENTSITEMSPROPERTIESVERB `json:"verb"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -95,7 +95,7 @@ func (o *CreateAssetDNSRequestParentsInner) SetVerb(v ENUMPROPERTIESPARENTSITEMS
 }
 
 func (o CreateAssetDNSRequestParentsInner) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -128,10 +128,10 @@ func (o *CreateAssetDNSRequestParentsInner) UnmarshalJSON(data []byte) (err erro
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -193,3 +193,5 @@ func (v *NullableCreateAssetDNSRequestParentsInner) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

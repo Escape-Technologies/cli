@@ -20,13 +20,13 @@ var _ MappedNullable = &BulkUpdateSecurityTestsRequest{}
 // BulkUpdateSecurityTestsRequest struct for BulkUpdateSecurityTestsRequest
 type BulkUpdateSecurityTestsRequest struct {
 	// The new enabled state to apply
-	Enabled        *bool                                                                                               `json:"enabled,omitempty"`
+	Enabled *bool `json:"enabled,omitempty"`
 	CustomSeverity *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY `json:"customSeverity,omitempty"`
-	Where          *BulkUpdateSecurityTestsRequestWhere                                                                `json:"where,omitempty"`
+	Where *BulkUpdateSecurityTestsRequestWhere `json:"where,omitempty"`
 	// Set to true to target every security test. Mutually exclusive with a non-empty `where`.
 	All *bool `json:"all,omitempty"`
 	// Return the matching security test IDs and count without updating anything
-	DryRun               *bool `json:"dryRun,omitempty"`
+	DryRun *bool `json:"dryRun,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -210,7 +210,7 @@ func (o *BulkUpdateSecurityTestsRequest) SetDryRun(v bool) {
 }
 
 func (o BulkUpdateSecurityTestsRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -302,3 +302,5 @@ func (v *NullableBulkUpdateSecurityTestsRequest) UnmarshalJSON(src []byte) error
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

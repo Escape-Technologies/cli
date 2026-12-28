@@ -12,8 +12,8 @@ package v3
 
 import (
 	"encoding/json"
-	"fmt"
 	"time"
+	"fmt"
 )
 
 // checks if the CreateOrganizationScannerConfiguration200Response type satisfies the MappedNullable interface at compile time
@@ -24,7 +24,7 @@ type CreateOrganizationScannerConfiguration200Response struct {
 	// The scanner configuration ID
 	Id string `json:"id"`
 	// When this scanner configuration was created
-	CreatedAt            time.Time `json:"createdAt"`
+	CreatedAt time.Time `json:"createdAt"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -98,7 +98,7 @@ func (o *CreateOrganizationScannerConfiguration200Response) SetCreatedAt(v time.
 }
 
 func (o CreateOrganizationScannerConfiguration200Response) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -131,10 +131,10 @@ func (o *CreateOrganizationScannerConfiguration200Response) UnmarshalJSON(data [
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -196,3 +196,5 @@ func (v *NullableCreateOrganizationScannerConfiguration200Response) UnmarshalJSO
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

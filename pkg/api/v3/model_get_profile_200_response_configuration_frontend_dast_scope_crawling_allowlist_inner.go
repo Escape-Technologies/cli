@@ -18,7 +18,7 @@ import (
 
 // GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner - struct for GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner
 type GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner struct {
-	GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf  *GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf
+	GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf *GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf
 	GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf1 *GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf1
 	GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf2 *GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf2
 	GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf6 *GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf6
@@ -51,6 +51,7 @@ func GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf6AsGetProfile200R
 		GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf6: v,
 	}
 }
+
 
 // Unmarshal JSON data into one of the pointers in the struct
 func (dst *GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner) UnmarshalJSON(data []byte) error {
@@ -135,6 +136,10 @@ func (dst *GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistI
 	} else if match == 1 {
 		return nil // exactly one match
 	} else { // no match
+		if err != nil {
+			return fmt.Errorf("data failed to match schemas in oneOf(GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner): %v", err)
+		}
+
 		return fmt.Errorf("data failed to match schemas in oneOf(GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner)")
 	}
 }
@@ -161,7 +166,7 @@ func (src GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistIn
 }
 
 // Get the actual instance
-func (obj *GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner) GetActualInstance() interface{} {
+func (obj *GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner) GetActualInstance() (interface{}) {
 	if obj == nil {
 		return nil
 	}
@@ -186,7 +191,7 @@ func (obj *GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistI
 }
 
 // Get the actual instance value
-func (obj GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner) GetActualInstanceValue() interface{} {
+func (obj GetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllowlistInner) GetActualInstanceValue() (interface{}) {
 	if obj.GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf != nil {
 		return *obj.GetProfile200ResponseConfigurationScopeAllowlistInnerOneOf
 	}
@@ -242,3 +247,5 @@ func (v *NullableGetProfile200ResponseConfigurationFrontendDastScopeCrawlingAllo
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

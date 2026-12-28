@@ -106,3 +106,4 @@ func (v *NullableListLinearIntegrationRunsSortType) UnmarshalJSON(src []byte) er
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+

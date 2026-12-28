@@ -13,6 +13,7 @@ package v3
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
 // checks if the GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 type satisfies the MappedNullable interface at compile time
@@ -20,15 +21,50 @@ var _ MappedNullable = &GetProfile200ResponseConfigurationAuthenticationPresetsI
 
 // GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 struct for GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7
 type GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 struct {
-	Type                 ENUMCOGNITOUSERPASS                                                                        `json:"type"`
-	Users                []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf1UsersInner             `json:"users"`
-	Region               ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPRESETSITEMS7PROPERTIESREGION `json:"region"`
-	ClientId             string                                                                                     `json:"client_id"`
-	ClientSecret         *string                                                                                    `json:"client_secret,omitempty"`
+	Type ENUMCOGNITOUSERPASS `json:"type"`
+	Users []GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf1UsersInner `json:"users"`
+	Region ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTHENTICATIONPROPERTIESPRESETSITEMS7PROPERTIESREGION `json:"region"`
+	ClientId string `json:"client_id"`
+	ClientSecret *string `json:"client_secret,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
 type _GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7
+
+func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) validateStringEnumValues(data []byte) error {
+	var fields struct {
+		Type json.RawMessage `json:"type"`
+		Region json.RawMessage `json:"region"`
+	}
+	if err := json.Unmarshal(data, &fields); err != nil {
+		return err
+	}
+	if raw := fields.Type; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "type")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "cognito_userpass" {
+			return fmt.Errorf("invalid value %q for property %s", value, "type")
+		}
+	}
+	if raw := fields.Region; raw != nil {
+		if string(raw) == "null" {
+			return fmt.Errorf("invalid null value for property %s", "region")
+		}
+		var value string
+		if err := json.Unmarshal(raw, &value); err != nil {
+			return err
+		}
+		if value != "af-south-1" && value != "ap-east-1" && value != "ap-northeast-1" && value != "ap-northeast-2" && value != "ap-northeast-3" && value != "ap-south-1" && value != "ap-southeast-1" && value != "ap-southeast-2" && value != "ca-central-1" && value != "cn-north-1" && value != "cn-northwest-1" && value != "eu-central-1" && value != "eu-north-1" && value != "eu-south-1" && value != "eu-west-1" && value != "eu-west-2" && value != "eu-west-3" && value != "me-south-1" && value != "sa-east-1" && value != "us-east-1" && value != "us-east-2" && value != "us-west-1" && value != "us-west-2" {
+			return fmt.Errorf("invalid value %q for property %s", value, "region")
+		}
+	}
+	return nil
+}
 
 // NewGetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 instantiates a new GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7 object
 // This constructor will assign default values to properties that have it defined,
@@ -180,7 +216,7 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) Set
 }
 
 func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -205,6 +241,9 @@ func (o GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) ToMa
 }
 
 func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) UnmarshalJSON(data []byte) (err error) {
+	if err := o.validateStringEnumValues(data); err != nil {
+		return err
+	}
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -220,11 +259,22 @@ func (o *GetProfile200ResponseConfigurationAuthenticationPresetsInnerOneOf7) Unm
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
+	lookupRequiredProperty := func(requiredProperty string) (interface{}, string, bool) {
+		if value, exists := allProperties[requiredProperty]; exists {
+			return value, requiredProperty, true
+		}
+		for name, value := range allProperties {
+			if strings.EqualFold(name, requiredProperty) {
+				return value, name, true
+			}
+		}
+		return nil, "", false
+	}
+	for _, requiredProperty := range(requiredProperties) {
+		if _, _, exists := lookupRequiredProperty(requiredProperty); !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
 	}
@@ -288,3 +338,5 @@ func (v *NullableGetProfile200ResponseConfigurationAuthenticationPresetsInnerOne
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

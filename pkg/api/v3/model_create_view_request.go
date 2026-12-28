@@ -21,20 +21,20 @@ var _ MappedNullable = &CreateViewRequest{}
 // CreateViewRequest struct for CreateViewRequest
 type CreateViewRequest struct {
 	// The name of the view
-	Name   string                                                `json:"name"`
+	Name string `json:"name"`
 	Target ENUMPROPERTIESDATAITEMSPROPERTIESVIEWPROPERTIESTARGET `json:"target"`
 	// The project to scope the view to
 	ProjectId *string `json:"projectId,omitempty"`
 	// The filters of the view, in the shape of the target where-input
-	Filters map[string]interface{} `json:"filters,omitempty"`
+	Filters map[string]*interface{} `json:"filters,omitempty"`
 	// The widget IDs of the view
 	Widgets []string `json:"widgets,omitempty"`
 	// The column IDs of the view
 	Columns []string `json:"columns,omitempty"`
 	// The group-by keys of the view
-	GroupBy              []string        `json:"groupBy,omitempty"`
-	Sort                 *ViewSortInput  `json:"sort,omitempty"`
-	GroupSort            *ViewSortInput1 `json:"groupSort,omitempty"`
+	GroupBy []string `json:"groupBy,omitempty"`
+	Sort *ViewSortInput `json:"sort,omitempty"`
+	GroupSort *ViewSortInput `json:"groupSort,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -140,9 +140,9 @@ func (o *CreateViewRequest) SetProjectId(v string) {
 }
 
 // GetFilters returns the Filters field value if set, zero value otherwise.
-func (o *CreateViewRequest) GetFilters() map[string]interface{} {
+func (o *CreateViewRequest) GetFilters() map[string]*interface{} {
 	if o == nil || IsNil(o.Filters) {
-		var ret map[string]interface{}
+		var ret map[string]*interface{}
 		return ret
 	}
 	return o.Filters
@@ -150,9 +150,9 @@ func (o *CreateViewRequest) GetFilters() map[string]interface{} {
 
 // GetFiltersOk returns a tuple with the Filters field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateViewRequest) GetFiltersOk() (map[string]interface{}, bool) {
+func (o *CreateViewRequest) GetFiltersOk() (map[string]*interface{}, bool) {
 	if o == nil || IsNil(o.Filters) {
-		return map[string]interface{}{}, false
+		return map[string]*interface{}{}, false
 	}
 	return o.Filters, true
 }
@@ -166,8 +166,8 @@ func (o *CreateViewRequest) HasFilters() bool {
 	return false
 }
 
-// SetFilters gets a reference to the given map[string]interface{} and assigns it to the Filters field.
-func (o *CreateViewRequest) SetFilters(v map[string]interface{}) {
+// SetFilters gets a reference to the given map[string]*interface{} and assigns it to the Filters field.
+func (o *CreateViewRequest) SetFilters(v map[string]*interface{}) {
 	o.Filters = v
 }
 
@@ -300,9 +300,9 @@ func (o *CreateViewRequest) SetSort(v ViewSortInput) {
 }
 
 // GetGroupSort returns the GroupSort field value if set, zero value otherwise.
-func (o *CreateViewRequest) GetGroupSort() ViewSortInput1 {
+func (o *CreateViewRequest) GetGroupSort() ViewSortInput {
 	if o == nil || IsNil(o.GroupSort) {
-		var ret ViewSortInput1
+		var ret ViewSortInput
 		return ret
 	}
 	return *o.GroupSort
@@ -310,7 +310,7 @@ func (o *CreateViewRequest) GetGroupSort() ViewSortInput1 {
 
 // GetGroupSortOk returns a tuple with the GroupSort field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CreateViewRequest) GetGroupSortOk() (*ViewSortInput1, bool) {
+func (o *CreateViewRequest) GetGroupSortOk() (*ViewSortInput, bool) {
 	if o == nil || IsNil(o.GroupSort) {
 		return nil, false
 	}
@@ -326,13 +326,13 @@ func (o *CreateViewRequest) HasGroupSort() bool {
 	return false
 }
 
-// SetGroupSort gets a reference to the given ViewSortInput1 and assigns it to the GroupSort field.
-func (o *CreateViewRequest) SetGroupSort(v ViewSortInput1) {
+// SetGroupSort gets a reference to the given ViewSortInput and assigns it to the GroupSort field.
+func (o *CreateViewRequest) SetGroupSort(v ViewSortInput) {
 	o.GroupSort = &v
 }
 
 func (o CreateViewRequest) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -386,10 +386,10 @@ func (o *CreateViewRequest) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -458,3 +458,5 @@ func (v *NullableCreateViewRequest) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

@@ -15,9 +15,10 @@ import (
 	"fmt"
 )
 
+
 // BulkUpdateIssuesRequestSeverity The new severity to apply. Pass null to reset to the scanner severity.
 type BulkUpdateIssuesRequestSeverity struct {
-	BulkUpdateIssuesRequestSeverityAnyOf                                                               *BulkUpdateIssuesRequestSeverityAnyOf
+	BulkUpdateIssuesRequestSeverityAnyOf *BulkUpdateIssuesRequestSeverityAnyOf
 	ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY *ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY
 }
 
@@ -30,7 +31,7 @@ func (dst *BulkUpdateIssuesRequestSeverity) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into BulkUpdateIssuesRequestSeverityAnyOf
-	err = json.Unmarshal(data, &dst.BulkUpdateIssuesRequestSeverityAnyOf)
+	err = json.Unmarshal(data, &dst.BulkUpdateIssuesRequestSeverityAnyOf);
 	if err == nil {
 		jsonBulkUpdateIssuesRequestSeverityAnyOf, _ := json.Marshal(dst.BulkUpdateIssuesRequestSeverityAnyOf)
 		if string(jsonBulkUpdateIssuesRequestSeverityAnyOf) == "{}" { // empty struct
@@ -43,7 +44,7 @@ func (dst *BulkUpdateIssuesRequestSeverity) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY
-	err = json.Unmarshal(data, &dst.ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY)
+	err = json.Unmarshal(data, &dst.ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY);
 	if err == nil {
 		jsonENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY, _ := json.Marshal(dst.ENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY)
 		if string(jsonENUMPROPERTIESASSETPROPERTIESSTATISTICSPROPERTIESISSUESPROPERTIESSEVERITIESITEMSPROPERTIESSEVERITY) == "{}" { // empty struct
@@ -70,6 +71,7 @@ func (src BulkUpdateIssuesRequestSeverity) MarshalJSON() ([]byte, error) {
 
 	return nil, nil // no data in anyOf schemas
 }
+
 
 type NullableBulkUpdateIssuesRequestSeverity struct {
 	value *BulkUpdateIssuesRequestSeverity
@@ -106,3 +108,5 @@ func (v *NullableBulkUpdateIssuesRequestSeverity) UnmarshalJSON(src []byte) erro
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

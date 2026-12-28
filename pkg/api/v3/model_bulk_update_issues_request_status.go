@@ -15,9 +15,10 @@ import (
 	"fmt"
 )
 
+
 // BulkUpdateIssuesRequestStatus The new status to apply
 type BulkUpdateIssuesRequestStatus struct {
-	BulkUpdateIssuesRequestStatusAnyOf        *BulkUpdateIssuesRequestStatusAnyOf
+	BulkUpdateIssuesRequestStatusAnyOf *BulkUpdateIssuesRequestStatusAnyOf
 	ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS *ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS
 }
 
@@ -25,7 +26,7 @@ type BulkUpdateIssuesRequestStatus struct {
 func (dst *BulkUpdateIssuesRequestStatus) UnmarshalJSON(data []byte) error {
 	var err error
 	// try to unmarshal JSON data into BulkUpdateIssuesRequestStatusAnyOf
-	err = json.Unmarshal(data, &dst.BulkUpdateIssuesRequestStatusAnyOf)
+	err = json.Unmarshal(data, &dst.BulkUpdateIssuesRequestStatusAnyOf);
 	if err == nil {
 		jsonBulkUpdateIssuesRequestStatusAnyOf, _ := json.Marshal(dst.BulkUpdateIssuesRequestStatusAnyOf)
 		if string(jsonBulkUpdateIssuesRequestStatusAnyOf) == "{}" { // empty struct
@@ -38,7 +39,7 @@ func (dst *BulkUpdateIssuesRequestStatus) UnmarshalJSON(data []byte) error {
 	}
 
 	// try to unmarshal JSON data into ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS
-	err = json.Unmarshal(data, &dst.ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS)
+	err = json.Unmarshal(data, &dst.ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS);
 	if err == nil {
 		jsonENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS, _ := json.Marshal(dst.ENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS)
 		if string(jsonENUMPROPERTIESFILTERPROPERTIESSTATUSITEMS) == "{}" { // empty struct
@@ -65,6 +66,7 @@ func (src BulkUpdateIssuesRequestStatus) MarshalJSON() ([]byte, error) {
 
 	return nil, nil // no data in anyOf schemas
 }
+
 
 type NullableBulkUpdateIssuesRequestStatus struct {
 	value *BulkUpdateIssuesRequestStatus
@@ -101,3 +103,5 @@ func (v *NullableBulkUpdateIssuesRequestStatus) UnmarshalJSON(src []byte) error 
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+

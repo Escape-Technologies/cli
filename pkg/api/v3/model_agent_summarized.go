@@ -23,7 +23,7 @@ type AgentSummarized struct {
 	// The id of the agent
 	Id string `json:"id"`
 	// The title of the agent
-	Title  string                                  `json:"title"`
+	Title string `json:"title"`
 	Status ENUMPROPERTIESDATAITEMSPROPERTIESSTATUS `json:"status"`
 	// The parent agent id, when nested
 	ParentId *string `json:"parentId,omitempty"`
@@ -38,7 +38,7 @@ type AgentSummarized struct {
 	// The date and time the agent started
 	StartedAt *string `json:"startedAt,omitempty"`
 	// The date and time the agent finished
-	FinishedAt           *string `json:"finishedAt,omitempty"`
+	FinishedAt *string `json:"finishedAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -347,7 +347,7 @@ func (o *AgentSummarized) SetFinishedAt(v string) {
 }
 
 func (o AgentSummarized) MarshalJSON() ([]byte, error) {
-	toSerialize, err := o.ToMap()
+	toSerialize,err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
 	}
@@ -401,10 +401,10 @@ func (o *AgentSummarized) UnmarshalJSON(data []byte) (err error) {
 	err = json.Unmarshal(data, &allProperties)
 
 	if err != nil {
-		return err
+		return err;
 	}
 
-	for _, requiredProperty := range requiredProperties {
+	for _, requiredProperty := range(requiredProperties) {
 		if _, exists := allProperties[requiredProperty]; !exists {
 			return fmt.Errorf("no value given for required property %v", requiredProperty)
 		}
@@ -474,3 +474,5 @@ func (v *NullableAgentSummarized) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
+
+
