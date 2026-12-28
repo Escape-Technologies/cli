@@ -82,6 +82,21 @@ func TestWrapWithMetricsSkipsSessionOnUnauthorized(t *testing.T) {
 	}
 }
 
+func TestWrapWithMetricsSkipsSessionWhenTheTokenWasNotChecked(t *testing.T) {
+	resetSessions(t)
+
+	handler := wrapWithMetrics(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusServiceUnavailable)
+	}))
+
+	request := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/mcp", http.NoBody)
+	request.Header.Set("Authorization", "Bearer esc_mcp_random")
+	handler.ServeHTTP(httptest.NewRecorder(), request)
+	if count := activeSessionTracker.Count(); count != 0 {
+		t.Fatalf("503 response must not count as a session, got %v", count)
+	}
+}
+
 func TestSessionTrackerCountExpiresWithoutTraffic(t *testing.T) {
 	resetSessions(t)
 

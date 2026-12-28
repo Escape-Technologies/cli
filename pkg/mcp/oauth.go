@@ -66,6 +66,7 @@ type oauthHandlers struct {
 	upstreamClient    *http.Client
 	validationCache   map[string]int64
 	validationCacheMu sync.Mutex
+	tokens            *tokenAPI
 	// TODO(mcp-oauth): seenJTI and validationCache are process-local.
 	// mcp.escape.tech must run as a single replica (or with sticky routing
 	// keyed on jti) until we move jti to a shared short-TTL store such as
@@ -92,6 +93,8 @@ type oauthConfig struct {
 	ResourceURL         string
 	PublicAPIURL        string
 	OAuthPrivateKeyPath string
+	APIURL              string
+	APISecret           string
 }
 
 // newOAuthHandlers bootstraps the RSA keypair and prepares the shared state.
@@ -133,6 +136,11 @@ func newOAuthHandlers(cfg oauthConfig) (*oauthHandlers, error) {
 		return nil, errors.New("IssuerURL is required")
 	}
 
+	tokens, err := newTokenAPI(cfg.APIURL, cfg.APISecret)
+	if err != nil {
+		return nil, err
+	}
+
 	handlers := &oauthHandlers{
 		privateKey:      privateKey,
 		publicKey:       publicKey,
@@ -148,6 +156,7 @@ func newOAuthHandlers(cfg oauthConfig) (*oauthHandlers, error) {
 		seenJTI:         make(map[string]int64),
 		validationCache: make(map[string]int64),
 		upstreamClient:  &http.Client{Timeout: 5 * time.Second}, //nolint:mnd
+		tokens:          tokens,
 	}
 
 	return handlers, nil
@@ -180,9 +189,9 @@ func (h *oauthHandlers) ServeJWKS(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, doc, false)
 }
 
-// ServeToken is the OAuth 2.1 token endpoint. It decrypts the JWE code,
-// validates PKCE + jti + exp + redirect_uri + client_id, and returns the
-// embedded api key as the access token.
+// ServeToken is the OAuth 2.1 token endpoint. A code signed by the API and a
+// refresh token are decided by the API, whose answer is passed on unchanged. An
+// encrypted code is redeemed here, for the user's API key.
 func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 	if req.Method != http.MethodPost {
 		h.writeOAuthError(w, http.StatusMethodNotAllowed, "invalid_request", "method not allowed")
@@ -194,9 +203,36 @@ func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	if grantType := req.Form.Get("grant_type"); grantType != "authorization_code" {
+	grantType := req.Form.Get("grant_type")
+	if grantType != "authorization_code" && grantType != "refresh_token" {
 		h.writeOAuthError(w, http.StatusBadRequest, "unsupported_grant_type",
 			fmt.Sprintf("grant_type %q is not supported", grantType))
+
+		return
+	}
+
+	clientID := req.Form.Get("client_id")
+	if clientID == "" {
+		h.writeOAuthError(w, http.StatusBadRequest, "invalid_request", "missing client_id")
+		return
+	}
+
+	// Clients drop a stored registration on invalid_client and register again,
+	// so this answer comes before the code or the refresh token is looked at.
+	if clientID != oauthClientID {
+		h.writeOAuthError(w, http.StatusBadRequest, "invalid_client", "unknown client_id")
+		return
+	}
+
+	if grantType == "refresh_token" {
+		refreshToken := req.Form.Get("refresh_token")
+		if refreshToken == "" {
+			h.writeOAuthError(w, http.StatusBadRequest, "invalid_request", "missing refresh_token")
+			return
+		}
+
+		answer, err := h.tokens.Refresh(req.Context(), refreshToken)
+		h.writeOAuthAnswer(w, answer, err)
 
 		return
 	}
@@ -204,15 +240,28 @@ func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 	code := req.Form.Get("code")
 	codeVerifier := req.Form.Get("code_verifier")
 	redirectURI := req.Form.Get("redirect_uri")
-	clientID := req.Form.Get("client_id")
 
-	if code == "" || codeVerifier == "" || redirectURI == "" || clientID == "" {
+	if code == "" || codeVerifier == "" || redirectURI == "" {
 		h.writeOAuthError(w, http.StatusBadRequest, "invalid_request",
-			"missing one of code, code_verifier, redirect_uri, client_id")
+			"missing one of code, code_verifier, redirect_uri")
 
 		return
 	}
 
+	if isSignedToken(code) {
+		answer, err := h.tokens.Redeem(req.Context(), code, codeVerifier, clientID, redirectURI)
+		h.writeOAuthAnswer(w, answer, err)
+
+		return
+	}
+
+	h.redeemEncryptedCode(w, code, codeVerifier, redirectURI)
+}
+
+// redeemEncryptedCode decrypts the JWE code, validates PKCE + jti + exp +
+// redirect_uri + client_id, and returns the embedded api key as the access
+// token.
+func (h *oauthHandlers) redeemEncryptedCode(w http.ResponseWriter, code, codeVerifier, redirectURI string) {
 	payload, err := h.decryptCode(code)
 	if err != nil {
 		h.writeOAuthError(w, http.StatusBadRequest, "invalid_grant", "unable to decrypt authorization code")
@@ -235,8 +284,8 @@ func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	// Exact-match client_id and redirect_uri with the encrypted payload.
-	if subtle.ConstantTimeCompare([]byte(clientID), []byte(payload.ClientID)) != 1 {
+	// ServeToken accepts one client_id only, so the code must hold the same.
+	if payload.ClientID != oauthClientID {
 		h.writeOAuthError(w, http.StatusBadRequest, "invalid_grant", "client_id mismatch")
 		return
 	}
@@ -251,11 +300,6 @@ func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 	// compromised authorize path.
 	if !allowRedirect(payload.RedirectURI) {
 		h.writeOAuthError(w, http.StatusBadRequest, "invalid_grant", "redirect_uri is not accepted")
-		return
-	}
-
-	if payload.ClientID != oauthClientID {
-		h.writeOAuthError(w, http.StatusBadRequest, "invalid_grant", "unknown client_id")
 		return
 	}
 
@@ -279,6 +323,27 @@ func (h *oauthHandlers) ServeToken(w http.ResponseWriter, req *http.Request) {
 	}, true)
 }
 
+// writeOAuthAnswer passes the decision of the API on to the MCP client, or tells
+// it to try later when there is none.
+func (h *oauthHandlers) writeOAuthAnswer(w http.ResponseWriter, answer *tokenAPIAnswer, err error) {
+	if err != nil {
+		h.writeUnavailable(w)
+		return
+	}
+
+	h.setNoCacheHeaders(w)
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(answer.status)
+	_, _ = w.Write(answer.body)
+}
+
+// writeUnavailable answers when the API could not decide. It carries no
+// WWW-Authenticate header and no invalid_grant: on either one a client gives up
+// a connection that is still good.
+func (h *oauthHandlers) writeUnavailable(w http.ResponseWriter) {
+	h.writeOAuthError(w, http.StatusServiceUnavailable, "temporarily_unavailable", "try again later")
+}
+
 // WriteUnauthorized emits the canonical 401 + WWW-Authenticate response
 // used whenever the MCP /mcp endpoint receives a missing or invalid
 // credential. Also sets the no-store cache headers.
@@ -297,16 +362,13 @@ func (h *oauthHandlers) WriteUnauthorized(w http.ResponseWriter, errorCode, desc
 	}, false) // Headers already set above; writeJSON won't override.
 }
 
-// ValidateAPIKey hits the upstream API's /v3/me to check the key is
-// active (not revoked). Cached per-hash for validationCacheTTL.
-// Returns true if the key is valid. Takes a context so upstream
+// validateCredential hits the upstream API's /v3/me to check that an API key
+// or a session token, given as an Authorization header, is active (not
+// revoked). Cached per-hash for validationCacheTTL.
+// Returns true if it is valid. Takes a context so upstream
 // validation inherits the caller's timeout / cancellation.
-func (h *oauthHandlers) ValidateAPIKey(ctx context.Context, apiKey string) bool {
-	if apiKey == "" {
-		return false
-	}
-
-	hash := sha256.Sum256([]byte(apiKey))
+func (h *oauthHandlers) validateCredential(ctx context.Context, authorization string) bool {
+	hash := sha256.Sum256([]byte(authorization))
 	cacheKey := hex.EncodeToString(hash[:])
 
 	now := time.Now().Unix()
@@ -341,7 +403,7 @@ func (h *oauthHandlers) ValidateAPIKey(ctx context.Context, apiKey string) bool 
 		return false
 	}
 
-	req.Header.Set("Authorization", "Key "+apiKey)
+	req.Header.Set("Authorization", authorization)
 	req.Header.Set("Accept", "application/json")
 
 	resp, err := h.upstreamClient.Do(req)

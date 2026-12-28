@@ -42,6 +42,12 @@ type ServerOptions struct {
 	IssuerURL           string
 	ResourceURL         string
 	OAuthPrivateKeyPath string
+	// OAuthAPIURL and OAuthAPISecret give access to the API that makes and
+	// checks MCP tokens. Without both, MCP tokens and the codes signed by the
+	// API are answered 503; with only one of them Serve returns an error.
+	// Ignored when OAuth is off.
+	OAuthAPIURL    string
+	OAuthAPISecret string
 }
 
 // Server is the embedded MCP server that exposes CLI commands over HTTP.
@@ -100,6 +106,8 @@ func (s *Server) Serve(ctx context.Context) error {
 			ResourceURL:         s.options.ResourceURL,
 			PublicAPIURL:        s.options.PublicAPIURL,
 			OAuthPrivateKeyPath: s.options.OAuthPrivateKeyPath,
+			APIURL:              s.options.OAuthAPIURL,
+			APISecret:           s.options.OAuthAPISecret,
 		})
 		if err != nil {
 			return fmt.Errorf("initialize oauth handlers: %w", err)
@@ -111,6 +119,10 @@ func (s *Server) Serve(ctx context.Context) error {
 				ctx,
 				"oauth: using ephemeral RSA keypair (no --oauth-private-key); tokens minted before restart become unredeemable",
 			)
+		}
+
+		if s.options.OAuthAPIURL == "" {
+			slog.WarnContext(ctx, "oauth: MCP tokens are off (no --oauth-api-url and no API_MCP_ACCESS_TOKEN)")
 		}
 	}
 
@@ -230,54 +242,64 @@ func (s *Server) protocolServer() (*mcpserver.MCPServer, error) {
 //  1. auth_method telemetry (see auth.go AuthMethod).
 //  2. a requireValidAuth gate when OAuth is enabled — absent creds AND
 //     revoked/invalid creds both produce 401 + WWW-Authenticate so MCP
-//     clients re-run discovery. When OAuth is disabled (locally-run CLI)
-//     only telemetry is added; the downstream handler surfaces auth
-//     errors via its existing JSON-RPC path.
+//     clients re-run discovery. An MCP token the API could not check gets a
+//     503 instead: a 401 would make the client connect again for nothing.
+//     When OAuth is disabled (locally-run CLI) only telemetry is added; the
+//     downstream handler surfaces auth errors via its existing JSON-RPC path.
+//
+// The credentials it settles on travel in the context of next.
 func wrapWithAuthMiddleware(next http.Handler, oauth *oauthHandlers) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
-		// InjectAuthContext has already run via the mcp-go HTTPContextFunc,
-		// so the method+key are already available in context. Re-derive
-		// here as well because the streamable handler constructs its own
-		// context internally and this HTTP middleware runs earlier.
-		ctx := InjectAuthContext(req.Context(), req)
-		req = req.WithContext(ctx)
+		ctx := req.Context()
+		auth := authFromRequest(req)
+		slog.InfoContext(ctx, "mcp.request", "auth_method", string(auth.Method))
 
-		method := authMethodFromContext(ctx)
-		slog.InfoContext(ctx, "mcp.request", "auth_method", string(method))
+		switch {
+		case oauth == nil:
+		case auth.Method == AuthMethodMCPToken:
+			sessionToken, err := oauth.tokens.Exchange(ctx, credentialFromRequest(req))
+			if errors.Is(err, errMCPTokenRefused) {
+				recordAuthFailure("invalid_mcp_token")
 
-		if oauth != nil {
-			apiKey := apiKeyFromRequest(req)
-			if apiKey == "" {
-				recordAuthFailure("missing_credentials")
-
-				oauth.WriteUnauthorized(w, "invalid_token", "missing credentials")
+				oauth.WriteUnauthorized(w, "invalid_token", "revoked, expired or invalid token")
 
 				return
 			}
 
-			if !oauth.ValidateAPIKey(ctx, apiKey) {
-				recordAuthFailure("invalid_api_key")
-
-				oauth.WriteUnauthorized(w, "invalid_token", "revoked or invalid api key")
+			if err != nil {
+				oauth.writeUnavailable(w)
 
 				return
 			}
+
+			auth.Authorization = "Bearer " + sessionToken
+			if report, ok := ctx.Value(authReportKey{}).(*Auth); ok {
+				*report = auth
+			}
+		case auth.publicAPIAuthorization() == "":
+			recordAuthFailure("missing_credentials")
+
+			oauth.WriteUnauthorized(w, "invalid_token", "missing credentials")
+
+			return
+		case !oauth.validateCredential(ctx, auth.publicAPIAuthorization()):
+			if auth.Method == AuthMethodSessionToken {
+				recordAuthFailure("invalid_session_token")
+
+				oauth.WriteUnauthorized(w, "invalid_token", "expired or invalid session token")
+
+				return
+			}
+
+			recordAuthFailure("invalid_api_key")
+
+			oauth.WriteUnauthorized(w, "invalid_token", "revoked or invalid api key")
+
+			return
 		}
 
-		next.ServeHTTP(w, req)
+		next.ServeHTTP(w, req.WithContext(context.WithValue(ctx, authContextKey{}, auth)))
 	})
-}
-
-// authMethodFromContext returns the method classification recorded by
-// InjectAuthContext, or AuthMethodNone if the context is empty.
-func authMethodFromContext(ctx context.Context) AuthMethod {
-	raw := ctx.Value(authContextKey{})
-	auth, ok := raw.(Auth)
-	if !ok {
-		return AuthMethodNone
-	}
-
-	return auth.Method
 }
 
 // wrapWithCORS adds the CORS headers required by browser-based MCP clients
@@ -307,15 +329,14 @@ func wrapWithCORS(next http.Handler) http.Handler {
 	})
 }
 
-// apiKeyFromRequest extracts the api key from headers in the same order
-// as InjectAuthContext, without requiring the context value (so the
-// middleware can gate before handing off to the MCP streamable handler).
-func apiKeyFromRequest(req *http.Request) string {
+// credentialFromRequest returns the credential as the client sent it: an API
+// key, an MCP token or a session token. Same order as authFromRequest.
+func credentialFromRequest(req *http.Request) string {
 	if key := strings.TrimSpace(req.Header.Get("X-ESCAPE-API-KEY")); key != "" {
 		return key
 	}
 
-	return apiKeyFromAuthorization(strings.TrimSpace(req.Header.Get("Authorization")))
+	return credentialFromAuthorization(strings.TrimSpace(req.Header.Get("Authorization")))
 }
 
 func parseHealthCheckPort(mainPort int) int {

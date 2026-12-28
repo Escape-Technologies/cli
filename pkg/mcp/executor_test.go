@@ -95,6 +95,16 @@ func TestBuildCommandEnvWithoutRequestAuthDoesNotLeakParent(t *testing.T) {
 	}
 }
 
+func TestBuildCommandEnvDropsTheAPISecret(t *testing.T) {
+	t.Setenv("API_MCP_ACCESS_TOKEN", "shared-secret")
+
+	env := buildCommandEnv(ExecutionOptions{Auth: Auth{APIKey: "request-key"}})
+
+	if strings.Contains(strings.Join(env, "\n"), "shared-secret") {
+		t.Fatalf("the secret reached the tool process: %#v", env)
+	}
+}
+
 func TestCappedBufferTruncatesOutput(t *testing.T) {
 	t.Parallel()
 

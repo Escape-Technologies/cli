@@ -1,18 +1,22 @@
 package mcp
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/Escape-Technologies/cli/pkg/metrics"
 )
 
 // newTestOAuth builds a handlers instance with an ephemeral key and an
@@ -374,7 +378,25 @@ func TestServeToken(t *testing.T) {
 		form.Set("client_id", "someone-else")
 		rec := httptest.NewRecorder()
 		h.ServeToken(rec, newFormRequest(form))
+		assertOAuthError(t, rec, http.StatusBadRequest, "invalid_client")
+	})
+
+	t.Run("code_of_another_client", func(t *testing.T) {
+		t.Parallel()
+		form := validForm()
+		form.Set("code", mintJWE(t, h, func(p *oauthCodePayload) { p.ClientID = "someone-else" }))
+		rec := httptest.NewRecorder()
+		h.ServeToken(rec, newFormRequest(form))
 		assertOAuthError(t, rec, http.StatusBadRequest, "invalid_grant")
+	})
+
+	t.Run("missing_client_id", func(t *testing.T) {
+		t.Parallel()
+		form := validForm()
+		form.Del("client_id")
+		rec := httptest.NewRecorder()
+		h.ServeToken(rec, newFormRequest(form))
+		assertOAuthError(t, rec, http.StatusBadRequest, "invalid_request")
 	})
 
 	t.Run("plain_challenge_rejected", func(t *testing.T) {
@@ -395,6 +417,854 @@ func TestServeToken(t *testing.T) {
 		h.ServeToken(rec, newFormRequest(form))
 		assertOAuthError(t, rec, http.StatusBadRequest, "invalid_grant")
 	})
+}
+
+func TestSignedCodeGoesToTheAPIWithItsInputs(t *testing.T) {
+	t.Parallel()
+
+	received := make(chan map[string]string, 1)
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var input map[string]string
+		_ = json.NewDecoder(r.Body).Decode(&input)
+		input["called"] = r.Method + " " + r.URL.Path
+		received <- input
+		_, _ = w.Write([]byte(`{"access_token":"esc_mcp_1"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d body=%s", rec.Code, rec.Body.String())
+	}
+
+	want := map[string]string{
+		"called":        "POST /internal/mcp/redeem",
+		"code":          "signed.by.api",
+		"code_verifier": "the-verifier",
+		"client_id":     "escape-mcp-public",
+		"redirect_uri":  "https://claude.ai/cb",
+	}
+	close(received)
+
+	if got := <-received; !maps.Equal(got, want) {
+		t.Fatalf("the API received %v, want %v", got, want)
+	}
+}
+
+func TestRedeemAnswerIsPassedOnUnchanged(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`{"access_token":"esc_mcp_1","refresh_token":"esc_mcpr_1","token_type":"Bearer","expires_in":3600,"scope":"mcp"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+
+	if rec.Body.String() != `{"access_token":"esc_mcp_1","refresh_token":"esc_mcpr_1","token_type":"Bearer","expires_in":3600,"scope":"mcp"}` {
+		t.Fatalf("the answer changed: %s", rec.Body.String())
+	}
+
+	if rec.Header().Get("Cache-Control") != "no-store" || rec.Header().Get("Content-Type") != "application/json" {
+		t.Fatalf("unexpected headers: %v", rec.Header())
+	}
+}
+
+func TestRefreshGoesToTheAPIAndReturnsTheNewPair(t *testing.T) {
+	t.Parallel()
+
+	received := make(chan map[string]string, 1)
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var input map[string]string
+		_ = json.NewDecoder(r.Body).Decode(&input)
+		input["called"] = r.Method + " " + r.URL.Path
+		received <- input
+		_, _ = w.Write([]byte(`{"access_token":"esc_mcp_2","refresh_token":"esc_mcpr_2","token_type":"Bearer","expires_in":3600,"scope":"mcp"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d body=%s", rec.Code, rec.Body.String())
+	}
+
+	if rec.Body.String() != `{"access_token":"esc_mcp_2","refresh_token":"esc_mcpr_2","token_type":"Bearer","expires_in":3600,"scope":"mcp"}` {
+		t.Fatalf("the answer changed: %s", rec.Body.String())
+	}
+
+	want := map[string]string{"called": "POST /internal/mcp/refresh", "refresh_token": "esc_mcpr_1"}
+	close(received)
+
+	if got := <-received; !maps.Equal(got, want) {
+		t.Fatalf("the API received %v, want %v", got, want)
+	}
+}
+
+func TestEncryptedCodeIsRedeemedWithoutTheAPI(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {mintJWE(t, h, nil)},
+		"code_verifier": {"test-verifier-with-enough-entropy-to-be-long-enough-for-s256"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"access_token":"test-api-key"`) {
+		t.Fatalf("expected the api key, got %d body=%s", rec.Code, rec.Body.String())
+	}
+}
+
+func TestRedeemInvalidGrantIsPassedOn(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":"invalid_grant","error_description":"said by the API"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_grant")
+
+	if !strings.Contains(rec.Body.String(), "said by the API") {
+		t.Fatalf("the answer changed: %s", rec.Body.String())
+	}
+}
+
+func TestRedeemInvalidClientIsPassedOn(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":"invalid_client","error_description":"said by the API"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_client")
+
+	if !strings.Contains(rec.Body.String(), "said by the API") {
+		t.Fatalf("the answer changed: %s", rec.Body.String())
+	}
+}
+
+func TestRefreshInvalidGrantIsPassedOn(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"error":"invalid_grant","error_description":"said by the API"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_grant")
+
+	if !strings.Contains(rec.Body.String(), "said by the API") {
+		t.Fatalf("the answer changed: %s", rec.Body.String())
+	}
+}
+
+func TestUnknownClientWithSignedCodeIsInvalidClient(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"someone-else"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_client")
+}
+
+func TestUnknownClientWithRefreshIsInvalidClient(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"someone-else"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_client")
+}
+
+func TestUnknownClientIsAnsweredBeforeTheCodeIsLookedAt(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type": {"authorization_code"},
+		"client_id":  {"someone-else"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_client")
+}
+
+func TestRefreshWithoutClientIDIsInvalidRequest(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_request")
+}
+
+func TestRefreshWithoutRefreshTokenIsInvalidRequest(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("unexpected call to the API: %s", r.URL.Path)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type": {"refresh_token"},
+		"client_id":  {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusBadRequest, "invalid_request")
+}
+
+func TestRedeemCarriesTheSharedSecret(t *testing.T) {
+	t.Parallel()
+
+	received := make(chan string, 1)
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received <- r.Header.Get("x-mcp-access-token")
+		_, _ = w.Write([]byte(`{"access_token":"esc_mcp_1"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	h.ServeToken(httptest.NewRecorder(), newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	close(received)
+
+	if got := <-received; got != "shared-secret" {
+		t.Fatalf("unexpected secret header: %q", got)
+	}
+}
+
+func TestRefreshCarriesTheSharedSecret(t *testing.T) {
+	t.Parallel()
+
+	received := make(chan string, 1)
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		received <- r.Header.Get("x-mcp-access-token")
+		_, _ = w.Write([]byte(`{"access_token":"esc_mcp_1"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	h.ServeToken(httptest.NewRecorder(), newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	close(received)
+
+	if got := <-received; got != "shared-secret" {
+		t.Fatalf("unexpected secret header: %q", got)
+	}
+}
+
+func TestRedeemWhenTheAPIIsUnreachableIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.NotFoundHandler())
+	api.Close()
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+	assertCounted(t, `mcp_token_api_failures_total{`, `route="redeem",reason="unreachable"}`)
+}
+
+func TestRedeemWhenTheAPIIsTooSlowIs503(t *testing.T) {
+	t.Parallel()
+
+	release := make(chan struct{})
+	api := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { <-release }))
+	t.Cleanup(api.Close)
+	t.Cleanup(func() { close(release) })
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	if h.tokens.client.Timeout != 5*time.Second {
+		t.Fatalf("expected a limit of 5 seconds, got %s", h.tokens.client.Timeout)
+	}
+
+	h.tokens.client.Timeout = 50 * time.Millisecond
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRedeemWhenTheAPIFailsIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+		_, _ = w.Write([]byte(`{"error":"server_error"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+	assertCounted(t, `mcp_token_api_failures_total{`, `route="redeem",reason="server_error"}`)
+}
+
+func TestRedeemWithTheWrongSecretIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+	assertCounted(t, `mcp_token_api_failures_total{`, `route="redeem",reason="wrong_secret"}`)
+}
+
+func TestRefreshWhenTheAPIIsUnreachableIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.NotFoundHandler())
+	api.Close()
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRefreshWhenTheAPIIsTooSlowIs503(t *testing.T) {
+	t.Parallel()
+
+	release := make(chan struct{})
+	api := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { <-release }))
+	t.Cleanup(api.Close)
+	t.Cleanup(func() { close(release) })
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	if h.tokens.client.Timeout != 5*time.Second {
+		t.Fatalf("expected a limit of 5 seconds, got %s", h.tokens.client.Timeout)
+	}
+
+	h.tokens.client.Timeout = 50 * time.Millisecond
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRefreshWhenTheAPIFailsIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusInternalServerError)
+		_, _ = w.Write([]byte(`{"error":"server_error"}`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRefreshWithTheWrongSecretIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRedeemAnswerWithoutTokenIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte(`<html>not the API</html>`))
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestTokenAPIRedirectIsNotFollowed(t *testing.T) {
+	t.Parallel()
+
+	elsewhere := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		t.Errorf("the secret %q left for another host", r.Header.Get("x-mcp-access-token"))
+	}))
+	t.Cleanup(elsewhere.Close)
+
+	api := httptest.NewServer(http.RedirectHandler(elsewhere.URL, http.StatusTemporaryRedirect))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestSignedCodeWithoutAPISettingsIs503(t *testing.T) {
+	t.Parallel()
+
+	h, _ := newTestOAuth(t, "test-api-key")
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+	assertCounted(t, `mcp_token_api_failures_total{`, `route="redeem",reason="not_configured"}`)
+}
+
+func TestRefreshWithoutAPISettingsIs503(t *testing.T) {
+	t.Parallel()
+
+	h, _ := newTestOAuth(t, "test-api-key")
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+}
+
+func TestRefreshWithAnUnexpectedAnswerIs503(t *testing.T) {
+	t.Parallel()
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusNotFound)
+	}))
+	t.Cleanup(api.Close)
+
+	h, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		APIURL:      api.URL,
+		APISecret:   "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	rec := httptest.NewRecorder()
+	h.ServeToken(rec, newFormRequest(url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"esc_mcpr_1"},
+		"client_id":     {"escape-mcp-public"},
+	}))
+
+	assertOAuthError(t, rec, http.StatusServiceUnavailable, "temporarily_unavailable")
+	assertCounted(t, `mcp_token_api_failures_total{`, `route="refresh",reason="unexpected_answer"}`)
 }
 
 // Kept in sync with services/api/src/lib/oauth/redirect.test.ts and
@@ -478,6 +1348,21 @@ func newFormRequest(form url.Values) *http.Request {
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 
 	return req
+}
+
+// assertCounted checks that a counter has a series with these labels.
+func assertCounted(t *testing.T, name, labels string) {
+	t.Helper()
+
+	var rendered bytes.Buffer
+	metrics.WriteText(&rendered)
+	for line := range strings.Lines(rendered.String()) {
+		if strings.HasPrefix(line, name) && strings.Contains(line, labels) {
+			return
+		}
+	}
+
+	t.Fatalf("no series %s with %s in:\n%s", name, labels, rendered.String())
 }
 
 func assertOAuthError(t *testing.T, rec *httptest.ResponseRecorder, status int, expectError string) {

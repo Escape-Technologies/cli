@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"os"
 	"regexp"
 	"slices"
 	"strings"
@@ -73,6 +74,7 @@ var (
 	mcpServeOAuthIssuerURL   string
 	mcpServeOAuthResourceURL string
 	mcpServeOAuthPrivateKey  string
+	mcpServeOAuthAPIURL      string
 )
 
 var mcpCmd = &cobra.Command{
@@ -114,6 +116,8 @@ var mcpServeCmd = &cobra.Command{
 			IssuerURL:           mcpServeOAuthIssuerURL,
 			ResourceURL:         mcpServeOAuthResourceURL,
 			OAuthPrivateKeyPath: mcpServeOAuthPrivateKey,
+			OAuthAPIURL:         mcpServeOAuthAPIURL,
+			OAuthAPISecret:      os.Getenv("API_MCP_ACCESS_TOKEN"),
 		})
 
 		return server.Serve(cmd.Context())
@@ -145,6 +149,12 @@ func init() {
 		"oauth-private-key",
 		"",
 		"path to the RSA private key PEM used to decrypt JWE authorization codes; generated at the path if missing, or ephemeral when empty",
+	)
+	mcpServeCmd.Flags().StringVar(
+		&mcpServeOAuthAPIURL,
+		"oauth-api-url",
+		"",
+		"base URL of the API that makes and checks MCP tokens; needs API_MCP_ACCESS_TOKEN in the environment; empty turns MCP tokens off",
 	)
 	mcpCmd.AddCommand(mcpServeCmd)
 	rootCmd.AddCommand(mcpCmd)

@@ -70,10 +70,10 @@ func wrapWithMetrics(next http.Handler) http.Handler {
 		next.ServeHTTP(recorder, req)
 
 		// Touch sessions only after the handler ran: the auth gate above
-		// rejects unauthenticated requests with 401, and counting those
-		// fingerprints would let an unauthenticated caller inflate
-		// mcp_active_sessions with random keys.
-		if recorder.status != http.StatusUnauthorized {
+		// answers 401 to a refused credential and 503 to an MCP token nobody
+		// could check, and counting those fingerprints would let an
+		// unauthenticated caller inflate mcp_active_sessions with random keys.
+		if recorder.status != http.StatusUnauthorized && recorder.status != http.StatusServiceUnavailable {
 			if fingerprint := credentialFingerprint(req); fingerprint != "" {
 				activeSessionTracker.touch(fingerprint)
 			}

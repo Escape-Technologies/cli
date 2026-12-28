@@ -158,21 +158,29 @@ func wrapWithPosthog(ctx context.Context, next http.Handler, publicAPIURL string
 
 		req.Body = io.NopCloser(bytes.NewReader(body))
 
-		recorder := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
-		next.ServeHTTP(recorder, req)
+		// The check runs inside next and is the only place that learns the
+		// session behind an MCP token: it writes it to auth.
+		auth := authFromRequest(req)
+		checked := req.WithContext(context.WithValue(req.Context(), authReportKey{}, &auth))
 
-		fingerprint := credentialFingerprint(req)
-		authType := authMethodFromRequest(req)
+		recorder := &statusRecorder{ResponseWriter: w, status: http.StatusOK}
+		next.ServeHTTP(recorder, checked)
+
 		capture.enqueue(posthogEventPayload{
-			peek:        peek,
-			status:      recorder.status,
-			authType:    authType,
-			fingerprint: fingerprint,
-			userAgent:   req.Header.Get("User-Agent"),
-			apiKey:      apiKeyFromRequest(req),
+			peek:          peek,
+			status:        recorder.status,
+			authType:      auth.Method,
+			fingerprint:   credentialFingerprint(req),
+			userAgent:     req.Header.Get("User-Agent"),
+			apiKey:        auth.APIKey,
+			authorization: auth.Authorization,
 		})
 	})
 }
+
+// authReportKey is the context key of the *Auth that the check on /mcp fills in
+// for wrapWithPosthog, which sits outside it.
+type authReportKey struct{}
 
 // bodyRestorer replays bytes already read and still closes the original body.
 type bodyRestorer struct {
@@ -216,16 +224,18 @@ func (c *posthogCapture) enqueue(payload posthogEventPayload) bool {
 }
 
 type posthogEventPayload struct {
-	peek        posthogPeek
-	status      int
-	authType    AuthMethod
-	fingerprint string
-	userAgent   string
-	apiKey      string
+	peek          posthogPeek
+	status        int
+	authType      AuthMethod
+	fingerprint   string
+	userAgent     string
+	apiKey        string
+	authorization string
 }
 
 func (c *posthogCapture) send(ctx context.Context, payload posthogEventPayload) {
-	id := c.resolveIdentity(ctx, payload.apiKey, payload.fingerprint)
+	credential := Auth{APIKey: payload.apiKey, Authorization: payload.authorization, Method: payload.authType}
+	id := c.resolveIdentity(ctx, credential.publicAPIAuthorization(), payload.fingerprint)
 	if id != nil && id.OptedOut {
 		return
 	}
@@ -303,17 +313,20 @@ func (c *posthogCapture) send(ctx context.Context, payload posthogEventPayload) 
 	}
 }
 
+// resolveIdentity returns who sent the request, or nil when that is unknown. A
+// refused MCP token has a fingerprint and no authorization: only an identity
+// cached while the token still worked can tell its organization.
 func (c *posthogCapture) resolveIdentity(
 	ctx context.Context,
-	apiKey, fingerprint string,
+	authorization, fingerprint string,
 ) *posthogIdentity {
-	if apiKey == "" || c.publicAPIURL == "" {
+	if c.publicAPIURL == "" || (authorization == "" && fingerprint == "") {
 		return nil
 	}
 
 	cacheKey := fingerprint
 	if cacheKey == "" {
-		sum := sha256.Sum256([]byte(apiKey))
+		sum := sha256.Sum256([]byte(authorization))
 		cacheKey = hex.EncodeToString(sum[:])
 	}
 
@@ -329,7 +342,11 @@ func (c *posthogCapture) resolveIdentity(
 	c.pruneLocked(now)
 	c.cacheMu.Unlock()
 
-	identity, err := c.fetchIdentity(ctx, apiKey)
+	if authorization == "" {
+		return nil
+	}
+
+	identity, err := c.fetchIdentity(ctx, authorization)
 	if err != nil || identity == nil {
 		return nil
 	}
@@ -344,7 +361,7 @@ func (c *posthogCapture) resolveIdentity(
 	return identity
 }
 
-func (c *posthogCapture) fetchIdentity(ctx context.Context, apiKey string) (*posthogIdentity, error) {
+func (c *posthogCapture) fetchIdentity(ctx context.Context, authorization string) (*posthogIdentity, error) {
 	reqCtx, cancel := context.WithTimeout(ctx, posthogIdentityTimeout)
 	defer cancel()
 
@@ -358,7 +375,7 @@ func (c *posthogCapture) fetchIdentity(ctx context.Context, apiKey string) (*pos
 		return nil, fmt.Errorf("build identity request: %w", err)
 	}
 
-	req.Header.Set("Authorization", "Key "+apiKey)
+	req.Header.Set("Authorization", authorization)
 	req.Header.Set("Accept", "application/json")
 
 	resp, err := c.client.Do(req)
@@ -463,11 +480,13 @@ func peekPosthogBody(req *http.Request) (posthogPeek, []byte, error) {
 	return out, body, nil
 }
 
-// credentialFingerprint hashes the API key sent to /v3/me.
-// Precedence matches apiKeyFromRequest: X-ESCAPE-API-KEY wins, so a stale
+// credentialFingerprint hashes the credential the client sent. For an MCP token
+// that is the token and not the session behind it, which is new on every
+// request: one token is one fingerprint for the hour it lives.
+// Precedence matches credentialFromRequest: X-ESCAPE-API-KEY wins, so a stale
 // Authorization header cannot make two keys share one identity cache entry.
 func credentialFingerprint(req *http.Request) string {
-	credential := apiKeyFromRequest(req)
+	credential := credentialFromRequest(req)
 	if credential == "" {
 		return ""
 	}
@@ -475,10 +494,6 @@ func credentialFingerprint(req *http.Request) string {
 	sum := sha256.Sum256([]byte(credential))
 
 	return hex.EncodeToString(sum[:])
-}
-
-func authMethodFromRequest(req *http.Request) AuthMethod {
-	return authMethodFromContext(InjectAuthContext(req.Context(), req))
 }
 
 // statusRecorder records the HTTP status without buffering the response body.

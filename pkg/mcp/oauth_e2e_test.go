@@ -3,14 +3,19 @@ package mcp
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os/exec"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+
+	mcpgo "github.com/mark3labs/mcp-go/mcp"
 )
 
 // observedUpstream captures the Authorization header seen by the upstream
@@ -318,6 +323,244 @@ func TestOAuthEndToEnd(t *testing.T) {
 			t.Fatalf("expected invalid_grant, got %v", body["error"])
 		}
 	})
+}
+
+// TestMCPTokenEndToEnd runs the whole server through Serve and connects with a
+// code signed by the API. The tool process is replaced by `env`, so the answer
+// of a tool is the environment the CLI would get.
+func TestMCPTokenEndToEnd(t *testing.T) {
+	original := commandContext
+	commandContext = func(ctx context.Context, _ string, _ ...string) *exec.Cmd {
+		return exec.CommandContext(ctx, "/usr/bin/env")
+	}
+	t.Cleanup(func() { commandContext = original })
+
+	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var input map[string]string
+		_ = json.NewDecoder(r.Body).Decode(&input)
+
+		if strings.HasPrefix(r.URL.Path, "/internal/mcp/") && r.Header.Get("x-mcp-access-token") != "shared-secret" {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+
+		switch r.URL.Path + " " + input["code"] + input["refresh_token"] + input["access_token"] {
+		case "/internal/mcp/redeem signed.by.api":
+			_, _ = w.Write([]byte(`{"access_token":"esc_mcp_1","refresh_token":"refresh-1","token_type":"Bearer","expires_in":3600,"scope":"mcp"}`))
+		case "/internal/mcp/refresh refresh-1":
+			_, _ = w.Write([]byte(`{"access_token":"esc_mcp_2","refresh_token":"refresh-2","token_type":"Bearer","expires_in":3600,"scope":"mcp"}`))
+		case "/internal/mcp/exchange esc_mcp_1":
+			_, _ = w.Write([]byte(`{"session_token":"session.of.token1","expires_in":3600}`))
+		case "/internal/mcp/exchange esc_mcp_2":
+			_, _ = w.Write([]byte(`{"session_token":"session.of.token2","expires_in":3600}`))
+		default:
+			w.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	t.Cleanup(api.Close)
+	t.Setenv("POSTHOG_HOST", api.URL)
+
+	logs := captureLogs(t)
+	port := freePort(t)
+	ctx, stop := context.WithCancel(t.Context())
+	stopped := make(chan error, 1)
+	go func() {
+		stopped <- NewServer(ServerOptions{
+			Port:           port,
+			PublicAPIURL:   api.URL,
+			IssuerURL:      "https://app.test",
+			ResourceURL:    "https://mcp.test/mcp",
+			OAuthAPIURL:    api.URL,
+			OAuthAPISecret: "shared-secret",
+			Tools:          []ToolSpec{{Name: "scans_list", Tool: mcpgo.NewTool("scans_list"), Command: []string{"scans", "list"}}},
+		}).Serve(ctx)
+	}()
+
+	server := fmt.Sprintf("http://127.0.0.1:%d", port)
+	waitForHealth(t, server)
+
+	const toolCall = `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"scans_list","arguments":{}}}`
+
+	connected := postTo(t, server+"/oauth/mcp/token", "application/x-www-form-urlencoded", "", url.Values{
+		"grant_type":    {"authorization_code"},
+		"code":          {"signed.by.api"},
+		"code_verifier": {"the-verifier"},
+		"redirect_uri":  {"https://claude.ai/cb"},
+		"client_id":     {"escape-mcp-public"},
+	}.Encode())
+	if !strings.Contains(connected, `"access_token":"esc_mcp_1"`) {
+		t.Fatalf("connect failed: %s", connected)
+	}
+
+	first := postTo(t, server+"/mcp", "application/json", "Bearer esc_mcp_1", toolCall)
+	if !strings.Contains(first, "ESCAPE_AUTHORIZATION=Bearer session.of.token1") {
+		t.Fatalf("the tool did not get the session token: %s", first)
+	}
+
+	if strings.Contains(first, "ESCAPE_API_KEY") || strings.Contains(first, "esc_mcp_1") || strings.Contains(first, "shared-secret") {
+		t.Fatalf("the tool got a credential it must not see: %s", first)
+	}
+
+	refreshed := postTo(t, server+"/oauth/mcp/token", "application/x-www-form-urlencoded", "", url.Values{
+		"grant_type":    {"refresh_token"},
+		"refresh_token": {"refresh-1"},
+		"client_id":     {"escape-mcp-public"},
+	}.Encode())
+	if !strings.Contains(refreshed, `"access_token":"esc_mcp_2"`) {
+		t.Fatalf("refresh failed: %s", refreshed)
+	}
+
+	second := postTo(t, server+"/mcp", "application/json", "Bearer esc_mcp_2", toolCall)
+	if !strings.Contains(second, "ESCAPE_AUTHORIZATION=Bearer session.of.token2") {
+		t.Fatalf("the tool did not get the new session token: %s", second)
+	}
+
+	refused := postTo(t, server+"/mcp", "application/json", "Bearer esc_mcp_unknown", toolCall)
+	if !strings.Contains(refused, "temporarily_unavailable") {
+		t.Fatalf("expected a failed exchange, got: %s", refused)
+	}
+
+	stop()
+	if err := <-stopped; err != nil {
+		t.Fatalf("serve: %v", err)
+	}
+
+	if !strings.Contains(logs.String(), "oauth: token api call failed") {
+		t.Fatalf("the failed exchange was not logged: %s", logs.String())
+	}
+
+	if strings.Contains(logs.String(), "esc_mcp_") || strings.Contains(logs.String(), "refresh-") ||
+		strings.Contains(logs.String(), "session.of.") || strings.Contains(logs.String(), "signed.by.api") ||
+		strings.Contains(logs.String(), "shared-secret") {
+		t.Fatalf("a credential was logged: %s", logs.String())
+	}
+}
+
+func TestServeRefusesToStartWithTheAPIURLAlone(t *testing.T) {
+	// A server that starts all the same stops at this limit without an error.
+	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
+	defer cancel()
+
+	err := NewServer(ServerOptions{
+		IssuerURL:   "https://app.test",
+		ResourceURL: "https://mcp.test/mcp",
+		OAuthAPIURL: "http://api.test",
+	}).Serve(ctx)
+
+	if err == nil || !strings.Contains(err.Error(), "must be set together") {
+		t.Fatalf("expected a refusal to start, got %v", err)
+	}
+}
+
+func TestServeRefusesToStartWithTheAPISecretAlone(t *testing.T) {
+	// A server that starts all the same stops at this limit without an error.
+	ctx, cancel := context.WithTimeout(t.Context(), 2*time.Second)
+	defer cancel()
+
+	err := NewServer(ServerOptions{
+		IssuerURL:      "https://app.test",
+		ResourceURL:    "https://mcp.test/mcp",
+		OAuthAPISecret: "shared-secret",
+	}).Serve(ctx)
+
+	if err == nil || !strings.Contains(err.Error(), "must be set together") {
+		t.Fatalf("expected a refusal to start, got %v", err)
+	}
+
+	if strings.Contains(err.Error(), "shared-secret") {
+		t.Fatalf("the secret is in the error: %v", err)
+	}
+}
+
+func TestServeStartsWithoutAPISettingsAndWarns(t *testing.T) {
+	logs := captureLogs(t)
+	port := freePort(t)
+	ctx, stop := context.WithCancel(t.Context())
+	stopped := make(chan error, 1)
+	go func() {
+		stopped <- NewServer(ServerOptions{
+			Port:        port,
+			IssuerURL:   "https://app.test",
+			ResourceURL: "https://mcp.test/mcp",
+		}).Serve(ctx)
+	}()
+
+	waitForHealth(t, fmt.Sprintf("http://127.0.0.1:%d", port))
+	stop()
+	if err := <-stopped; err != nil {
+		t.Fatalf("serve: %v", err)
+	}
+
+	if strings.Count(logs.String(), "oauth: MCP tokens are off") != 1 {
+		t.Fatalf("expected one warning, got: %s", logs.String())
+	}
+}
+
+func freePort(t *testing.T) int {
+	t.Helper()
+
+	listener, err := (&net.ListenConfig{}).Listen(t.Context(), "tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatalf("listen: %v", err)
+	}
+
+	defer func() { _ = listener.Close() }()
+
+	addr, ok := listener.Addr().(*net.TCPAddr)
+	if !ok {
+		t.Fatalf("unexpected address %v", listener.Addr())
+	}
+
+	return addr.Port
+}
+
+func waitForHealth(t *testing.T, server string) {
+	t.Helper()
+
+	deadline := time.Now().Add(10 * time.Second)
+	for time.Now().Before(deadline) {
+		req, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server+"/health", http.NoBody)
+		if err != nil {
+			t.Fatalf("build request: %v", err)
+		}
+
+		resp, err := http.DefaultClient.Do(req) //nolint:bodyclose // drained below
+		if err == nil {
+			drain(resp.Body)
+
+			return
+		}
+
+		time.Sleep(20 * time.Millisecond)
+	}
+
+	t.Fatal("the server did not start")
+}
+
+func postTo(t *testing.T, target, contentType, authorization, body string) string {
+	t.Helper()
+
+	req, err := http.NewRequestWithContext(t.Context(), http.MethodPost, target, strings.NewReader(body))
+	if err != nil {
+		t.Fatalf("build request: %v", err)
+	}
+
+	req.Header.Set("Content-Type", contentType)
+	req.Header.Set("Accept", "application/json, text/event-stream")
+	req.Header.Set("Authorization", authorization)
+
+	resp, err := http.DefaultClient.Do(req) //nolint:bodyclose // drained below
+	if err != nil {
+		t.Fatalf("post %s: %v", target, err)
+	}
+
+	defer drain(resp.Body)
+	answer, err := io.ReadAll(resp.Body)
+	if err != nil {
+		t.Fatalf("read answer: %v", err)
+	}
+
+	return string(answer)
 }
 
 func assertStatusAndDiscoveryHeader(t *testing.T, resp *http.Response, want int) {

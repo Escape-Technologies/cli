@@ -673,3 +673,273 @@ func TestEnqueueDropsWhenQueueFull(t *testing.T) {
 
 	t.Fatalf("workers never blocked, in capture=%d", inCapture.Load())
 }
+
+func TestPosthogLooksUpTheUserOfAnMCPTokenWithItsSession(t *testing.T) {
+	captured := make(chan map[string]any, 1)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/internal/mcp/exchange":
+			_, _ = w.Write([]byte(`{"session_token":"header.payload.signature","expires_in":3600}`))
+		case "/v3/me":
+			if r.Header.Get("Authorization") != "Bearer header.payload.signature" {
+				t.Errorf("unexpected Authorization on /v3/me: %q", r.Header.Get("Authorization"))
+			}
+
+			_, _ = w.Write([]byte(`{"user":{"id":"user-1"}}`))
+		case "/capture/":
+			var event map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&event)
+			captured <- event
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	oauth, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:    "https://app.test",
+		ResourceURL:  "https://mcp.test/mcp",
+		PublicAPIURL: upstream.URL,
+		APIURL:       upstream.URL,
+		APISecret:    "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	next := http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})
+	handler := wrapWithPosthog(t.Context(), wrapWithAuthMiddleware(next, oauth), upstream.URL)
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/mcp", strings.NewReader(`{"method":"tools/list"}`))
+	req.Header.Set("Authorization", "Bearer esc_mcp_1")
+	handler.ServeHTTP(httptest.NewRecorder(), req)
+
+	select {
+	case event := <-captured:
+		if event["distinct_id"] != "user-1" {
+			t.Fatalf("unexpected user: %v", event["distinct_id"])
+		}
+
+		if props, _ := event["properties"].(map[string]any); props["authType"] != "mcp-token" {
+			t.Fatalf("unexpected authType: %v", props["authType"])
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("no event was captured")
+	}
+}
+
+func TestPosthogLooksUpTheUserOfASessionToken(t *testing.T) {
+	captured := make(chan map[string]any, 1)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v3/me":
+			if r.Header.Get("Authorization") != "Bearer header.payload.signature" {
+				t.Errorf("unexpected Authorization on /v3/me: %q", r.Header.Get("Authorization"))
+			}
+
+			_, _ = w.Write([]byte(`{"user":{"id":"user-1"}}`))
+		case "/capture/":
+			var event map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&event)
+			captured <- event
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	oauth, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:    "https://app.test",
+		ResourceURL:  "https://mcp.test/mcp",
+		PublicAPIURL: upstream.URL,
+		APIURL:       upstream.URL,
+		APISecret:    "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	next := http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})
+	handler := wrapWithPosthog(t.Context(), wrapWithAuthMiddleware(next, oauth), upstream.URL)
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/mcp", strings.NewReader(`{"method":"tools/list"}`))
+	req.Header.Set("Authorization", "Bearer header.payload.signature")
+	handler.ServeHTTP(httptest.NewRecorder(), req)
+
+	select {
+	case event := <-captured:
+		if event["distinct_id"] != "user-1" {
+			t.Fatalf("unexpected user: %v", event["distinct_id"])
+		}
+
+		if props, _ := event["properties"].(map[string]any); props["authType"] != "session-token" {
+			t.Fatalf("unexpected authType: %v", props["authType"])
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("no event was captured")
+	}
+}
+
+func TestPosthogSendsNothingForAnMCPTokenOfAnOptedOutOrganization(t *testing.T) {
+	var lookups, captures atomic.Int32
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v3/me":
+			lookups.Add(1)
+			if r.Header.Get("Authorization") != "Bearer header.payload.signature" {
+				t.Errorf("unexpected Authorization on /v3/me: %q", r.Header.Get("Authorization"))
+			}
+
+			_, _ = w.Write([]byte(`{"user":{"id":"user-1"},"organization":{"id":"org-1","analytics":false}}`))
+		case "/capture/":
+			captures.Add(1)
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	newPosthogCapture(t.Context(), upstream.URL).send(t.Context(), posthogEventPayload{
+		peek:          posthogPeek{Method: "tools/list"},
+		status:        http.StatusOK,
+		authType:      AuthMethodMCPToken,
+		fingerprint:   "token-1",
+		authorization: "Bearer header.payload.signature",
+	})
+
+	if lookups.Load() != 1 {
+		t.Fatalf("expected one lookup of the organization, got %d", lookups.Load())
+	}
+
+	if captures.Load() != 0 {
+		t.Fatalf("expected no event for an opted-out organization, got %d", captures.Load())
+	}
+}
+
+func TestPosthogNeverSendsARefusedMCPTokenToThePublicAPI(t *testing.T) {
+	captured := make(chan map[string]any, 1)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/internal/mcp/exchange":
+			w.WriteHeader(http.StatusUnauthorized)
+			_, _ = w.Write([]byte(`{"error":"invalid_token"}`))
+		case "/v3/me":
+			t.Errorf("unexpected call to /v3/me with %q", r.Header.Get("Authorization"))
+		case "/capture/":
+			var event map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&event)
+			captured <- event
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	oauth, err := newOAuthHandlers(oauthConfig{
+		IssuerURL:    "https://app.test",
+		ResourceURL:  "https://mcp.test/mcp",
+		PublicAPIURL: upstream.URL,
+		APIURL:       upstream.URL,
+		APISecret:    "shared-secret",
+	})
+	if err != nil {
+		t.Fatalf("build handlers: %v", err)
+	}
+
+	next := http.HandlerFunc(func(http.ResponseWriter, *http.Request) {})
+	handler := wrapWithPosthog(t.Context(), wrapWithAuthMiddleware(next, oauth), upstream.URL)
+
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodPost, "/mcp", strings.NewReader(`{"method":"tools/list"}`))
+	req.Header.Set("Authorization", "Bearer esc_mcp_1")
+	handler.ServeHTTP(httptest.NewRecorder(), req)
+
+	select {
+	case event := <-captured:
+		if event["distinct_id"] != "0453318d9e3f4d8e74415dee398cf654ee593a1dfc2ab14eaf1e8ca71e77f1cf" {
+			t.Fatalf("unexpected user: %v", event["distinct_id"])
+		}
+
+		if props, _ := event["properties"].(map[string]any); props["authType"] != "mcp-token" {
+			t.Fatalf("unexpected authType: %v", props["authType"])
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("no event was captured")
+	}
+}
+
+func TestPosthogSendsAnEventWithoutUserOrOrganizationWhenTheLookupFails(t *testing.T) {
+	captured := make(chan map[string]any, 1)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v3/me":
+			w.WriteHeader(http.StatusInternalServerError)
+		case "/capture/":
+			var event map[string]any
+			_ = json.NewDecoder(r.Body).Decode(&event)
+			captured <- event
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	newPosthogCapture(t.Context(), upstream.URL).send(t.Context(), posthogEventPayload{
+		peek:          posthogPeek{Method: "tools/list"},
+		status:        http.StatusOK,
+		authType:      AuthMethodMCPToken,
+		fingerprint:   "token-1",
+		authorization: "Bearer header.payload.signature",
+	})
+
+	select {
+	case event := <-captured:
+		if event["distinct_id"] != "token-1" {
+			t.Fatalf("unexpected distinct_id: %v", event["distinct_id"])
+		}
+
+		props, _ := event["properties"].(map[string]any)
+		for _, key := range []string{"userId", "userEmail", "organizationId", "organizationName"} {
+			if value, ok := props[key]; ok {
+				t.Errorf("unexpected %s: %v", key, value)
+			}
+		}
+	default:
+		t.Fatal("no event was captured")
+	}
+}
+
+func TestPosthogSendsNothingForARefusedMCPTokenOfAnOrganizationKnownToBeOptedOut(t *testing.T) {
+	var lookups, captures atomic.Int32
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/v3/me":
+			lookups.Add(1)
+			_, _ = w.Write([]byte(`{"user":{"id":"user-1"},"organization":{"id":"org-1","analytics":false}}`))
+		case "/capture/":
+			captures.Add(1)
+		}
+	}))
+	t.Cleanup(upstream.Close)
+	t.Setenv("POSTHOG_HOST", upstream.URL)
+
+	capture := newPosthogCapture(t.Context(), upstream.URL)
+
+	capture.send(t.Context(), posthogEventPayload{
+		peek:          posthogPeek{Method: "tools/list"},
+		status:        http.StatusOK,
+		authType:      AuthMethodMCPToken,
+		fingerprint:   "token-1",
+		authorization: "Bearer header.payload.signature",
+	})
+
+	// The same token once it has expired: there is no session to look the organization up with.
+	capture.send(t.Context(), posthogEventPayload{
+		peek:        posthogPeek{Method: "tools/list"},
+		status:      http.StatusUnauthorized,
+		authType:    AuthMethodMCPToken,
+		fingerprint: "token-1",
+	})
+
+	if lookups.Load() != 1 {
+		t.Fatalf("expected one lookup of the organization, got %d", lookups.Load())
+	}
+
+	if captures.Load() != 0 {
+		t.Fatalf("expected no event for an opted-out organization, got %d", captures.Load())
+	}
+}
