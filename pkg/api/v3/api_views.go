@@ -657,7 +657,7 @@ func (r ApiReorderViewsRequest) Execute() (*ReorderViews200Response, *http.Respo
 /*
 ReorderViews Reorder views
 
-Reorder the saved views of a target. The order is the list of view IDs in their new order. Views omitted from the list keep their relative order after the provided ones.
+Reorder the saved views of a target. The order is the list of view IDs in their new order. The listed views swap places with each other. Views omitted from the list do not move.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ApiReorderViewsRequest

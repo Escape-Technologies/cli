@@ -181,8 +181,8 @@ var viewsReorderCmd = &cobra.Command{
 	Use:   "reorder",
 	Short: "Reorder the saved views of a target from JSON stdin",
 	Long: `Reorder the views of a target. The order field lists the view IDs in
-their new order; views omitted from the list keep their relative order after
-the provided ones.`,
+their new order; the listed views swap places with each other, and views
+omitted from the list do not move.`,
 	Example: `  echo '{"target":"ISSUES","order":["00000000-0000-0000-0000-000000000000","00000000-0000-0000-0000-000000000001"]}' \
   | escape-cli views reorder`,
 	Args: cobra.NoArgs,
