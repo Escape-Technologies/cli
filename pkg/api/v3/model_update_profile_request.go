@@ -38,7 +38,9 @@ type UpdateProfileRequest struct {
 	ProxyId          *string                                                                                            `json:"proxyId,omitempty"`
 	DefaultProxyType *ENUMPROPERTIESDEFAULTPROXYTYPE                                                                    `json:"defaultProxyType,omitempty"`
 	Mode             *ENUMPROPERTIESCONFIGURATIONPROPERTIESAUTOMATEDPENTESTINGPROPERTIESMULTIAGENTPENTESTPROPERTIESMODE `json:"mode,omitempty"`
-	Context          *UpdateProfileRequestContext                                                                       `json:"context,omitempty"`
+	// Test only the operations of the uploaded API specification (REST and GraphQL targets). AI pentest profiles only.
+	RestrictToSpec *bool                        `json:"restrictToSpec,omitempty"`
+	Context        *UpdateProfileRequestContext `json:"context,omitempty"`
 	// Off-limits areas (AI pentest profiles only). Null clears the value.
 	OffLimitsAreas *string `json:"offLimitsAreas,omitempty"`
 	// Pentest user personas (AI pentest profiles only)
@@ -463,6 +465,38 @@ func (o *UpdateProfileRequest) SetMode(v ENUMPROPERTIESCONFIGURATIONPROPERTIESAU
 	o.Mode = &v
 }
 
+// GetRestrictToSpec returns the RestrictToSpec field value if set, zero value otherwise.
+func (o *UpdateProfileRequest) GetRestrictToSpec() bool {
+	if o == nil || IsNil(o.RestrictToSpec) {
+		var ret bool
+		return ret
+	}
+	return *o.RestrictToSpec
+}
+
+// GetRestrictToSpecOk returns a tuple with the RestrictToSpec field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateProfileRequest) GetRestrictToSpecOk() (*bool, bool) {
+	if o == nil || IsNil(o.RestrictToSpec) {
+		return nil, false
+	}
+	return o.RestrictToSpec, true
+}
+
+// HasRestrictToSpec returns a boolean if a field has been set.
+func (o *UpdateProfileRequest) HasRestrictToSpec() bool {
+	if o != nil && !IsNil(o.RestrictToSpec) {
+		return true
+	}
+
+	return false
+}
+
+// SetRestrictToSpec gets a reference to the given bool and assigns it to the RestrictToSpec field.
+func (o *UpdateProfileRequest) SetRestrictToSpec(v bool) {
+	o.RestrictToSpec = &v
+}
+
 // GetContext returns the Context field value if set, zero value otherwise.
 func (o *UpdateProfileRequest) GetContext() UpdateProfileRequestContext {
 	if o == nil || IsNil(o.Context) {
@@ -797,6 +831,9 @@ func (o UpdateProfileRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Mode) {
 		toSerialize["mode"] = o.Mode
 	}
+	if !IsNil(o.RestrictToSpec) {
+		toSerialize["restrictToSpec"] = o.RestrictToSpec
+	}
 	if !IsNil(o.Context) {
 		toSerialize["context"] = o.Context
 	}
@@ -858,6 +895,7 @@ func (o *UpdateProfileRequest) UnmarshalJSON(data []byte) (err error) {
 		delete(additionalProperties, "proxyId")
 		delete(additionalProperties, "defaultProxyType")
 		delete(additionalProperties, "mode")
+		delete(additionalProperties, "restrictToSpec")
 		delete(additionalProperties, "context")
 		delete(additionalProperties, "offLimitsAreas")
 		delete(additionalProperties, "users")

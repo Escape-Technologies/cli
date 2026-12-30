@@ -2854,7 +2854,7 @@ UpdateProfileSchema Update profile schema
 
 *This route is deprecated. Use [PUT /profiles/:profileId](#tag/profiles/PUT/profiles/:profileId) with `extraAssetIds` instead.*
 
-Update the schema used to scan this profile.
+Update the schema used to scan this profile. It replaces the profile's schemas; other extra assets stay linked.
 The schema ID is the ID of a schema uploaded to the Escape Platform using the [POST /assets/schema](#tag/assets/POST/assets/schema) endpoint.
 
 **Migration:** send `extraAssetIds` on `PUT /profiles/:profileId` with every schema asset ID to link (one or more). Example: `{ "extraAssetIds": ["<schema-asset-id-1>", "<schema-asset-id-2>"] }`.
