@@ -41,7 +41,7 @@ func (r ApiBulkUpdateSecurityTestsRequest) Execute() (*BulkUpdateSecurityTests20
 /*
 BulkUpdateSecurityTests Bulk update security tests
 
-Update the organization configuration of multiple security tests matching a filter predicate: enable or disable them, and/or override the severity assigned to their issues. Requires organization admin rights. A non-empty `where` or `all: true` is required. Set `dryRun` to preview the matching security test IDs without changing anything. When `enabled` is omitted, each matched test keeps the enabled state read at the start of the request; a concurrent change to the same test may therefore be overwritten. Pass `customSeverity: null` to reset the override to the scanner default.
+Update the organization configuration of multiple security tests matching a filter predicate: enable or disable them, and/or override the severity assigned to their issues. Requires organization admin rights. A non-empty `where` or `all: true` is required. Set `dryRun` to preview the matching security test IDs without changing anything. When `enabled` is omitted, each matched test keeps the enabled state read at the start of the request; a concurrent change to the same test may therefore be overwritten. Setting `customSeverity` also updates the existing issues of the matched tests, in the background, except those whose severity was set by hand or by a custom rule. Pass `customSeverity: null` to remove the override: existing issues keep their severity until a scan sees them again.
 
 Beta: subject to change.
 
@@ -535,7 +535,7 @@ func (r ApiUpdateSecurityTestRequest) Execute() (*GetSecurityTest200Response, *h
 /*
 UpdateSecurityTest Update a security test
 
-Update the organization configuration of a security test: enable or disable it, and/or override the severity assigned to its issues. At least one of `enabled` or `customSeverity` is required. Omitted fields are left unchanged. Pass `customSeverity: null` to reset the override to the scanner default.
+Update the organization configuration of a security test: enable or disable it, and/or override the severity assigned to its issues. At least one of `enabled` or `customSeverity` is required. Omitted fields are left unchanged. Setting `customSeverity` also updates the existing issues of the test, in the background, except those whose severity was set by hand or by a custom rule. Pass `customSeverity: null` to remove the override: existing issues keep their severity until a scan sees them again.
 
 Beta: subject to change.
 
