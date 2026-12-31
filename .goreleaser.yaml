@@ -90,7 +90,7 @@ notarize:
 
 kos:
   - repositories: [escapetech/cli]
-    base_image: cgr.dev/chainguard/glibc-dynamic@sha256:0030f5220c09b0a47231272acc7ecf03420603cba76bc586228e2f15ea064551
+    base_image: cgr.dev/chainguard/glibc-dynamic@sha256:ec0f05adaabc2f25e9c7c762d168a95bc9b5d094cabd524dd56f034279cf1a77
     tags:
       - '{{.Version}}'
       - latest
