@@ -40,7 +40,7 @@ func (r ApiStartContinuousScanRequest) Execute() (*StartScan200Response, *http.R
 /*
 StartContinuousScan Start a continuous pentest run
 
-Start a CONTINUOUS_PENTEST on a profile that already has continuous pentest enabled. The returned id is the scan id. Use POST /scans for a full AI pentest on the same profile.
+Start a continuous pentest on a profile that already has continuous pentest enabled. A setup that watches no repository runs black-box. The returned id is the scan id. Use POST /scans for a full AI pentest on the same profile.
 
 Beta: subject to change.
 
