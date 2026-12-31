@@ -46,7 +46,7 @@ That's it. CI automatically mirrors the code to GitHub and pushes the version ta
 
 ### macOS signing
 
-The release job signs the Intel and Apple Silicon binaries with Escape Technologies’ Developer ID Application certificate. GoReleaser waits for Apple to accept both submissions before creating archives, checksums and the Homebrew cask. Snapshot builds skip signing.
+The release runs on Ubuntu and signs the Intel and Apple Silicon binaries with GoReleaser's `notarize.macos` (quill) — no macOS runner, keychain, or `codesign` needed. GoReleaser waits for Apple to accept both submissions before creating archives, checksums and the Homebrew cask. Snapshot builds skip signing entirely.
 
 Keep the following secrets in the GitHub mirror’s `release` environment, restricted to `v*` tags and `main` for manual releases.
 

@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
     name: Release Binary
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     environment: release
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -31,7 +31,7 @@ jobs:
         run: |
           [[ "$TAG" == "v$(cat version.txt)" ]]
           git merge-base --is-ancestor HEAD origin/main
-          test -f scripts/sign-macos.sh
+          grep -qF 'notarize:' .goreleaser.yaml
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
@@ -42,28 +42,23 @@ jobs:
           install-only: true
           version: v2.20.6
 
-      - name: Install Developer ID on the ephemeral runner
+      # GoReleaser signs and notarizes through quill, no keychain or codesign needed.
+      # Fail here if any macOS secret is missing: GoReleaser would silently skip
+      # signing or notarization and still publish.
+      - name: Prepare App Store Connect notary key
         env:
           MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
           MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
           MACOS_NOTARY_KEY_BASE64: ${{ secrets.MACOS_NOTARY_KEY_BASE64 }}
+          MACOS_NOTARY_KEY_ID: ${{ secrets.MACOS_NOTARY_KEY_ID }}
+          MACOS_NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}
         run: |
           set -euo pipefail
           umask 077
-          keychain="$RUNNER_TEMP/release.keychain-db"
-          password=$(openssl rand -hex 32)
-          security create-keychain -p "$password" "$keychain"
-          # The default 5-minute auto-lock would fire during the build, before the signing hook.
-          security set-keychain-settings -lut 7200 "$keychain"
-          security unlock-keychain -p "$password" "$keychain"
-          security list-keychains -d user -s "$keychain"
-          printf '%s' "${MACOS_SIGN_P12:?}" | base64 -D > "$RUNNER_TEMP/sign.p12"
-          security import "$RUNNER_TEMP/sign.p12" -k "$keychain" -P "${MACOS_SIGN_PASSWORD:?}" -T /usr/bin/codesign
-          rm "$RUNNER_TEMP/sign.p12"
-          security set-key-partition-list -S apple-tool:,apple: -s -k "$password" "$keychain" >/dev/null
-          printf '%s' "${MACOS_NOTARY_KEY_BASE64:?}" | base64 -D > "$RUNNER_TEMP/notary.p8"
+          : "${MACOS_SIGN_P12:?}" "${MACOS_SIGN_PASSWORD:?}" "${MACOS_NOTARY_KEY_ID:?}" "${MACOS_NOTARY_ISSUER_ID:?}"
+          printf '%s' "${MACOS_NOTARY_KEY_BASE64:?}" | base64 -d > "$RUNNER_TEMP/notary.p8"
 
-      # ko publishes directly to Docker Hub. The macOS runner has no Docker CLI.
+      # ko publishes directly to Docker Hub via go-containerregistry.
       - name: Configure registry credentials for ko
         env:
           DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -77,6 +72,8 @@ jobs:
       - name: Sign, notarize and publish
         run: goreleaser release --clean --timeout 45m
         env:
+          MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
+          MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
           MACOS_NOTARY_KEY: ${{ runner.temp }}/notary.p8
           MACOS_NOTARY_KEY_ID: ${{ secrets.MACOS_NOTARY_KEY_ID }}
           MACOS_NOTARY_ISSUER_ID: ${{ secrets.MACOS_NOTARY_ISSUER_ID }}

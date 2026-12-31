@@ -18,11 +18,6 @@ builds:
     goarch:
       - amd64
       - arm64
-    # Sign before archiving so the release checksums and Homebrew cask agree.
-    hooks:
-      post:
-        - cmd: '{{ if and (eq .Os "darwin") (not .IsSnapshot) }}bash scripts/sign-macos.sh "{{ .Path }}"{{ else }}true{{ end }}'
-          output: true
     binary: 'escape-cli'
     main: ./cmd/
     ldflags:
@@ -71,6 +66,27 @@ homebrew_casks:
         url: git@github.com:Escape-Technologies/homebrew-tap.git
         private_key: '{{ .Env.HOMEBREW_TAP_SSH_KEY }}'
     directory: Casks
+
+# Sign with the Developer ID certificate and notarize with App Store Connect,
+# both from Linux through quill. Runs after the builds and before archives,
+# so checksums and the Homebrew cask cover signed, notarized binaries.
+# Skipped entirely on snapshot builds: keep local builds credential-free.
+notarize:
+  macos:
+    - enabled: '{{ and (isEnvSet "MACOS_SIGN_P12") (not .IsSnapshot) }}'
+      ids: [unix]
+      sign:
+        certificate: '{{ .Env.MACOS_SIGN_P12 }}'
+        password: '{{ .Env.MACOS_SIGN_PASSWORD }}'
+      notarize:
+        issuer_id: '{{ .Env.MACOS_NOTARY_ISSUER_ID }}'
+        key_id: '{{ .Env.MACOS_NOTARY_KEY_ID }}'
+        key: '{{ .Env.MACOS_NOTARY_KEY }}'
+        wait: true
+        # quill derives the App Store Connect JWT lifetime from this value plus
+        # 2m, and Apple rejects tokens living beyond 20m: 20m here would mint a
+        # 22m token and always 401.
+        timeout: 15m
 
 kos:
   - repositories: [escapetech/cli]
